@@ -28,11 +28,11 @@ The agent receives a PDF invoice, extracts structured data (including PO details
 
 One of the steps in our process is to compare Purchase Order and Invoice.
 
-You can write traditional code that would compare and analyze invoice data and line items, but it might be fairly challenging, since "rules" are usually flexible — for example, tables might include lines with semantically similar but not identical descriptions, or there may be some other acceptable variations. This increases code complexity and implementation time for every such edge case.
+You can write traditional code that would compare and analyze invoice data and line items, but it might be fairly challenging, since "rules" are usually flexible. For example, tables might include lines with semantically similar but not identical descriptions, or there may be some other acceptable variations. This increases code complexity and implementation time for every such edge case.
 
 Also, if discrepancies are detected, the usual next step is to write to the sender and request to update the invoice.
 
-LLMs are ideal for this job — they can analyze large amounts of text in any format, identify discrepancies and exceptions, then follow the instructions in prompts to generate a validation summary or email response in the required format and language.
+LLMs are ideal for this job. They can analyze large amounts of text in any format, identify discrepancies and exceptions, then follow the instructions in prompts to generate a validation summary or email response in the required format and language.
 
 [[[
 Here is the structure of the agent's inputs and outputs, as well as Tools that agent will require to perform the task:
@@ -62,7 +62,7 @@ Remember that Solutions can have multiple components such as apps, automations, 
 [[[
 Dismiss the Autopilot screen when you see the prompt to generate a new agent.
 
-You can explore Autopilot later. For now, you'll configure prompts and settings manually — click **Start fresh**.
+You can explore Autopilot later. For now, you'll configure prompts and settings manually. Click **Start fresh**.
 |30|
 ![Autopilot](3-configure-agent.images/3-autopilot.png){ .screenshot }
 ]]]
@@ -130,7 +130,7 @@ For Output arguments, copy paste below JSON into editor after switching to "**Ed
 [[[
 ![ChatGPT wizdom](3-configure-agent.images/7-gpt-logo.png){ .screenshot }
 |30|
-> ***"Precision in prompts, like in coding, leads to powerful and predictable results. If your prompt is messy, expect messy output. Treat it like code, and write every word with purpose!"*** — another piece of advice from gpt-4o
+> ***"Precision in prompts, like in coding, leads to powerful and predictable results. If your prompt is messy, expect messy output. Treat it like code, and write every word with purpose!"*** (another piece of advice from gpt-4o)
 ]]]
 
 
@@ -211,8 +211,8 @@ Analyze {{input.in_InvoicePDF}}.
 
 Next, our agent will need tools that we mentioned in the system prompt:
 
-- **InvoicesIXP** tool — uses the existing Invoice IXP project for data extraction
-- **Retrieve PO Data** tool — looks up Purchase Order details using the extracted PO ID
+- **InvoicesIXP** tool: uses the existing Invoice IXP project for data extraction
+- **Retrieve PO Data** tool: looks up Purchase Order details using the extracted PO ID
 
 [[[
 In canvas mode, select your agent and add a new Tool by clicking "**+**".
@@ -321,7 +321,7 @@ In **Studio Web** return to your **Maestro Agentic Process** and configure the s
 ![Agent task configured in Maestro](3-configure-agent.images/18-add-agent.png){ .screenshot }
 ]]]
 
-Pick outputs from the previous RPA Task (**Retrieve Invoice PDF**) and add them as inputs to the Agent — here is how you do it in your Agentic Task's Settings:
+Pick outputs from the previous RPA Task (**Retrieve Invoice PDF**) and add them as inputs to the Agent. Here is how you do it in your Agentic Task's Settings:
 
 ![Input mapping from robot output to agent input](3-configure-agent.images/19-agent-arguments.png){ .screenshot }
 
@@ -331,7 +331,7 @@ Note that Agent's outputs were also automatically added to the workflow, so you 
 ![Automatically generated Agent's outputs](3-configure-agent.images/20-agent-outputs.png){ .screenshot }
 ]]]
 
-Let's use Agent's Status (`out_Status`) and direct the process to the next step — either sending the invoice for payment, or towards manual review. 
+Let's use Agent's Status (`out_Status`) and direct the process to the next step: either sending the invoice for payment, or towards manual review. 
 
 Configure conditions as per the image. Note that expressions in condition allow using complex calculations, if required. For example, using **ToLower** function will make it a bit more reliable.
 
@@ -352,4 +352,4 @@ Process is ready for testing - click on that Debug button again!
 
 ![Process debug ](3-configure-agent.images/24-execution-audit.png){ .screenshot }
 
-Your agent is ready. However, in most cases you will need to come back multiple times and improve the prompt in order for it to be more flexible — this way users need to perform less manual validation and it will work more reliably.
+Your agent is ready. However, in most cases you will need to come back multiple times and improve the prompt in order for it to be more flexible. This way users need to perform less manual validation and it will work more reliably.

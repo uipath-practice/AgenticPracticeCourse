@@ -3,7 +3,7 @@
 !!! tip "Here is our plan for this lesson:"
 
     1. Run the agent in debug mode and test it from several different angles
-    2. Evaluate each response — did the agent use the right tools, cite its sources, and did write operations actually stick?
+    2. Evaluate each response: did the agent use the right tools, cite its sources, and did write operations actually stick?
     3. Understand evaluation options and publish your agent live
 
 ## Goal
@@ -114,7 +114,7 @@ Before sending your agent to production, you can test it in two ways:
 
 - Interactive testing in **Studio Web** with real-time execution logs.
 - Add results to evaluation sets with thumbs up/down feedback and view citations for source traceability.
-- Great for rapid iteration during development — test changes immediately and capture edge cases as you find them.
+- Great for rapid iteration during development: test changes immediately and capture edge cases as you find them.
 
 **Evaluation Sets**
 

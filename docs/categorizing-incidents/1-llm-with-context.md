@@ -14,13 +14,13 @@ Create a ServiceNow incident categorization agent in **Agent Builder**, configur
 
 ## How Context Grounding Works
 
-Without grounding, an LLM may produce plausible-sounding but incorrect category–subcategory pairs — combinations that don't exist in your system. Context Grounding anchors the agent to a real data source, so every decision traces back to valid entries in your context.
+Without grounding, an LLM may produce plausible-sounding but incorrect category-subcategory pairs: combinations that don't exist in your system. Context Grounding anchors the agent to a real data source, so every decision traces back to valid entries in your context.
 
 When the agent categorizes an incident, it references actual category and subcategory combinations from your data, eliminating the risk of inventing new ones.
 
 ## What the Evaluations Step Adds
 
-Evaluations let you run a batch of test cases against your agent before deploying it. You define expected outputs for a set of sample incidents, run the evaluation, and measure how well the agent performs across edge cases. This is a form of regression testing — it helps ensure that prompt changes or model upgrades don't break existing functionality.
+Evaluations let you run a batch of test cases against your agent before deploying it. You define expected outputs for a set of sample incidents, run the evaluation, and measure how well the agent performs across edge cases. This is a form of regression testing. It helps ensure that prompt changes or model upgrades don't break existing functionality.
 
 ## Steps
 
@@ -196,7 +196,7 @@ Every time I try to open the CRM software, it crashes immediately. I've already 
 
 In the output panel you'll see the agent send the request to the LLM and receive a response. But how does it determine the category names and the assignee email address?
 
-Without context grounding, the agent may return confident but inaccurate categories and assignee information—categories that don't actually exist in your system. This is the hallucination problem.
+Without context grounding, the agent may return confident but inaccurate categories and assignee information, including categories that don't actually exist in your system. This is the hallucination problem.
 
 To ground responses in real categories and look up the on-duty expert's email, you'll add two things:
 
@@ -205,7 +205,7 @@ To ground responses in real categories and look up the on-duty expert's email, y
 
 ### 3. Add context grounding
 
-Context Grounding provides the agent with a structured data source. The context is named **ServiceNow Incidents Categorization Information** and contains the valid Category–Subcategory pairs used in our training organization. It lists available categories and subcategories with a brief description for each:
+Context Grounding provides the agent with a structured data source. The context is named **ServiceNow Incidents Categorization Information** and contains the valid Category-Subcategory pairs used in our training organization. It lists available categories and subcategories with a brief description for each:
 
 ![What's behind the context grounding](1-llm-with-context.images/5-context-source.png){ .screenshot width="900" }
 
@@ -319,7 +319,7 @@ Test the agent again with the same CRM crash sample incident. Now review the **E
 
 ![Agent test output with execution trace](1-llm-with-context.images/10-agent-test-output.png){ .screenshot width="900" }
 
-The output should now show only valid categories and an assignee email retrieved from the lookup tool — no hallucinations. Congratulations!
+The output should now show only valid categories and an assignee email retrieved from the lookup tool, with no hallucinations. Congratulations!
 
 ### 6. Test with Evaluations
 

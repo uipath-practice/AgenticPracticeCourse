@@ -8,7 +8,7 @@
 
 ## What you built
 
-You created a conversational agent in **Agent Builder** that answers questions about invoices and ServiceNow tickets in real time. You grounded it in UiPath Security documentation using a **Context Grounding** index, then connected it to both RPA and API tools published in **Orchestrator**. Finally, you tested it across a data query, an incident lookup, a write operation, and a knowledge question — watching each tool call happen live.
+You created a conversational agent in **Agent Builder** that answers questions about invoices and ServiceNow tickets in real time. You grounded it in UiPath Security documentation using a **Context Grounding** index, then connected it to both RPA and API tools published in **Orchestrator**. Finally, you tested it across a data query, an incident lookup, a write operation, and a knowledge question, watching each tool call happen live.
 
 | Component | Role |
 |-----------|------|
@@ -32,7 +32,7 @@ When to use which agent type?
 
 ### 1. Deploy and share your agent
 
-Publish your agent from **Agent Builder** and share the endpoint with a colleague. Try asking it questions outside the grounded scope — notice how it handles topics it shouldn't answer.
+Publish your agent from **Agent Builder** and share the endpoint with a colleague. Try asking it questions outside the grounded scope and notice how it handles topics it shouldn't answer.
 
 ### 2. Review observability data
 

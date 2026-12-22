@@ -15,8 +15,8 @@ UiPath **Integration Service** is the fastest and most convenient way to automat
 
 Two connections are already configured in your tenant:
 
-- **Gmail** — a shared mailbox for sending automated emails
-- **Data Fabric** — shared data storage for structured records (tables, files, etc.)
+- **Gmail**: a shared mailbox for sending automated emails
+- **Data Fabric**: shared data storage for structured records (tables, files, etc.)
 
 Your platform administrators have prepared these connections. You don't need to configure authentication.
 

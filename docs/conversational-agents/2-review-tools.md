@@ -81,7 +81,7 @@ Before running actual tests, it's a good practice to add a welcome message and r
 [[[
 Set a **Welcome title** and **Welcome description**, then click **Edit starting prompts** to define the suggested questions that appear in the chat interface.
 
-Starting prompts appear as clickable chips in the chat interface. They're a quick way to kick off common test conversations — and to give end users a helpful starting point.
+Starting prompts appear as clickable chips in the chat interface. They're a quick way to kick off common test conversations and to give end users a helpful starting point.
 |50|
 ![Agent appearance settings showing welcome title, description, and Edit starting prompts button](2-review-tools.images/7-agent-appearance-settings.png){ .screenshot }
 ]]]
@@ -92,4 +92,4 @@ Click **Save** when done.
 
 ![Starting prompts builder showing six predefined prompt pairs ready to save](2-review-tools.images/8-starting-prompts-builder-W.png){ .screenshot width="900" }
 
-Your agent is now ready to use these tools confidently — let's give it a try!
+Your agent is now ready to use these tools confidently. Let's give it a try!

@@ -4,7 +4,7 @@
 
 ## Overview
 
-**UiPath Maestro** enables agentic orchestration — coordinating long-running enterprise processes between humans, robots, and AI agents across different systems of record and engagement. This exercise adds **IXP** (Intelligent eXtraction & Processing) to the mix, using it to extract structured invoice data from PDF documents.
+**UiPath Maestro** enables agentic orchestration: coordinating long-running enterprise processes between humans, robots, and AI agents across different systems of record and engagement. This exercise adds **IXP** (Intelligent eXtraction & Processing) to the mix, using it to extract structured invoice data from PDF documents.
 
 | Step | Focus |
 | ---: | :--- |

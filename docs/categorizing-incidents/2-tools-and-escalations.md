@@ -13,7 +13,7 @@ Add ServiceNow tools to your agent so it can retrieve and update live incident d
 
 ## How Tools Work
 
-Current version of Agent is good at making decisions and analyzing data. But it can't go and interact with databases and applications.. at least not yet! Tools extend what your agent can do. Instead of only analyzing text, the agent can now call external systems — querying ServiceNow for incident data and writing the categorization result back. 
+Current version of Agent is good at making decisions and analyzing data. But it can't go and interact with databases and applications.. at least not yet! Tools extend what your agent can do. Instead of only analyzing text, the agent can now call external systems: it queries ServiceNow for incident data and writes the categorization result back. 
 
 In order for Agent to interact with external systems we will add necessary Tools:
 
@@ -25,7 +25,7 @@ Each tool must have a description that tells the agent when and how to use it. D
 
 ## When to Escalate
 
-Escalation is not a failure — it is a design choice. Use it whenever the agent cannot establish a clear category and subcategory from the incident description. A well-configured escalation path is more valuable than an agent that guesses.
+Escalation is a design choice, so don't treat it as a failure. Use it whenever the agent cannot establish a clear category and subcategory from the incident description. A well-configured escalation path is more valuable than an agent that guesses.
 
 ## Steps
 

@@ -8,7 +8,7 @@
 
 ## What you built
 
-Everything works as planned! The process is now complete — it retrieves invoice PDFs, extracts and validates data using IXP, routes exceptions to human review, sends rejection emails, and stores approved records for payment processing. All orchestrated by Maestro.
+Everything works as planned! The process is now complete. It retrieves invoice PDFs, extracts and validates data using IXP, routes exceptions to human review, sends rejection emails, and stores approved records for payment processing. All orchestrated by Maestro.
 
 Using UiPath Platform services has never been so easy!
 
@@ -21,7 +21,7 @@ Summary:
 | **Human task** | Presents the mismatch summary in Action Center for review |
 | **API connectors** | Sends the rejection email and stores approved records in Data Fabric |
 
-This is a production-pattern process. The same design — Robot → Agent → Human → API — applies to a wide range of real-world document processing scenarios.
+This is a production-pattern process. The same design (Robot → Agent → Human → API) applies to a wide range of real-world document processing scenarios.
 
 ---
 
@@ -29,7 +29,7 @@ This is a production-pattern process. The same design — Robot → Agent → Hu
 
 ### 1. Publish and run your process from Maestro dashboard
 
-Your process is now complete. Publish it to your "**Personal Workspace**" and run it like any other UiPath process — it triggers robotic and agentic jobs automatically, in the right sequence, involving humans only when needed.
+Your process is now complete. Publish it to your "**Personal Workspace**" and run it like any other UiPath process. It triggers robotic and agentic jobs automatically, in the right sequence, involving humans only when needed.
 
 - Open your solution in **Studio Web**
 - Publish to your **Personal Workspace** 
@@ -55,7 +55,7 @@ After a few runs, head over to **Maestro** to explore execution details for each
 
 **Improve the agent prompt**
 
-- The current prompt misses some edge cases — similar-but-not-identical line item descriptions, for example.
+- The current prompt misses some edge cases, for example similar-but-not-identical line item descriptions.
 - Modify the system prompt and re-test with the same invoices.
 - Measure how the matching decision changes.
 
@@ -70,7 +70,7 @@ After a few runs, head over to **Maestro** to explore execution details for each
 - Introduce a new escalation path for high-value mismatches.
 - Connect the approval path to an additional downstream system.
 
-The skills you practiced here — prompt engineering, agentic orchestration, human-in-the-loop design, API integration — are the building blocks of modern enterprise automation. Keep experimenting. Change the prompts. Break things. Fix them. That's how it sticks.
+The skills you practiced here (prompt engineering, agentic orchestration, human-in-the-loop design, API integration) are the building blocks of modern enterprise automation. Keep experimenting. Change the prompts. Break things. Fix them. That's how it sticks.
 
 ---
 

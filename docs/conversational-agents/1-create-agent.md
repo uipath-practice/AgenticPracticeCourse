@@ -13,7 +13,7 @@ You'll create a working conversational agent that answers questions about invoic
 
 ## Why Autopilot Matters
 
-Configuring an agent from scratch can feel overwhelming. You need to choose the right tools, write clear instructions, and ensure everything works together. **Autopilot** handles the heavy lifting: it reads your natural-language description, scans **Orchestrator** for available tools and context sources, and generates a system prompt that brings it all together. Review the result and adjust — manually or via the Autopilot chat.
+Configuring an agent from scratch can feel overwhelming. You need to choose the right tools, write clear instructions, and ensure everything works together. **Autopilot** handles the heavy lifting: it reads your natural-language description, scans **Orchestrator** for available tools and context sources, and generates a system prompt that brings it all together. Review the result and adjust it, manually or via the Autopilot chat.
 
 ## Steps
 
@@ -34,7 +34,7 @@ A wizard appears asking what kind of agent you want to build.
 ![Agent type selection showing Conversational option with description field](1-create-agent.images/2-select-conversational-type.png){ .screenshot }
 |70|
 
-Choose **Conversational** — this type is designed for interactive dialogue where the agent answers user questions via continuous dialogue.
+Choose **Conversational**. This type is designed for interactive dialogue where the agent answers user questions via continuous dialogue.
 
 In the description field, tell **Autopilot** what your agent should do:
 
@@ -64,15 +64,15 @@ While **Autopilot** runs, it:
 
 ![List of available tools discovered by Autopilot, with Accept button highlighted](1-create-agent.images/4-available-tools.png){ .screenshot width="800" }
 
-Click **Accept** to confirm these tools will be available to your agent. Notice that you can only see tools you have permission to use, based on Orchestrator's role-based access controls (RBAC). When you publish and run this automation, the robot user needs those same permissions — otherwise tool calls will fail.
+Click **Accept** to confirm these tools will be available to your agent. Notice that you can only see tools you have permission to use, based on Orchestrator's role-based access controls (RBAC). When you publish and run this automation, the robot user needs those same permissions, otherwise tool calls will fail.
 
 ### 4. Review the generated system prompt
 
 **Autopilot** has now created a complete system prompt. This prompt defines:
 
-- **Role** — what the agent is (e.g., "You are an invoice and job query specialist")
-- **Tool Rules** — when and how to use each available tool
-- **Domain constraints** — what the agent should and shouldn't do
+- **Role**: what the agent is (e.g., "You are an invoice and job query specialist")
+- **Tool Rules**: when and how to use each available tool
+- **Domain constraints**: what the agent should and shouldn't do
 
 !!! tip 
     The system prompt is the agent's functional guide and job description. A well-written prompt is the difference between helpful and hallucinating.
@@ -108,7 +108,7 @@ After selecting the index, a configuration form appears.
 
 These settings control how the agent searches and retrieves information. 
 
-Use simple semantic search. You can increase the relevance threshold to 0.3–0.5 to narrow down results — useful for large documents like this one.
+Use simple semantic search. You can increase the relevance threshold to 0.3–0.5 to narrow down results, which is useful for large documents like this one.
 
 Your agent is now fully configured.
 |50|

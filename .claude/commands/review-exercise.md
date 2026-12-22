@@ -1,6 +1,6 @@
 Review an entire exercise against course standards. This includes all individual lesson checks plus cross-lesson coherence checks.
 
-Use the highest available model (Opus 4.6) for this review to ensure thoroughness.
+Use the highest available model for this review to ensure thoroughness.
 
 ## Input
 
@@ -147,6 +147,6 @@ For each page (overview, lessons, summary), report:
 - **Be thorough but practical.** Don't report 50 instances of the same issue — group them and give a count.
 - **Be specific.** Include file names, line numbers, and quote the problematic text.
 - **Reference Master files.** For each finding, cite which Master file and which rule applies.
-- **Use the highest model.** This review should use Opus 4.6 for maximum thoroughness and accuracy.
+- **Use the highest model.** Pick the most capable model available in the session.
 
 $ARGUMENTS
