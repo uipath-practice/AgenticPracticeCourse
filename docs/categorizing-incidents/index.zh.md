@@ -1,5 +1,5 @@
 ---
-source_hash: 5760bd52225a25fb54927c6473e1276d
+source_hash: 0937286c281c81df11664cc0183fcc8f
 ---
 
 # 技术支持事件分类
@@ -35,4 +35,4 @@ source_hash: 5760bd52225a25fb54927c6473e1276d
 | [**工具与升级**](2-tools-and-escalations.md) | 把智能体连接到 ServiceNow 的实时 API，并实现升级工作流。从真实系统获取事件详情，用分类决策更新工单，并通过 Action Center 把含糊不清的案例转交给人工审核者。 |
 
 !!! tip "训练环境"
-    登录 **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)**，并记得在本练习中使用租户 **AgenticPractice**。
+    登录 **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)**，并记得在本练习中使用租户 **AgenticPracticeCourse**。

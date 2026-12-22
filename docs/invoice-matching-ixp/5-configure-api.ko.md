@@ -1,5 +1,5 @@
 ---
-source_hash: 00bc0c6eafe79fb1a2aa2a6d33e25e7b
+source_hash: a5513db70b6f8b27ca85d10e6f89a3d2
 ---
 
 # 외부 서비스와 대화하기
@@ -11,7 +11,7 @@ source_hash: 00bc0c6eafe79fb1a2aa2a6d33e25e7b
 
 ## 목표
 
-마지막 두 작업을 추가해 엔드투엔드 프로세스를 완성합니다: **Reject** 경로에는 반려 이메일 커넥터를, **Approve** 경로에는 데이터 저장 커넥터를 추가합니다. 둘 다 **AgenticPractice** 테넌트에 이미 구성된 **Integration Service** 커넥터를 사용합니다.
+마지막 두 작업을 추가해 엔드투엔드 프로세스를 완성합니다: **Reject** 경로에는 반려 이메일 커넥터를, **Approve** 경로에는 데이터 저장 커넥터를 추가합니다. 둘 다 **AgenticPracticeCourse** 테넌트에 이미 구성된 **Integration Service** 커넥터를 사용합니다.
 
 ## Integration Service와 Data Fabric
 

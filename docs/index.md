@@ -8,7 +8,7 @@ This **Learner's Handbook** is your practical guide for the hands-on exercises. 
 
 !!! tip "Training Environment"
     - **Platform:** [**cloud.uipath.com/tpenlabs**](https://cloud.uipath.com/tpenlabs)
-    - **Tenant:** ***AgenticPractice***
+    - **Tenant:** ***AgenticPracticeCourse***
 
 ## What You'll Build
 

@@ -1,5 +1,5 @@
 ---
-source_hash: 00bc0c6eafe79fb1a2aa2a6d33e25e7b
+source_hash: a5513db70b6f8b27ca85d10e6f89a3d2
 ---
 
 # 与外部服务打交道
@@ -11,7 +11,7 @@ source_hash: 00bc0c6eafe79fb1a2aa2a6d33e25e7b
 
 ## 目标
 
-添加最后两个任务，完成端到端流程：在 **Reject** 路径上加一个拒绝邮件连接器，在 **Approve** 路径上加一个数据存储连接器。两者都使用 **AgenticPractice** 租户中已配置好的 **Integration Service** 连接器。
+添加最后两个任务，完成端到端流程：在 **Reject** 路径上加一个拒绝邮件连接器，在 **Approve** 路径上加一个数据存储连接器。两者都使用 **AgenticPracticeCourse** 租户中已配置好的 **Integration Service** 连接器。
 
 ## Integration Service 与 Data Fabric
 

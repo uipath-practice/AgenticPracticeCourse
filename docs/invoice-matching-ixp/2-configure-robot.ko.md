@@ -1,5 +1,5 @@
 ---
-source_hash: c01d26dc66684d55d48cf49b74d87d66
+source_hash: 6621ad881491a6728ad946d5a48efc22
 ---
 
 # 로봇으로 작업 자동화하기
@@ -32,7 +32,7 @@ Studio Web에서 구성하기 전에 먼저 익숙해지세요. Orchestrator에�
 
 ### 1. Agentic Process 만들기
 
-[**Studio Web**](https://cloud.uipath.com/tpenlabs/studio_/projects)에서 올바른 테넌트(**AgenticPractice**)에서 작업 중인지 확인한 뒤, **Create New**를 클릭하고 **Agentic Process**를 선택합니다. 인보이스와 PO 매칭을 수행할 에이전틱 오케스트레이션 워크플로를 위한 새 프로젝트가 만들어집니다:
+[**Studio Web**](https://cloud.uipath.com/tpenlabs/studio_/projects)에서 올바른 테넌트(**AgenticPracticeCourse**)에서 작업 중인지 확인한 뒤, **Create New**를 클릭하고 **Agentic Process**를 선택합니다. 인보이스와 PO 매칭을 수행할 에이전틱 오케스트레이션 워크플로를 위한 새 프로젝트가 만들어집니다:
 
 ![Studio Web의 새 Agentic Process](2-configure-robot.images/1-new-agentic-process.png){ .screenshot }
 

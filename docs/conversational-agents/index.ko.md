@@ -1,5 +1,5 @@
 ---
-source_hash: 4262ca8efeab28bc0918d9c0e797205c
+source_hash: dc45b7218d93465f31bca2f9c37267bf
 ---
 
 # 대화형 에이전트
@@ -17,4 +17,4 @@ source_hash: 4262ca8efeab28bc0918d9c0e797205c
 | [**대화 테스트하기**](3-testing-conversations.md) | 여러 각도에서 대화를 실행하고 응답 품질 평가하기 |
 
 !!! tip "실습 환경"
-    **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)**에 로그인하고, 이 실습에서는 **AgenticPractice** 테넌트를 사용해야 한다는 점을 기억하세요.
+    **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)**에 로그인하고, 이 실습에서는 **AgenticPracticeCourse** 테넌트를 사용해야 한다는 점을 기억하세요.

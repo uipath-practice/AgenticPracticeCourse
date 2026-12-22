@@ -1,5 +1,5 @@
 ---
-source_hash: 5760bd52225a25fb54927c6473e1276d
+source_hash: 0937286c281c81df11664cc0183fcc8f
 ---
 
 # 기술 지원 인시던트 분류하기
@@ -35,4 +35,4 @@ Agent Builder는 로우코드 환경을 제공해 자동화 역량의 문턱을 
 | [**도구와 에스컬레이션**](2-tools-and-escalations.md) | 에이전트를 ServiceNow의 실제 API에 연결하고 에스컬레이션 워크플로를 구현합니다. 실제 시스템에서 인시던트 상세 정보를 조회하고, 분류 결과로 티켓을 업데이트하고, 모호한 케이스는 Action Center를 통해 휴먼 리뷰어에게 전달합니다. |
 
 !!! tip "실습 환경"
-    **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)**에 로그인하고, 이 실습에서는 **AgenticPractice** 테넌트를 사용해야 한다는 점을 기억하세요.
+    **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)**에 로그인하고, 이 실습에서는 **AgenticPracticeCourse** 테넌트를 사용해야 한다는 점을 기억하세요.

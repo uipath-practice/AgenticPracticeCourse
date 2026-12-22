@@ -7,7 +7,7 @@
 
 ## Goal
 
-Complete the end-to-end process by adding two final tasks: a rejection email connector on the **Reject** path, and a data storage connector on the **Approve** path. Both use **Integration Service** connectors already configured in **AgenticPractice** tenant.
+Complete the end-to-end process by adding two final tasks: a rejection email connector on the **Reject** path, and a data storage connector on the **Approve** path. Both use **Integration Service** connectors already configured in **AgenticPracticeCourse** tenant.
 
 ## Integration Service and Data Fabric
 

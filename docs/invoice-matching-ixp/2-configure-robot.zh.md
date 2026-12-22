@@ -1,5 +1,5 @@
 ---
-source_hash: c01d26dc66684d55d48cf49b74d87d66
+source_hash: 6621ad881491a6728ad946d5a48efc22
 ---
 
 # 使用机器人自动化任务
@@ -32,7 +32,7 @@ source_hash: c01d26dc66684d55d48cf49b74d87d66
 
 ### 1. 创建智能体流程
 
-在 [**Studio Web**](https://cloud.uipath.com/tpenlabs/studio_/projects) 中，确认你在正确的租户（**AgenticPractice**）下构建，点击 **Create New**（新建）并选择 **Agentic Process**（智能体流程）。这会创建一个新项目，用于承载我们执行发票与 PO 匹配的智能体编排工作流：
+在 [**Studio Web**](https://cloud.uipath.com/tpenlabs/studio_/projects) 中，确认你在正确的租户（**AgenticPracticeCourse**）下构建，点击 **Create New**（新建）并选择 **Agentic Process**（智能体流程）。这会创建一个新项目，用于承载我们执行发票与 PO 匹配的智能体编排工作流：
 
 ![在 Studio Web 中新建智能体流程](2-configure-robot.images/1-new-agentic-process.png){ .screenshot }
 

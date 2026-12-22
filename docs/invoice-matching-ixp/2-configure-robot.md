@@ -28,7 +28,7 @@ Get familiar with it before configuring it in Studio Web: open the **2-Way Match
 
 ### 1. Create the Agentic Process
 
-In [**Studio Web**](https://cloud.uipath.com/tpenlabs/studio_/projects), make sure you are building in the right Tenant (**AgenticPractice**), click **Create New** and select **Agentic Process**. This will create a new project for our Agentic Orchestration workflow that will perform Invoice and PO matching:
+In [**Studio Web**](https://cloud.uipath.com/tpenlabs/studio_/projects), make sure you are building in the right Tenant (**AgenticPracticeCourse**), click **Create New** and select **Agentic Process**. This will create a new project for our Agentic Orchestration workflow that will perform Invoice and PO matching:
 
 ![New Agentic Process in Studio Web](2-configure-robot.images/1-new-agentic-process.png){ .screenshot }
 

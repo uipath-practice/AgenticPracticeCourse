@@ -1,5 +1,5 @@
 ---
-source_hash: 6c657e3a52ade9e9e4015f57768a1908
+source_hash: 1605b9ef02c02e4c323608c62df2c187
 ---
 
 # 欢迎来到 UiPath 工作坊
@@ -12,7 +12,7 @@ source_hash: 6c657e3a52ade9e9e4015f57768a1908
 
 !!! tip "训练环境"
     - **平台：** [**cloud.uipath.com/tpenlabs**](https://cloud.uipath.com/tpenlabs)
-    - **租户：** ***AgenticPractice***
+    - **租户：** ***AgenticPracticeCourse***
 
 ## 你将构建什么
 

@@ -1,5 +1,5 @@
 ---
-source_hash: 2142a6a628adcede5757003c0470160d
+source_hash: 00f1c4a6431f4e5c9178c9eedc38e660
 ---
 
 # IXP로 인보이스 매칭하기
@@ -19,4 +19,4 @@ source_hash: 2142a6a628adcede5757003c0470160d
 | [**API 통합 구성하기**](5-configure-api.md) | 반려 이메일 발송과 결제 처리를 위한 승인 인보이스 저장 |
 
 !!! tip "실습 환경"
-    **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)**에 로그인하고, 이 실습에서는 **AgenticPractice** 테넌트를 사용해야 한다는 점을 기억하세요.
+    **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)**에 로그인하고, 이 실습에서는 **AgenticPracticeCourse** 테넌트를 사용해야 한다는 점을 기억하세요.
