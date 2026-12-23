@@ -18,7 +18,7 @@ Create a Maestro BPMN process, import your BPMN diagram, and connect the first t
 
 In this simulated scenario, the company processes hundreds of invoices per day. Data is stored in ERP and Accounts Payable systems that don't always have APIs or direct database access. RPA automation using UI interaction is often the only way to extract that data, and this is where UiPath shines.
 
-There's a queue of invoices waiting to be processed, and an external transaction handling mechanism that lets the automation pick up the next one. The robot retrieves the invoice, extracts data from the PDF, then finds and retrieves the original Purchase Order sent to the supplier. It outputs details of both documents in JSON format for the agent to process.
+There's a queue of invoices waiting to be processed, and an external transaction handling mechanism that lets the automation pick up the next one. The robot retrieves the invoice and outputs the PDF file with its file name. In the next lesson, the agent takes that PDF, extracts the data, and looks up the original Purchase Order sent to the supplier.
 
 The **RetrieveInvoiceDocument** process simulates this retrieval and outputs a sample invoice as a PDF file, along with the file location in Orchestrator's Storage Bucket. The process has already been configured in Orchestrator in the **2-Way Matching IXP** folder, so you will not need to write it.
 
@@ -81,7 +81,7 @@ Try to run it by clicking "**Debug**" button in the upper left corner, and then 
 
 In our scenario, company processes hundreds of Invoices per day, ranging from Office Supplies and Computer Equipment. Data is stored in ERP and Accounts Payable or billing systems that unfortunately not always have APIs or database access, and therefore **RPA automation** using UI interaction is the only way to extract that data.
 
-Let's assume that there is a queue of Invoices for processing and an external transaction handling mechanism which allows to wait and extract the next Invoice for processing. Automation retrieves Invoice, extracts data from PDF, then finds and retrieves associated original Purchase Order that was sent to Supplier originally. It outputs details of both documents in JSON format for our Agentic Automation to process.
+Let's assume that there is a queue of Invoices for processing and an external transaction handling mechanism which allows to wait and extract the next Invoice for processing. Automation retrieves the Invoice and outputs the PDF file with its file name for our Agentic Automation to process. Extracting the data and finding the original Purchase Order is the agent's job.
 
 [[[
 ![RetrieveInvoiceDocument process in Orchestrator](2-configure-robot.images/5-start-wait-rpa.png){ .screenshot }
