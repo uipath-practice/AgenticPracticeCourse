@@ -248,7 +248,7 @@ The summary page celebrates completion and gives the learner directions for what
 
 - **Congratulations admonition** — One sentence summarizing what was built
 - **What you built** — 2–3 sentences, then a component/role table
-- **Next steps** — Practical steps: publish, run, explore dashboards
+- **Next steps** — Practical steps: deploy, run, explore dashboards
 - **Keep iterating** — 2–3 suggestions for extending or improving the exercise
 - **Learn more** — Table with links to documentation, academy, community. Pull links from `documentation.txt` in the exercise folder.
 
@@ -277,9 +277,9 @@ Two to three sentences summarizing the end-to-end process and what makes it work
 
 ## Next steps
 
-### 1. Publish and run your process
+### 1. Deploy and run your process
 
-Brief instructions on publishing and triggering a run.
+Brief instructions on deploying and triggering a run.
 
 ### 2. Explore the results
 

@@ -32,6 +32,7 @@ AgenticPracticeCourse/
 │   └── <exercise-slug>/              ← One folder per exercise (see below)
 ├── Archive/                           ← Archived exercises and lessons (gitignored)
 │   └── <exercise-slug>/              ← One folder per archived exercise
+├── overrides/                         ← Theme overrides: portal icon next to the language selector
 ├── hooks/
 │   └── split_cols.py                  ← MkDocs hook: two-column layout shorthand
 ├── scripts/                           ← Screenshot metadata extraction pipeline

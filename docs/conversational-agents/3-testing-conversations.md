@@ -4,7 +4,7 @@
 
     1. Run the agent in debug mode and test it from several different angles
     2. Evaluate each response: did the agent use the right tools, cite its sources, and did write operations actually stick?
-    3. Understand evaluation options and publish your agent live
+    3. Understand evaluation options and deploy your agent live
 
 ## Goal
 
@@ -125,9 +125,9 @@ Before sending your agent to production, you can test it in two ways:
 
 ### 7. Going live
 
-Just like any other UiPath solution, your agent needs to be published and deployed into a folder.
+Just like any other UiPath solution, your agent needs to be deployed into a folder.
 
-To avoid too many copies, you can use this one published into Conversational Agent folder for everyone: [direct link](https://cloud.uipath.com/tpenlabs/AgenticPractice/autopilotforeveryone_/conversational-agents/?agentId=418563&mode=embedded). It will appear in Deployed Agents list and you can monitor statistics and usage data. Feedback sent by users will be also populated here:
+To avoid too many copies, you can use this one deployed into Conversational Agent folder for everyone: [direct link](https://cloud.uipath.com/tpenlabs/AgenticPractice/autopilotforeveryone_/conversational-agents/?agentId=418563&mode=embedded). It will appear in Deployed Agents list and you can monitor statistics and usage data. Feedback sent by users will be also populated here:
 
 ![Agent's Dashboard](3-testing-conversations.images/9-agent-dashboard-W.png){ .screenshot }
 

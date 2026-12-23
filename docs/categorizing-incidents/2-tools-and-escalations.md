@@ -42,7 +42,7 @@ Open your agent in **Agent Builder** and go to the **Tools** tab, or click "**+*
 [[[
 We also need to specify which ServiceNow **Connection** the tool is going to use. Integration Service Connection is a saved, authorized authentication configuration that allows services in UiPath platform to securely connect to third-party applications. 
 
-Select the shared ServiceNow connection from the **ServiceNow Incidents** folder. 
+Select **Shared ServiceNow Connection** from the **ServiceNow Incidents** folder. 
 
 |50|
 ![Shared ServiceNow connection selected](2-tools-and-escalations.images/2-servicenow-connection.png){ .screenshot }
@@ -50,7 +50,7 @@ Select the shared ServiceNow connection from the **ServiceNow Incidents** folder
 
 ### 2. Add tool: Update ServiceNow Incident 
 
-Add the **UpdateServiceNowIncident** tool same way. Note that's an existing RPA process that should be already published to Orchestrator in folder "**ServiceNow Incidents**". This tool is going to be used by the agent to update the ServiceNow incidents, after categorization is done.
+Add the **UpdateServiceNowIncident** tool same way. Note that's an existing RPA process that should be already deployed to Orchestrator in folder "**ServiceNow Incidents**". This tool is going to be used by the agent to update the ServiceNow incidents, after categorization is done.
 
 [[[
 Configure its argument descriptions as follows:
@@ -58,27 +58,27 @@ Configure its argument descriptions as follows:
 ```css hl_lines="1" 
 Assignee 
 ```
-```
+```text
 Assignee email address
 ```
 
 ```css hl_lines="1"
 IncidentID
 ```
-```
-The ID of the ServiceNow incident — do not use the Incident Number
+```text
+The ID of the ServiceNow incident, do not use the Incident Number
 ```
 
 ```css hl_lines="1"
 Category
 ```
-```
+```text
 The Category of the ServiceNow incident
 ``` 
 ```css hl_lines="1"
 Subcategory
 ```
-```
+```text
 The Subcategory of the ServiceNow incident
 ```
 |50|
@@ -95,15 +95,15 @@ You'll now simplify the agent's input arguments. With the tools you've added, th
 
 
 [[[
-Name:
-```css hl_lines="1" 
+In **Data Manager**, remove the two existing inputs and add this one. Set its type to **Text (String)** and select **Required**.
+```css hl_lines="1"
 IncidentNumber
 ```
-|30|
-Description:
-```
+```text
 ServiceNow Incident Number
 ```
+|50|
+![IncidentNumber as the only input argument in Data Manager](2-tools-and-escalations.images/4-incident-number-input.png){ .screenshot }
 ]]]
 
 
@@ -152,7 +152,7 @@ Next, we need to explain to the Agent what these tools are for and when to use t
 
         - Determine the Incident Category and Subcategory based on Description and Short Description from Categorization Information Context.
         - Context contains table with only possible Category-Subcategory pairs. Do not mix Category-Subcategory pairs if specific pair is not present in the context. Do not generate new categories if they are not present in the context.
-        - Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category..
+        - Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category.
         - Once categories have been established, determine the on-duty Assignee email address who handles this type of requests by calling Assignee Lookup automation.
 
     +- If Category, Subcategory and Assignee have been successfully established, update the ticket by running UpdateServiceNowIncident tool.
@@ -180,7 +180,7 @@ You are a ServiceNow Incidents categorization agent, an AI assistant tasked with
 
 - Determine the Incident Category and Subcategory based on Description and Short Description from Categorization Information Context.
 - Context contains table with only possible Category-Subcategory pairs. Do not mix Category-Subcategory pairs if specific pair is not present in the context. Do not generate new categories if they are not present in the context.
-- Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category..
+- Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category.
 - Once categories have been established, determine the on-duty Assignee email address who handles this type of requests by calling Assignee Lookup automation.
 
 - If Category, Subcategory and Assignee have been successfully established, update the ticket by running UpdateServiceNowIncident tool.
@@ -197,7 +197,7 @@ In the ExecutionDetails, provide:
 
 With this setup we should have given agent necessary instructions, related tools, and context for analysis. Time to give it a try using some ServiceNow incidents!
 
-Open **[Ticket Management App](https://cloud.uipath.com/tpenlabs/apps_/default/run/production/ef96660c-6e95-4f8f-b8b6-b1c42f06edf1/80928442-e08c-4123-8b34-68577ed98704/ID771c3646cad34360806fde5bc13a47a3?el=VB&uts=true)**, update Tag with your name and app will show you all tickets generated with this Tag within last 2 days, if any. If you have no new tickets, feel free to generate few, but don't forget to set your name as Tag before hitting "Generate".
+Open **[Ticket Management App](https://cloud.uipath.com/tpenlabs/apps_/default/run/production/b0183de0-f112-48fa-9e86-2bf1024445da/fad27e6c-fe43-40fd-bc2e-54b6d32f79ed/ID5c25dc707b01453bba9b59f7df2da61b?el=VB&uts=true)**, update Tag with your name, and the app will show you all tickets generated with this Tag within the last 2 days, if any. If you have no new tickets, generate a few, but don't forget to set your name as Tag before hitting "Generate".
 
 ![Generating incidents in Ticket Management App](2-tools-and-escalations.images/4-generate-incidents-W.png){ .screenshot width="900" }
 
@@ -240,7 +240,7 @@ Configure the escalation outcomes:
 - **Stop** → **End** execution
 
 !!! tip
-    You probably noticed that we didn't touch arguments like **in_Description**. With this unambigous name and given all the context, agent will be able to figure out what to put there. Or maybe not? Our advise for production implementation: better be too "specific" than a little bit "sorry".
+    You probably noticed that we didn't touch arguments like **in_Description**. With such unambiguous names and all the context it has, the agent will be able to figure out what to put there. Or maybe not? Our advice for a production implementation: better be too "specific" than a little bit "sorry".
 |50|
 ![Escalation tool configuration with prompt and arguments](2-tools-and-escalations.images/7-escalation-config.png){ .screenshot }
 ]]]

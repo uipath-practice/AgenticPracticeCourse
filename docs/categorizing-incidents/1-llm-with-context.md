@@ -28,7 +28,7 @@ Evaluations let you run a batch of test cases against your agent before deployin
 
 
 [[[
-In **Studio Web**, create a new **Agent Solution**.
+In **Studio Web**, click **Create New** and select **Agent** under **Building Blocks**. This creates a new solution with an agent inside.
 |30|
 ![Creating a new Agent in Studio Web](1-llm-with-context.images/1-create-agent.png){ .screenshot }
 ]]]
@@ -59,17 +59,17 @@ ServiceNow Incidents Management Agent
 
 
 [[[
-Open the **Data Manager** panel. Add the following **Input Arguments**. Type should be **String**.
+Open the **Data Manager** panel. Add the following **Input Arguments**. Type should be **Text (String)**.
 ```css hl_lines="1"
 IncidentShortDescription
 ```
-```
+```text
 Short description of the ServiceNow incident
 ```
 ```css hl_lines="1"
 IncidentDescription
 ```
-```
+```text
 Full description of the ServiceNow incident
 ```
 |50|
@@ -106,7 +106,7 @@ Details and results of classification
 
 ]]]
 
-Luckily, you can import them at once by **switching to JSON editor mode** and pasting the below JSON schema:
+Luckily, you can import them at once by **switching to JSON editor mode** (the **< >** icon next to **Outputs**) and pasting the below JSON schema:
 
 [[[
 ```json
@@ -198,6 +198,10 @@ In the output panel you'll see the agent send the request to the LLM and receive
 
 Without context grounding, the agent may return confident but inaccurate categories and assignee information, including categories that don't actually exist in your system. This is the hallucination problem.
 
+![Agent output without grounding, with an invented subcategory and an empty assignee](1-llm-with-context.images/4-ungrounded-output-W.png){ .screenshot width="900" }
+
+In this run, the agent came up with the subcategory **Application Crash**, which isn't on the training organization's list. It left **AssigneeEmail** empty and explained in **ExecutionDetails** that it had no on-duty contact information. Your result may differ.
+
 To ground responses in real categories and look up the on-duty expert's email, you'll add two things:
 
 - Context Grounding
@@ -221,7 +225,7 @@ This gives the agent the structured data it needs to categorize any incoming tic
 
 
 Select **ServiceNow Incidents Categorization Information** from the available resources under the **ServiceNow Incidents** folder and add it with following description: 
-```
+```text
 Use this context when you need to establish the Category and Subcategory of ServiceNow incidents
 ```
 
@@ -238,10 +242,21 @@ Click the **+** button in the Explorer and choose **Import existing** to add it 
 
 
 [[[
-Search for "SNOW Assignee" and select **SNOW Assignee Lookup Automation**.
+Search for "SNOW Assignee", select **SNOW Assignee Lookup Automation**, and click **Add selected**.
 |30|
 ![Selecting SNOW Assignee Lookup Automation](1-llm-with-context.images/7-select-assignee-lookup.png){ .screenshot }
 ]]]
+
+??? tip "Can't find the project in the list?"
+    Create your own copy from the template first:
+
+    1. Go back to the **Studio Web** home page and open the **Templates** tab.
+    2. Search for "SNOW" and find **SNOW Assignee Lookup Solution Template**.
+    3. Open its menu (**⋮**) and select **New solution from template**, then **Create in Cloud Workspace**.
+
+        ![Creating a solution from the SNOW Assignee Lookup template](1-llm-with-context.images/7-solution-from-template-W.png){ .screenshot width="900" }
+
+    4. Return to your ServiceNow Incidents Management Solution and choose **Import existing** again. The project is now in the list.
 
 Add this automation as a tool to your agent. Click **Add tool** in the **Tools** section, then select **RPA workflow**.
 
@@ -291,14 +306,14 @@ Use this tool to determine the email address of the current on-duty expert for a
     ```
 
 
-```markdown hl_lines="3 10" title="Update the System Prompt to reference both the context and the tool:"
+```markdown hl_lines="5 6 7 8" title="Update the System Prompt to reference both the context and the tool:"
 You are a ServiceNow Incidents categorization agent, an AI assistant tasked with managing newly created ServiceNow incidents. Your primary responsibility is to analyze incident details and determine the correct Category, Subcategory, and Assignee email address for each incident.
 
 # Categorize the incident
 
 - Determine the Incident Category and Subcategory based on Description and Short Description from Categorization Information Context.
 - Context contains table with only possible Category-Subcategory pairs. Do not mix Category-Subcategory pairs if specific pair is not present in the context. Do not generate new categories if they are not present in the context.
-- Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category..
+- Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category.
 - Once categories have been established, determine the on-duty Assignee email address who handles this type of requests by calling Assignee Lookup automation.
 
 # Summarize the actions taken. 
@@ -325,7 +340,13 @@ The output should now show only valid categories and an assignee email retrieved
 
 Evaluations are a form of regression testing that automatically validate results against a predefined set of inputs. For now, run the evaluation set to confirm the agent handles all eight scenarios correctly. You'll explore Evaluations further in the next step.
 
-Go to the Evaluation sets tab and click **Import**. 
+Open **Evaluation Sets** in the Explorer. Click the arrow next to **Create** and select **Import**.
+
+![Import option in the Create menu of Evaluation Sets](1-llm-with-context.images/11-import-evaluation-set-W.png){ .screenshot width="900" }
+
+Choose **Paste JSON array**:
+
+![Import datasets dialog with the Paste JSON array option](1-llm-with-context.images/11-paste-json-array-W.png){ .screenshot width="900" }
 
 ??? tip "Evaluation set"
     Paste the JSON below into the text field. After import you should see several evaluations.

@@ -211,7 +211,7 @@ For short configuration expressions, use ` ```css ` for readable highlighting:
 
 ```markdown
 ```css
-vars.outStatus.ToLower()=="full match"
+vars.outStatus.toLowerCase() == "full match"
 ` ` `
 ```
 

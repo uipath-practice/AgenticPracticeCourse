@@ -227,7 +227,7 @@ Map the outputs from the previous IXP extraction task as inputs to the Agent:
 Configure the **Exclusive Gateway** using the agent's status output. Set **Flagged** as the default path (routes to human review):
 
 ```css
-vars.outStatus.ToLower()=="approved"
+vars.outStatus.toLowerCase() == "approved"
 ```
 
 ![Gateway configuration with expression](configure-agent.images/11-exclusive-gateway.png){ .screenshot }

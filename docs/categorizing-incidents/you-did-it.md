@@ -26,10 +26,10 @@ Your agent takes an Incident Number, retrieves the full ticket from **ServiceNow
 
 ### 1. Run your agent on live incidents
 
-Your agent is ready to run on demand. Publish the solution to your **Personal Workspace** and trigger it from **Orchestrator**, passing a real Incident Number as input.
+Your agent is ready to run on demand. Deploy the solution to your **Personal Workspace** and trigger it from **Orchestrator**, passing a real Incident Number as input.
 
 - Open the solution in **Studio Web**
-- Publish to your **Personal Workspace**
+- Deploy to your **Personal Workspace**
 - Trigger a run from **Orchestrator** and pass a live incident number
 - Review the Execution Trace in **Agent Builder** to verify every step: retrieval, categorization, lookup, and update
 

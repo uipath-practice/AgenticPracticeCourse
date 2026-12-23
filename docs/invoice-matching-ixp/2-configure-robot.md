@@ -2,7 +2,7 @@
 
 !!! tip "Here is our plan for this lesson:"
 
-    1. Create a **Maestro** agentic process in **Studio Web** and import your BPMN diagram
+    1. Create a **Maestro** BPMN process in **Studio Web** and import your BPMN diagram
 
     2. Connect the RPA robotic task to the **RetrieveInvoiceDocument** process
 
@@ -12,7 +12,7 @@
 
 ## Goal
 
-Create a Maestro Agentic Process, import your BPMN diagram, and connect the first task to the **RetrieveInvoiceDocument** RPA process. The robot simulates retrieving an invoice PDF and outputs the file name stored in a Storage Bucket. The agent in the next step will extract structured data from that PDF using IXP.
+Create a Maestro BPMN process, import your BPMN diagram, and connect the first task to the **RetrieveInvoiceDocument** RPA process. The robot simulates retrieving an invoice PDF and outputs the file name stored in a Storage Bucket. The agent in the next step will extract structured data from that PDF using IXP.
 
 ## About the Robot Process
 
@@ -26,20 +26,20 @@ Get familiar with it before configuring it in Studio Web: open the **2-Way Match
 
 ## Steps
 
-### 1. Create the Agentic Process
+### 1. Create the BPMN process
 
-In [**Studio Web**](https://cloud.uipath.com/tpenlabs/studio_/projects), make sure you are building in the right Tenant (**AgenticPracticeCourse**), click **Create New** and select **Agentic Process**. This will create a new project for our Agentic Orchestration workflow that will perform Invoice and PO matching:
+In [**Studio Web**](https://cloud.uipath.com/tpenlabs/studio_/projects), make sure you are building in the right Tenant (**AgenticPracticeCourse**), click **Create New** and select **BPMN** under **Maestro Orchestrate**. This will create a new project for our Agentic Orchestration workflow that will perform Invoice and PO matching:
 
-![New Agentic Process in Studio Web](2-configure-robot.images/1-new-agentic-process.png){ .screenshot }
+![BPMN option in the Start building dialog of Studio Web](2-configure-robot.images/1-new-agentic-process.png){ .screenshot }
 
 [[[
 Now let's import our BPMN diagram.
 
-Open **Project Explorer**, right-click on the Agentic Process, and select **Import BPMN**.
+Open the **Explorer**, right-click your new BPMN project, and select **Import BPMN**.
 
 Select the `.bpmn` file you exported in the previous step or use this **[sample BPMN file](dependencies/2-Way%20Matching%20Process.bpmn)**. The diagram will be added to your project.
 |50|
-![BPMN diagram imported into Studio Web](2-configure-robot.images/2-import-bpmn.png){ .screenshot }
+![Import BPMN option in the project menu](2-configure-robot.images/2-import-bpmn.png){ .screenshot }
 ]]]
 
 [[[
@@ -60,10 +60,10 @@ So, don't forget to reinforce your good habits and clean up your project:
 
 - rename your solution and process into **2-Way Matching Solution** and **2-Way Matching Process**
 |70|
-```
+```text
 2-Way Matching Solution
 ```
-```
+```text
 2-Way Matching Process
 ```
 ]]]
@@ -102,13 +102,13 @@ The process has already been configured in Orchestrator in the **2-Way Matching 
 Once you have validated that the process has everything it needs, go back to **Studio Web** and update your task:
 
 - Open the properties panel by clicking on the task.
-- Select **Start and wait for RPA workflow** as the action type.
+- Open the **Action** list, go to **Workflows**, and select **Start and wait for RPA workflow**.
 
 ![Start and wait for RPA workflow selected in task properties](2-configure-robot.images/8-configure-rpa.png){ .screenshot }
 
 
 [[[
-In the task properties, search for **RetrieveInvoiceDocument** from the **2-Way Matching IXP** folder and select it.
+In the **Automation** field, search for **RetrieveInvoiceDocument** from the **2-Way Matching IXP** folder and select it.
 |70|
 ![RetrieveInvoiceDocument selected from 2-Way Matching IXP folder](2-configure-robot.images/8-configure-rpa-process.png){ .screenshot }
 ]]]
@@ -117,7 +117,7 @@ In the task properties, search for **RetrieveInvoiceDocument** from the **2-Way 
 [[[
 Maestro will load the inputs and outputs for this RPA automation right away.
 
-- Don't forget to set a value for **in_FailureProbability**. This is the probability, in percent, that the invoice won't match the PO. A value of **90** works well, so you can go through the validation path often while testing. You can change it any time before publishing the final version.
+- Don't forget to set a value for **in_FailureProbability**. This is the probability, in percent, that the invoice won't match the PO. A value of **90** works well, so you can go through the validation path often while testing. You can change it any time before deploying the final version.
 |70|
 ![Input and output arguments loaded for RetrieveInvoiceDocument](2-configure-robot.images/9-configure-rpa-arguments.png){ .screenshot }
 ]]]

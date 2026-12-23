@@ -33,7 +33,7 @@ The process should send a rejection email when an invoice fails validation. The 
 
 
 [[[
-In your **Maestro Agentic Process**, select the task on the **Reject** path and set the action type to **Execute Connector Activity**.
+In your **2-Way Matching Process**, select the task on the **Reject** path and set the action type to **Execute Connector Activity**.
 
 Use the "**Shared Gmail Connection**" and pick "**Send Email**" activity.
 |30|

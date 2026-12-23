@@ -55,7 +55,7 @@ Find the **2WM Validation App IXP Template** in the list, select it, and click *
 ![Add project dialog with validation template selected](4-configure-human-validation.images/4-import-template.png){ .screenshot }
 ]]]
 
-After the app appears in your solution, review its structure to understand the design approach. 
+After the app appears in your solution, rename it to **2WM Validation App IXP**. Then review its structure to understand the design approach. 
 
 - Structure of the App **UI elements** - this is how validation task appears in front of the user.
 
@@ -68,13 +68,13 @@ Open the **MainPage** in the app designer:
 
 ![App designer showing the validation interface layout and components](4-configure-human-validation.images/5-app-structure-W.png){ .screenshot width="900" }
 
-Review the app's **input** and **output** configuration. This shows what data the Agent will send in, and what the reviewer's decision will produce.
+Review the app's **input** and **output** configuration. This shows what data the Agent and the RPA workflow will send in, and what the reviewer's decision will produce.
 
-![App configuration showing inputs from Agent and output decisions](4-configure-human-validation.images/6-app-arguments-W.png){ .screenshot width="900" }
+![App configuration showing its inputs and output decisions](4-configure-human-validation.images/6-app-arguments-W.png){ .screenshot width="900" }
 
 ### 2. Configure the human task in Maestro
 
-Go back to your **Agentic Process** in Maestro and configure the validation task on the **Failed Match** path as an Action App Task.
+Go back to your **2-Way Matching Process** and configure the validation task on the **Failed Match** path as an Action App Task.
 
 
 [[[
@@ -99,14 +99,22 @@ In **Advanced Options**, assign the task to yourself so you don't have to search
 
 [[[
 
-Map the Agent's outputs to the App's inputs, same way we did with agent.
+The validation app brings all the data together on a single screen, so its inputs come from two earlier steps. Map them in the **Inputs** section, same way we did with the agent.
 
-In the Inputs section, connect `out_DocumentsHTML` and `out_SuggestedResponse` from your Agent to the corresponding app input fields.
+From your Agent:
+
+- `out_SuggestedResponse` → `in_SuggestedResponse`
+- `out_DocumentsHTML` → `in_DocumentsHTML`
+- `out_POID` → `in_POID`
+
+From the RPA workflow that runs before the Agent:
+
+- `out_InvoicePDF` → `in_InvoicePDF`
 
 Here you might again see the true value of following naming conventions!
 
 |30|
-![Input mapping showing agent outputs connected to app inputs](4-configure-human-validation.images/9-configure-action-arguments.png){ .screenshot }
+![App inputs mapped to the outputs of the agent and the RPA workflow](4-configure-human-validation.images/9-configure-action-arguments.png){ .screenshot }
 ]]]
 
 Save the task configuration.

@@ -13,7 +13,7 @@ In this lesson you'll explore the tools available to your agent by examining the
 
 ## What Are Tools?
 
-Tools are reusable automations built in Studio Web and published to **Orchestrator** in **Orchestrator Tools** folder. When your agent needs to do something - query **Data Fabric** to retrieve invoice data, list **ServiceNow** incidents or add a note to an Incident - it finds the best matching tool based on its description and runs it. Tools you will see here are simple, but these could be any existing components available in Orchestrator which you want to expose to a chatbot, including UI automations or Integration Service activities.
+Tools are reusable automations built in Studio Web and deployed to **Orchestrator** in **Orchestrator Tools** folder. When your agent needs to do something - query **Data Fabric** to retrieve invoice data, list **ServiceNow** incidents or add a note to an Incident - it finds the best matching tool based on its description and runs it. Tools you will see here are simple, but these could be any existing components available in Orchestrator which you want to expose to a chatbot, including UI automations or Integration Service activities.
 
 In any case, each tool has a **Workflow** (the automation logic inside), **Inputs** - data the tool needs to execute, **Outputs** - data the tool returns to the agent.
 
@@ -30,7 +30,7 @@ In **Studio Web**, click the **Templates** tab to browse available starting temp
 Search for "orchestrator tool" to find the **Orchestrator Tools Template** - a pre-built solution containing common automation tools.
 
 [[[
-Open the three-dot menu on the template card and select **New solution from template**. You don't need to publish it as tools have already been deployed in Orchestrator. You'll only review the source code.
+Open the three-dot menu on the template card and select **New solution from template**. You don't need to deploy it as tools have already been deployed in Orchestrator. You'll only review the source code.
 |30|
 ![Studio Web Templates tab with Orchestrator Tools Template highlighted](2-review-tools.images/1-find-orchestrator-tools-template.png){ .screenshot }
 ]]]

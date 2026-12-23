@@ -64,7 +64,7 @@ While **Autopilot** runs, it:
 
 ![List of available tools discovered by Autopilot, with Accept button highlighted](1-create-agent.images/4-available-tools.png){ .screenshot width="800" }
 
-Click **Accept** to confirm these tools will be available to your agent. Notice that you can only see tools you have permission to use, based on Orchestrator's role-based access controls (RBAC). When you publish and run this automation, the robot user needs those same permissions, otherwise tool calls will fail.
+Click **Accept** to confirm these tools will be available to your agent. Notice that you can only see tools you have permission to use, based on Orchestrator's role-based access controls (RBAC). When you deploy and run this automation, the robot user needs those same permissions, otherwise tool calls will fail.
 
 ### 4. Review the generated system prompt
 
