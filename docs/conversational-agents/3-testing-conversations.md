@@ -153,7 +153,7 @@ Before sending your agent to production, you can test it in two ways:
 
 Just like any other UiPath solution, your agent needs to be deployed into a folder.
 
-To avoid too many copies, you can use this one deployed into Conversational Agent folder for everyone: [direct link](https://cloud.uipath.com/tpenlabs/AgenticPractice/autopilotforeveryone_/conversational-agents/?agentId=418563&mode=embedded). It will appear in Deployed Agents list and you can monitor statistics and usage data. Feedback sent by users will be also populated here:
+To avoid too many copies, you can use this one deployed into Conversational Agent folder for everyone: [direct link](https://cloud.uipath.com/tpenlabs/AgenticPracticeCourse/autopilotforeveryone_/conversational-agents/?agentId=163239&mode=embedded). It will appear in Deployed Agents list and you can monitor statistics and usage data. Feedback sent by users will be also populated here:
 
 ![Agent's Dashboard](3-testing-conversations.images/9-agent-dashboard-W.png){ .screenshot }
 
@@ -169,7 +169,7 @@ And finally:
   <summary>You can even embed conversational agents into your applications!</summary>
   <div class="iframe-container">
     <iframe 
-        data-src="https://cloud.uipath.com/tpenlabs/AgenticPractice/autopilotforeveryone_/conversational-agents/?agentId=418563&mode=embedded" 
+        data-src="https://cloud.uipath.com/tpenlabs/AgenticPracticeCourse/autopilotforeveryone_/conversational-agents/?agentId=163239&mode=embedded" 
         src="about:blank"
         width="100%" 
         height="500" 
