@@ -107,7 +107,7 @@ On the **agent canvas** click the **+** icon under **Context** on the Agent node
 
 A right-side panel opens showing available context sources. Search for "security" to find the **UiPath Security data** index containing very comprehensive documentation about UiPath platform. A few topics you could inquire about will include: **data encryption, role based access controls, agentic security, data residency**.
 
-- Download the source file if you want to keep it: [UiPath Security Whitepaper.pdf](../assets/UiPath Security Whitepaper.pdf)
+- Download the source file if you want to keep it: [UiPath Agentic Security Handbook.pdf](../assets/UiPath Agentic Security Handbook.pdf)
 - Explore more interesting whitepapers and learn about UiPath platform security in [UiPath Trust Portal](https://trust.uipath.com/) and [UiPath Security page](https://www.uipath.com/legal/trust-and-security/security)
 
 ### 6. Configure how the agent retrieves from the index
