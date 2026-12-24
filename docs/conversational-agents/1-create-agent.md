@@ -9,7 +9,7 @@
 
 ## Goal
 
-You'll create a working conversational agent that answers questions about invoices and ServiceNow tickets from previous exercises. **Autopilot** will analyze your description, automatically wire up available tools, and generate a system prompt that guides the agent's behavior. By the end, your chatbot-agent will be grounded in real data and documentation, preventing hallucinated answers.
+You'll create a working conversational agent that answers questions about invoices and ServiceNow tickets from previous exercises. **Autopilot** will analyze your description, find the available tools for you to attach, and generate a system prompt that guides the agent's behavior. By the end, your chatbot-agent will be grounded in real data and documentation, preventing hallucinated answers.
 
 ## Why Autopilot Matters
 
@@ -21,9 +21,9 @@ Configuring an agent from scratch can feel overwhelming. You need to choose the 
 
 
 [[[
-In **Studio Web**, click the blue **Create New** button in the top-right corner. From the dropdown, select **Agent** to create a new solution.
+In **Studio Web**, click the blue **Create New** button in the top-right corner. In the **Start building** dialog, select **Agent** under **Building Blocks**. This creates a new solution with an agent inside.
 |30|
-![Studio Web Create New menu with Agent option highlighted](1-create-agent.images/1-create-new-menu.png){ .screenshot }
+![Start building dialog of Studio Web with the Agent option highlighted](1-create-agent.images/1-create-new-menu.png){ .screenshot }
 ]]]
 
 ### 2. Select the Conversational agent type
@@ -39,7 +39,7 @@ Choose **Conversational**. This type is designed for interactive dialogue where 
 In the description field, tell **Autopilot** what your agent should do:
 
 ```text
-This conversational agent that will use available tools from UiPath Orchestrator and context grounding indexes to answer various questions about: Invoice processing documents, ServiceNow incidents and associated Orchestrator Jobs.
+The conversational agent that will use available tools from UiPath Orchestrator and context grounding indexes to answer various questions about: Invoice processing documents, ServiceNow incidents and associated Orchestrator Jobs.
 ```
 ]]]
 
@@ -99,7 +99,7 @@ The green labels are the tools and context you attached. If the prompt looks goo
 
 ### 5. Add Context Grounding indexes
 
-Just to make it complete, let's add data from some existing indexes. With context, conversational agents will be able to cite sources, which is very useful for a chatbot automation reading long complex documents.
+Just to make it complete, let's add data from one more existing index. With context, conversational agents will be able to cite sources, which is very useful for a chatbot automation reading long complex documents.
 
 On the **agent canvas** click the **+** icon under **Context** on the Agent node to add a knowledge source.
 
@@ -107,7 +107,7 @@ On the **agent canvas** click the **+** icon under **Context** on the Agent node
 
 A right-side panel opens showing available context sources. Search for "security" to find the **UiPath Security data** index containing very comprehensive documentation about UiPath platform. A few topics you could inquire about will include: **data encryption, role based access controls, agentic security, data residency**.
 
-- Download the source file if you want to keep it: [UiPath Agentic Security Handbook.pdf](../assets/UiPath Agentic Security Handbook.pdf)
+- Download the main source file if you want to keep it: [UiPath Agentic Security Handbook.pdf](../assets/UiPath Agentic Security Handbook.pdf)
 - Explore more interesting whitepapers and learn about UiPath platform security in [UiPath Trust Portal](https://trust.uipath.com/) and [UiPath Security page](https://www.uipath.com/legal/trust-and-security/security)
 
 ### 6. Configure how the agent retrieves from the index
@@ -138,7 +138,7 @@ Your agent is now wired with tools and context, it's ready to answer questions. 
 
 
 [[[
-Don't forget to give it a meaningful name, as usually:
+Don't forget to give the solution and the agent meaningful names, as usual. For example, **Billing Assistant** and **Conversational Agent**:
 |50|
 ![Conversational Agent component expanded in the solution Explorer](1-create-agent.images/10-agent-in-explorer.png){ .screenshot }
 ]]]

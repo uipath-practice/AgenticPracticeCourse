@@ -31,7 +31,7 @@ Click **Debug** to open the debug configuration dialog. Review the resources lis
 
 ![Debug configuration showing selected context sources and process tools](3-testing-conversations.images/1-debug-configuration-W.png){ .screenshot width="900" }
 
-Make sure all the tools and context sources you want to test are ticked, then click **Save & Debug**.
+Make sure every tool and context source you want to test has a value under **Debug using**, then click **Save & Debug**.
 
 ### 2. See the chat interface
 
@@ -71,7 +71,7 @@ Click **How many things break recently?** The actual prompt is:
 In the last 7 days, what were top 5 support incidents, who was the assignee?
 ```
 
-The agent calls **Get ServiceNow Incidents** with `in_TicketAgeDays: 7` and returns a list of recent tickets, which agent analyzes and responds with top five:
+The agent calls **Get ServiceNow Incidents** with `in_TicketAgeDays: 7` and returns a list of recent tickets. The agent analyzes them and responds with the top five:
 
 ![ServiceNow incidents result showing top 5 tickets with numbers, dates, and categories](3-testing-conversations.images/5-incidents-query-result-W.png){ .screenshot width="900" }
 
@@ -153,7 +153,7 @@ Before sending your agent to production, you can test it in two ways:
 
 Just like any other UiPath solution, your agent needs to be deployed into a folder.
 
-To avoid too many copies, you can use this one deployed into Conversational Agent folder for everyone: [direct link](https://cloud.uipath.com/tpenlabs/AgenticPracticeCourse/autopilotforeveryone_/conversational-agents/?agentId=163239&mode=embedded). It will appear in Deployed Agents list and you can monitor statistics and usage data. Feedback sent by users will be also populated here:
+To avoid too many copies, you can use this one deployed into the **Conversational Agents** folder for everyone: [direct link](https://cloud.uipath.com/tpenlabs/AgenticPracticeCourse/autopilotforeveryone_/conversational-agents/?agentId=163239&mode=embedded). It will appear in Deployed Agents list and you can monitor statistics and usage data. Feedback sent by users will be also populated here:
 
 ![Agent's Dashboard](3-testing-conversations.images/9-agent-dashboard-W.png){ .screenshot }
 

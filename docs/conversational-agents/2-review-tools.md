@@ -47,11 +47,11 @@ You'll see a list of available tools. Select API workflow called **Get ServiceNo
 Select **Workflow.json** under the tool folder to see the automation steps inside.
 ]]]
 
-ServiceNow tools build their requests dynamically. **ServiceNow HTTP Request** has a JS expression which shows exactly how the API query URL is constructed from the tool's input arguments. API response is parsed and sent as output, which goes back to the agent. 
+ServiceNow tools build their requests dynamically. Open **Get ServiceNow Incidents** and select the **ServiceNow HTTP Request** step. Its **Request URL** has a JS expression which shows exactly how the API query URL is constructed from the tool's input arguments. API response is parsed and sent as output, which goes back to the agent. 
 
 ![ServiceNow incidents tool showing JS expression editor with dynamic request URL](2-review-tools.images/5-incidents-http-request-url-W.png){ .screenshot width="900" }
 
-API workflow like **Get Orchestrator Jobs** work the same way, but talks to Orchestrator instead of ServiceNow. It filters jobs by process name and time range. Notice the special date format and how you instruct the agent in the Argument's description:
+The **Get Orchestrator Jobs** API workflow works the same way, but talks to Orchestrator instead of ServiceNow. It filters jobs by process name and time range. Notice the special date format and how you instruct the agent in the Argument's description:
 
 ```text
 Filter jobs after this date. Format: "2026-04-07T00%3A00%3A00.00Z". Default 30 days from today.
@@ -64,7 +64,7 @@ Filter jobs after this date. Format: "2026-04-07T00%3A00%3A00.00Z". Default 30 d
 
 Open **Get Approved Invoices** - RPA workflow that reads data from Data Fabric: 
 
-![Tool workflow showing Assign, Search, HTTP Request, and Response steps](2-review-tools.images/3-review-tool-implementation.png){ .screenshot width="800" }
+![Get Approved Invoices workflow showing the Query Entity Records and For each Record steps](2-review-tools.images/3-review-tool-implementation.png){ .screenshot width="800" }
 
 [[[
 Open the **Data Manager** panel to see the tool's configuration.
@@ -76,7 +76,7 @@ These arguments tell you exactly what to expect when your agent calls this tool.
 
 ### 4. Configure agent appearance
 
-Before running actual tests, it's a good practice to add a welcome message and recommend prompts that the agent is supposed to answer. Open your agent's configuration and fill in the **Appearance** section:
+Before running actual tests, it's a good practice to add a welcome message and recommend prompts that the agent is supposed to answer. Go back to the solution with your own agent, open the agent's configuration and fill in the **Appearance** section:
 
 [[[
 Set a **Welcome title** and **Welcome description**, then click **Edit starting prompts** to define the suggested questions that appear in the chat interface.
