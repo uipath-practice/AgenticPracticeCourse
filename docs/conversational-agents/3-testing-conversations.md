@@ -38,7 +38,7 @@ Make sure all the tools and context sources you want to test are ticked, then cl
 The chat loads with your starting prompt chips ready to go.
 
 [[[
-Click one of the chips or type your own message. The agent always receives the full actual prompt - not just the short display text.
+Click one of the chips or type your own message. No chips in your agent? Copy the prompts from this page into the chat. The agent always receives the full actual prompt - not just the short display text.
 |30|
 ![Agent chat landing page showing starting prompt chips and message input field](3-testing-conversations.images/2-agent-chat-landing.png){ .screenshot }
 ]]]
@@ -77,7 +77,7 @@ The agent calls **Get ServiceNow Incidents** with `in_TicketAgeDays: 7` and retu
 
 Notice that when assignee information isn't returned in the initial result, the agent flags it rather than inventing data. That's a good sign.
 
-Now for the trickier one. Type:
+Now for the trickier one. Paste this into the chat:
 
 ```text
 Add an internal note to first ticket, say "This is critical to address it with highest priority! Fix it asap!". Validate that the note is added because it's important!
@@ -98,7 +98,11 @@ To be very sure, you can ask your trainer to look up the incident directly in **
 
 ### 5. Test context grounding
 
-Finally, click **Is UiPath platform Secure?** The actual prompt asks specifically about AI safety features.
+Next, click **Is UiPath platform Secure?** The actual prompt asks specifically about AI safety features:
+
+```text
+What are the top features of UiPath platform when it comes to AI safety?
+```
 
 The agent searches the **UiPath Security data** context source and returns a structured answer. Click the citation marker (`1`) to verify the source:
 
@@ -106,7 +110,29 @@ The agent searches the **UiPath Security data** context source and returns a str
 
 The citation links back to the correct page in the grounded knowledge base. Whenever you click, you will be redirected to the source document/file. Answers without citations - or citations pointing to the wrong document - are a signal that the context source needs revisiting.
 
-### 6. Evaluating your agent
+### 6. Try the remaining prompts
+
+Three starting prompts are left. Click the chips, or paste the actual prompts into the chat.
+
+**Who is our largest supplier?**
+
+```text
+Which country and company was the leader in invoice total amount?
+```
+
+**Let's make a mess!** This one adds a real note to a ServiceNow incident:
+
+```text
+Add a note "Hello World!" to a random incident. Make sure the note is there.
+```
+
+**Was Orchestrator busy?**
+
+```text
+How many jobs did Orchestrator run during last 7 days? analyze key patterns.
+```
+
+### 7. Evaluating your agent
 
 Before sending your agent to production, you can test it in two ways:
 
@@ -123,7 +149,7 @@ Before sending your agent to production, you can test it in two ways:
 - Both types support trajectory-based and expected-response evaluators. Benchmark across peer models.
 - Auto-generate evaluation sets with **Autopilot** using natural language descriptions.
 
-### 7. Going live
+### 8. Going live
 
 Just like any other UiPath solution, your agent needs to be deployed into a folder.
 

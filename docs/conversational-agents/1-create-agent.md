@@ -4,7 +4,7 @@
 
     1. Create a new conversational agent in **Studio Web**
     2. Let **Autopilot** generate a system prompt from your agent's purpose description
-    3. Review the tools and context that Autopilot discovered
+    3. Choose which of the tools and context sources Autopilot found your agent should use
     4. Connect a **Context Grounding index** to ground the agent's responses
 
 ## Goal
@@ -58,35 +58,44 @@ While **Autopilot** runs, it:
 - Identifies context sources (like **Context Grounding indexes**)
 - Analyzes your description to decide what's relevant
 
-![Autopilot analysis in progress, showing successful discovery of tools and context](1-create-agent.images/3-autopilot-analyzing.png){ .screenshot width="800" }
+[[[
+**Autopilot** then asks: **Which existing resources should I reuse?** The list shows the tools and context it found in your **Orchestrator**. Review it carefully. Each tool represents an RPA process, API, or other automation your agent can invoke.
 
-**Autopilot** displays a list of tools it found in your **Orchestrator**. Review the list carefully. Each tool represents an RPA process, API, or other automation your agent can invoke.
+Make sure all six resources are ticked:
 
-![List of available tools discovered by Autopilot, with Accept button highlighted](1-create-agent.images/4-available-tools.png){ .screenshot width="800" }
+- **Get Approved Invoices**
+- **Get ServiceNow Incidents**
+- **Get ServiceNow Incident Notes**
+- **Post ServiceNow Incident Note**
+- **Get Orchestrator Jobs**
+- **ServiceNow Incidents Categorization Information**, a **Context Grounding index**
 
-Click **Accept** to confirm these tools will be available to your agent. Notice that you can only see tools you have permission to use, based on Orchestrator's role-based access controls (RBAC). When you deploy and run this automation, the robot user needs those same permissions, otherwise tool calls will fail.
+Click **Submit** to attach them to your agent. Anything you leave out stays unconfigured for now.
+|50|
+![Autopilot question listing five tools and one Context Grounding index, all ticked, with the Submit button](1-create-agent.images/4-available-tools.png){ .screenshot }
+]]]
+
+Notice that you can only see tools you have permission to use, based on Orchestrator's role-based access controls (RBAC). When you deploy and run this automation, the robot user needs those same permissions, otherwise tool calls will fail.
 
 ### 4. Review the generated system prompt
 
 **Autopilot** has now created a complete system prompt. This prompt defines:
 
-- **Role**: what the agent is (e.g., "You are an invoice and job query specialist")
-- **Tool Rules**: when and how to use each available tool
-- **Domain constraints**: what the agent should and shouldn't do
+- **Role**: what the agent is (e.g., "You are a conversational operations assistant for invoice processing...")
+- **Scope**: what the agent should and shouldn't do
+- **Sources and grounding**: which context to use, and what to do when data is missing
+- **Tools**: when and how to use each available tool
+- **Conversation behavior**: the steps the agent follows to answer a question
+
+Your wording will differ from the screenshot, because **Autopilot** writes a new prompt every time.
 
 !!! tip 
     The system prompt is the agent's functional guide and job description. A well-written prompt is the difference between helpful and hallucinating.
 
 
-![System prompt editor on the left, Autopilot Preview on the right showing the generated prompt](1-create-agent.images/5-review-system-prompt-W.png){ .screenshot width="900" }
+![System prompt editor showing the generated prompt with the attached tools and context highlighted in green](1-create-agent.images/5-review-system-prompt-W.png){ .screenshot width="900" }
 
-[[[
-If the prompt looks good, click **Accept** to confirm. 
-
-You will be able to edit it later.
-|50|
-![Final confirmation dialog with agent behavior guidelines](1-create-agent.images/6-confirm-behavior.png){ .screenshot }
-]]]
+The green labels are the tools and context you attached. If the prompt looks good, keep it as it is. You will be able to edit it later.
 
 ### 5. Add Context Grounding indexes
 
@@ -107,6 +116,12 @@ A right-side panel opens showing available context sources. Search for "security
 After selecting the index, a configuration form appears. 
 
 These settings control how the agent searches and retrieves information. 
+
+Paste this text into the **Description** field, so the agent knows when to use this index:
+
+```text
+UiPath Security data containing information about UiPath platform architecture and features
+```
 
 Use simple semantic search. You can increase the relevance threshold to 0.3–0.5 to narrow down results, which is useful for large documents like this one.
 
