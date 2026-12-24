@@ -1,5 +1,5 @@
 ---
-source_hash: c4ed0390a7372653234b6f3abfe1824c
+source_hash: 5e4dd4c7afdd7dd9e5e440b7726bc24e
 ---
 
 # 컨텍스트를 활용한 LLM
@@ -32,7 +32,7 @@ Evaluations를 사용하면 에이전트를 배포하기 전에 테스트 케이
 
 
 [[[
-**Studio Web**에서 새 **Agent Solution**을 만듭니다.
+**Studio Web**에서 **Create New**를 클릭하고 **Building Blocks** 아래의 **Agent**를 선택합니다. 에이전트가 들어 있는 새 솔루션이 만들어집니다.
 |30|
 ![Studio Web에서 새 에이전트 만들기](1-llm-with-context.images/1-create-agent.png){ .screenshot }
 ]]]
@@ -63,17 +63,17 @@ ServiceNow Incidents Management Agent
 
 
 [[[
-**Data Manager** 패널을 엽니다. 다음 **Input Arguments**(입력 인수)를 추가합니다. 타입은 **String**이어야 합니다.
+**Data Manager** 패널을 엽니다. 다음 **Input Arguments**(입력 인수)를 추가합니다. 타입은 **Text (String)**이어야 합니다.
 ```css hl_lines="1"
 IncidentShortDescription
 ```
-```
+```text
 Short description of the ServiceNow incident
 ```
 ```css hl_lines="1"
 IncidentDescription
 ```
-```
+```text
 Full description of the ServiceNow incident
 ```
 |50|
@@ -110,7 +110,7 @@ Details and results of classification
 
 ]]]
 
-다행히 **JSON 편집기 모드로 전환**한 뒤 아래 JSON 스키마를 붙여넣으면 한 번에 모두 가져올 수 있습니다.
+다행히 **JSON 편집기 모드로 전환**(**Outputs** 옆의 **< >** 아이콘)한 뒤 아래 JSON 스키마를 붙여넣으면 한 번에 모두 가져올 수 있습니다.
 
 [[[
 ```json
@@ -202,6 +202,10 @@ Every time I try to open the CRM software, it crashes immediately. I've already 
 
 컨텍스트 그라운딩이 없으면 에이전트는 자신만만하지만 부정확한 카테고리와 담당자 정보 — 시스템에 실제로 존재하지 않는 카테고리 — 를 반환할 수 있습니다. 이것이 바로 할루시네이션 문제입니다.
 
+![그라운딩 없이 실행한 에이전트 출력. 하위 카테고리는 지어낸 것이고 담당자는 비어 있음](1-llm-with-context.images/4-ungrounded-output-W.png){ .screenshot width="900" }
+
+이번 실행에서 에이전트는 교육용 조직의 목록에 없는 **Application Crash**라는 하위 카테고리를 만들어 냈습니다. **AssigneeEmail**은 비워 두었고, 당직 담당자 연락처 정보가 없다고 **ExecutionDetails**에 설명했습니다. 여러분의 결과는 다를 수 있습니다.
+
 응답을 실제 카테고리에 근거시키고 당직 전문가의 이메일을 조회하기 위해, 두 가지를 추가합니다.
 
 - Context Grounding
@@ -225,7 +229,7 @@ Context Grounding은 에이전트에 구조화된 데이터 소스를 제공합�
 
 
 **ServiceNow Incidents** 폴더 아래의 사용 가능한 리소스에서 **ServiceNow Incidents Categorization Information**을 선택하고, 다음 설명과 함께 추가합니다. 
-```
+```text
 Use this context when you need to establish the Category and Subcategory of ServiceNow incidents
 ```
 
@@ -242,10 +246,21 @@ Explorer에서 **+** 버튼을 클릭한 다음 **Import existing**(기존 항�
 
 
 [[[
-"SNOW Assignee"를 검색하고 **SNOW Assignee Lookup Automation**을 선택합니다.
+"SNOW Assignee"를 검색하고 **SNOW Assignee Lookup Automation**을 선택한 다음 **Add selected**를 클릭합니다.
 |30|
 ![SNOW Assignee Lookup Automation 선택하기](1-llm-with-context.images/7-select-assignee-lookup.png){ .screenshot }
 ]]]
+
+??? tip "목록에서 프로젝트를 찾을 수 없나요?"
+    먼저 템플릿에서 여러분만의 사본을 만드세요.
+
+    1. **Studio Web** 홈 페이지로 돌아가 **Templates** 탭을 엽니다.
+    2. "SNOW"를 검색해 **SNOW Assignee Lookup Solution Template**을 찾습니다.
+    3. 메뉴(**⋮**)를 열고 **New solution from template**을 선택한 다음 **Create in Cloud Workspace**를 선택합니다.
+
+        ![SNOW Assignee Lookup 템플릿으로 솔루션 만들기](1-llm-with-context.images/7-solution-from-template-W.png){ .screenshot width="900" }
+
+    4. ServiceNow Incidents Management Solution으로 돌아가 **Import existing**을 다시 선택합니다. 이제 목록에 프로젝트가 나타납니다.
 
 이 자동화를 에이전트의 도구로 추가합니다. **Tools** 섹션에서 **Add tool**(도구 추가)을 클릭한 다음 **RPA workflow**를 선택합니다.
 
@@ -295,14 +310,14 @@ Use this tool to determine the email address of the current on-duty expert for a
     ```
 
 
-```markdown hl_lines="3 10" title="컨텍스트와 도구를 모두 참조하도록 System Prompt를 업데이트하세요:"
+```markdown hl_lines="5 6 7 8" title="컨텍스트와 도구를 모두 참조하도록 System Prompt를 업데이트하세요:"
 You are a ServiceNow Incidents categorization agent, an AI assistant tasked with managing newly created ServiceNow incidents. Your primary responsibility is to analyze incident details and determine the correct Category, Subcategory, and Assignee email address for each incident.
 
 # Categorize the incident
 
 - Determine the Incident Category and Subcategory based on Description and Short Description from Categorization Information Context.
 - Context contains table with only possible Category-Subcategory pairs. Do not mix Category-Subcategory pairs if specific pair is not present in the context. Do not generate new categories if they are not present in the context.
-- Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category..
+- Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category.
 - Once categories have been established, determine the on-duty Assignee email address who handles this type of requests by calling Assignee Lookup automation.
 
 # Summarize the actions taken. 
@@ -327,9 +342,15 @@ In the ExecutionDetails, provide:
 
 ### 6. Evaluations로 테스트하기
 
-Evaluations는 미리 정의된 입력 세트에 대해 결과를 자동으로 검증하는 일종의 회귀 테스트입니다. 지금은 평가 세트를 실행해 에이전트가 여덟 가지 시나리오를 모두 올바르게 처리하는지 확인합니다. Evaluations는 다음 단계에서 더 자세히 살펴봅니다.
+Evaluations는 미리 정의된 입력 세트에 대해 결과를 자동으로 검증하는 일종의 회귀 테스트입니다. 지금은 평가 세트를 실행해 에이전트가 여덟 가지 시나리오를 모두 올바르게 처리하는지 확인합니다. 프롬프트를 바꿀 때마다 언제든 다시 돌아와 실행할 수 있습니다.
 
-Evaluation sets 탭으로 이동해 **Import**(가져오기)를 클릭합니다. 
+Explorer에서 **Evaluation Sets**를 엽니다. **Create** 옆의 화살표를 클릭하고 **Import**를 선택합니다.
+
+![Evaluation Sets의 Create 메뉴에 있는 Import 옵션](1-llm-with-context.images/11-import-evaluation-set-W.png){ .screenshot width="900" }
+
+**Paste JSON array**를 선택합니다.
+
+![Paste JSON array 옵션이 보이는 Import datasets 대화 상자](1-llm-with-context.images/11-paste-json-array-W.png){ .screenshot width="900" }
 
 ??? tip "평가 세트"
     아래 JSON을 텍스트 필드에 붙여넣으세요. 가져오기가 끝나면 여러 개의 평가가 보일 것입니다.
@@ -467,3 +488,4 @@ Evaluation sets 탭으로 이동해 **Import**(가져오기)를 클릭합니다.
 **Evaluate set**을 클릭하고 결과를 검토합니다. 각 테스트 케이스는 에이전트를 한 번씩 실행하며, 출력이 기대 값과 일치하는지 확인할 수 있습니다. Evaluations는 프롬프트를 수정하거나 모델을 바꿀 때 품질을 유지하고 회귀를 잡아내도록 도와줍니다. 한 가지 문제를 해결하려고 프롬프트를 조정했다가 다른 유스 케이스가 망가지는 일을 막아 주는 것이죠.
 
 에이전트의 분류 로직이 준비되었습니다. 다음 단계에서는 에이전트를 ServiceNow에 연결합니다.
+

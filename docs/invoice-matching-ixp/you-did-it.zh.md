@@ -1,5 +1,5 @@
 ---
-source_hash: 73978a62d1e504765c05f35ee5ca2c0e
+source_hash: 086ffa65020bec2240263e3d7be15838
 ---
 
 # 大功告成！
@@ -31,14 +31,24 @@ source_hash: 73978a62d1e504765c05f35ee5ca2c0e
 
 ## 下一步
 
-### 1. 发布流程，并从 Maestro 仪表盘运行
+### 1. 部署流程，并从 Maestro 仪表盘运行
 
-你的流程现在已经完成。把它发布到你的“**Personal Workspace**”（个人工作区），然后像运行其他 UiPath 流程一样运行它——它会按正确的顺序自动触发机器人和智能体作业，只在必要时才让人参与。
+你的流程已经完成。把它部署到你的 "**Personal Workspace**"（个人工作区），像运行任何其他 UiPath 流程一样运行它。它会按正确的顺序自动触发机器人和智能体作业，只在需要时才让人参与。
 
-- 在 **Studio Web** 中打开你的解决方案
-- 发布到你的 **Personal Workspace**
-- 从 **Orchestrator** 或 **Maestro** 触发一次运行
-- 在 **Maestro** 仪表盘中端到端地查看执行轨迹：
+!!! info "Publish 还是 Deploy？"
+    Publish（发布）会把你的解决方案作为带版本号的包上传到源（feed）。Deploy（部署）会把这个包连同它需要的一切安装到一个文件夹中，让你可以运行它。**Deploy** 按钮一次完成这两件事。
+
+1. 在 **Studio Web** 中打开你的解决方案，点击 **Deploy**。这是该按钮的默认操作；它的下拉菜单也允许你只发布而不部署。
+2. 保留 **Create a new deployment**，把 **Pack to** 设为 **Personal**，然后点击 **Deploy**。
+
+    ![2-Way Matching Solution 的部署设置](you-did-it.images/deployment-start-W.png){ .screenshot width="900" }
+
+3. 等所有步骤都变绿，然后点击 **Go to folder** 查看已部署的解决方案。
+
+    ![部署成功界面，显示 Go to folder 按钮](you-did-it.images/deployment-complete-W.png){ .screenshot width="900" }
+
+4. 从 **Orchestrator** 或 **Maestro** 触发一次运行。
+5. 在 **Maestro** 仪表盘中端到端地查看执行轨迹：
 
 ![Maestro 实例管理视图，显示 BPMN 流程图和两个正在运行的流程实例](you-did-it.images/maestro-instance-management.png){ .screenshot width="900" }
 
@@ -66,7 +76,7 @@ source_hash: 73978a62d1e504765c05f35ee5ca2c0e
 **测试边界**
 
 - 把 `in_FailureProbability` 设成不同的值，多运行几次。
-- 故意提交一张缺少 PO ID 的发票，观察升级路径。
+- 故意提交一张缺少 PO ID 的发票，观察人工审核路径。
 
 **扩展流程**
 
@@ -82,6 +92,6 @@ source_hash: 73978a62d1e504765c05f35ee5ca2c0e
 
 | 资源 | 说明 |
 |----------|-------------|
-| UiPath Academy | Agent Builder 和 Maestro 的官方学习路径 |
-| UiPath Documentation | API 参考、平台指南、发布说明 |
-| UiPath Community | 提问、分享自动化和技巧的论坛 |
+| [UiPath Academy](https://academy.uipath.com/) | Agent Builder 和 Maestro 的官方学习路径 |
+| [UiPath Documentation](https://docs.uipath.com/) | API 参考、平台指南、发布说明 |
+| [UiPath Community](https://forum.uipath.com/) | 提问、分享自动化和技巧的论坛 |

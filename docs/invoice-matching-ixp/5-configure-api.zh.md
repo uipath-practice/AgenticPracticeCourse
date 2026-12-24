@@ -1,5 +1,5 @@
 ---
-source_hash: a5513db70b6f8b27ca85d10e6f89a3d2
+source_hash: 9c46afb8bf5d430f62f3894585bfe72b
 ---
 
 # 与外部服务打交道
@@ -37,7 +37,7 @@ UiPath **Integration Service** 是自动化各类支持 API 的应用最快捷�
 
 
 [[[
-在你的 **Maestro Agentic Process** 中，选中 **Reject** 路径上的任务，把操作类型设为 **Execute Connector Activity**（执行连接器活动）。
+在你的 **2-Way Matching Process** 中，选中 **Reject** 路径上的任务，把操作类型设为 **Execute Connector Activity**（执行连接器活动）。
 
 使用“**Shared Gmail Connection**”连接，并选择“**Send Email**”活动。
 |30|

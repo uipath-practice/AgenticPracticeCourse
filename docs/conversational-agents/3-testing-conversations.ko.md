@@ -1,5 +1,5 @@
 ---
-source_hash: 57deb3b4775e0ff09fa3a90abd52bf29
+source_hash: 5bb4f952cf3a31feb8f8e7defe517596
 ---
 
 # 직접 사용해 보기
@@ -8,7 +8,7 @@ source_hash: 57deb3b4775e0ff09fa3a90abd52bf29
 
     1. 디버그 모드에서 에이전트를 실행하고 여러 각도에서 테스트하기
     2. 각 응답 평가하기 — 에이전트가 올바른 도구를 사용했는지, 출처를 인용했는지, 쓰기 작업이 실제로 반영되었는지 확인하기
-    3. 평가 옵션을 이해하고 에이전트를 실서비스로 게시하기
+    3. 평가 옵션을 이해하고 에이전트를 실서비스로 배포하기
 
 ## 목표
 
@@ -35,14 +35,14 @@ source_hash: 57deb3b4775e0ff09fa3a90abd52bf29
 
 ![선택된 컨텍스트 소스와 프로세스 도구를 보여 주는 디버그 구성](3-testing-conversations.images/1-debug-configuration-W.png){ .screenshot width="900" }
 
-테스트하려는 도구와 컨텍스트 소스가 모두 체크되어 있는지 확인한 다음 **Save & Debug**를 클릭합니다.
+테스트하려는 모든 도구와 컨텍스트 소스의 **Debug using** 항목에 값이 있는지 확인한 다음 **Save & Debug**를 클릭합니다.
 
 ### 2. 채팅 인터페이스 확인하기
 
 시작 프롬프트 칩이 준비된 채로 채팅 화면이 로드됩니다.
 
 [[[
-칩 중 하나를 클릭하거나 직접 메시지를 입력하세요. 에이전트는 항상 짧은 표시 텍스트가 아니라 전체 실제 프롬프트를 받습니다.
+칩 중 하나를 클릭하거나 직접 메시지를 입력하세요. 에이전트에 칩이 없나요? 이 페이지의 프롬프트를 복사해 채팅에 붙여넣으세요. 에이전트는 항상 짧은 표시 텍스트가 아니라 전체 실제 프롬프트를 받습니다.
 |30|
 ![시작 프롬프트 칩과 메시지 입력란을 보여 주는 에이전트 채팅 랜딩 페이지](3-testing-conversations.images/2-agent-chat-landing.png){ .screenshot }
 ]]]
@@ -75,13 +75,13 @@ Calculate total sum of all invoices during last 30 days.
 In the last 7 days, what were top 5 support incidents, who was the assignee?
 ```
 
-에이전트가 `in_TicketAgeDays: 7`로 **Get ServiceNow Incidents**를 호출해 최근 티켓 목록을 받고, 이를 분석해 상위 다섯 건으로 응답합니다.
+에이전트가 `in_TicketAgeDays: 7`로 **Get ServiceNow Incidents**를 호출해 최근 티켓 목록을 받습니다. 그런 다음 이를 분석해 상위 다섯 건으로 응답합니다.
 
 ![번호, 날짜, 카테고리와 함께 상위 5개 티켓을 보여 주는 ServiceNow 인시던트 결과](3-testing-conversations.images/5-incidents-query-result-W.png){ .screenshot width="900" }
 
 첫 결과에 담당자 정보가 없을 때 에이전트가 데이터를 지어내지 않고 그 사실을 짚고 넘어간다는 점에 주목하세요. 좋은 신호입니다.
 
-이제 조금 더 까다로운 것을 해 봅시다. 다음을 입력하세요.
+이제 조금 더 까다로운 것을 해 봅시다. 다음을 채팅에 붙여넣으세요.
 
 ```text
 Add an internal note to first ticket, say "This is critical to address it with highest priority! Fix it asap!". Validate that the note is added because it's important!
@@ -102,7 +102,11 @@ Add an internal note to first ticket, say "This is critical to address it with h
 
 ### 5. 컨텍스트 그라운딩 테스트
 
-마지막으로 **Is UiPath platform Secure?**(UiPath 플랫폼은 안전한가요?)를 클릭하세요. 실제 프롬프트는 AI 안전 기능에 대해 구체적으로 묻습니다.
+다음으로 **Is UiPath platform Secure?**(UiPath 플랫폼은 안전한가요?)를 클릭하세요. 실제 프롬프트는 AI 안전 기능에 대해 구체적으로 묻습니다.
+
+```text
+What are the top features of UiPath platform when it comes to AI safety?
+```
 
 에이전트가 **UiPath Security data** 컨텍스트 소스를 검색해 구조화된 답변을 돌려줍니다. 인용 마커(`1`)를 클릭해 출처를 확인하세요.
 
@@ -110,7 +114,29 @@ Add an internal note to first ticket, say "This is critical to address it with h
 
 인용은 그라운딩된 지식 베이스의 정확한 페이지로 연결됩니다. 클릭할 때마다 원본 문서/파일로 이동합니다. 인용이 없는 답변 — 또는 엉뚱한 문서를 가리키는 인용 — 은 컨텍스트 소스를 다시 손봐야 한다는 신호입니다.
 
-### 6. 에이전트 평가하기
+### 6. 나머지 프롬프트 시도하기
+
+시작 프롬프트가 세 개 남았습니다. 칩을 클릭하거나 실제 프롬프트를 채팅에 붙여넣으세요.
+
+**Who is our largest supplier?**
+
+```text
+Which country and company was the leader in invoice total amount?
+```
+
+**Let's make a mess!** 이 프롬프트는 ServiceNow 인시던트에 실제 노트를 추가합니다.
+
+```text
+Add a note "Hello World!" to a random incident. Make sure the note is there.
+```
+
+**Was Orchestrator busy?**
+
+```text
+How many jobs did Orchestrator run during last 7 days? analyze key patterns.
+```
+
+### 7. 에이전트 평가하기
 
 에이전트를 프로덕션으로 보내기 전에 두 가지 방식으로 테스트할 수 있습니다.
 
@@ -127,11 +153,11 @@ Add an internal note to first ticket, say "This is critical to address it with h
 - 두 유형 모두 궤적 기반(trajectory-based) 평가기와 기대 응답(expected-response) 평가기를 지원합니다. 여러 동급 모델 간 벤치마크도 가능합니다.
 - **Autopilot**으로 자연어 설명만 가지고 평가 세트를 자동 생성할 수 있습니다.
 
-### 7. 실서비스로 내보내기
+### 8. 실서비스로 내보내기
 
-다른 UiPath 솔루션과 마찬가지로 에이전트도 게시하고 폴더에 배포해야 합니다.
+다른 UiPath 솔루션과 마찬가지로 에이전트도 폴더에 배포해야 합니다.
 
-사본이 너무 많아지는 것을 피하려면, 모두를 위해 Conversational Agent 폴더에 게시해 둔 이 에이전트를 사용해도 됩니다: [직접 링크](https://cloud.uipath.com/tpenlabs/AgenticPractice/autopilotforeveryone_/conversational-agents/?agentId=418563&mode=embedded). 에이전트는 Deployed Agents 목록에 나타나며 통계와 사용 데이터를 모니터링할 수 있습니다. 사용자가 보낸 피드백도 여기에 쌓입니다.
+사본이 너무 많아지는 것을 피하려면, 모두를 위해 **Conversational Agents** 폴더에 배포해 둔 이 에이전트를 사용해도 됩니다: [직접 링크](https://cloud.uipath.com/tpenlabs/AgenticPracticeCourse/autopilotforeveryone_/conversational-agents/?agentId=163239&mode=embedded). 에이전트는 Deployed Agents 목록에 나타나며 통계와 사용 데이터를 모니터링할 수 있습니다. 사용자가 보낸 피드백도 여기에 쌓입니다.
 
 ![에이전트 대시보드](3-testing-conversations.images/9-agent-dashboard-W.png){ .screenshot }
 
@@ -147,7 +173,7 @@ Add an internal note to first ticket, say "This is critical to address it with h
   <summary>대화형 에이전트를 여러분의 애플리케이션에 임베드할 수도 있습니다!</summary>
   <div class="iframe-container">
     <iframe 
-        data-src="https://cloud.uipath.com/tpenlabs/AgenticPractice/autopilotforeveryone_/conversational-agents/?agentId=418563&mode=embedded" 
+        data-src="https://cloud.uipath.com/tpenlabs/AgenticPracticeCourse/autopilotforeveryone_/conversational-agents/?agentId=163239&mode=embedded" 
         src="about:blank"
         width="100%" 
         height="500" 
@@ -157,4 +183,4 @@ Add an internal note to first ticket, say "This is critical to address it with h
   </div>
 </details>
 
-UiPath 대화형 에이전트는 곧 음성과 IVR 기능, 클라이언트 사이드 도구 지원, WhatsApp 통합을 갖추게 됩니다. 하지만 이 실습은 여기서 완료입니다! 요약 페이지로 이동해 무엇을 만들었는지 확인해 보세요.
+UiPath 대화형 에이전트는 전화를 걸고 받을 수도 있으며(음성 기능은 프리뷰 단계), Microsoft Teams와 Slack에서도 사용할 수 있습니다. 하지만 이 실습은 여기서 완료입니다! 요약 페이지로 이동해 무엇을 만들었는지 확인해 보세요.

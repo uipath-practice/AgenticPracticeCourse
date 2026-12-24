@@ -1,5 +1,5 @@
 ---
-source_hash: a5513db70b6f8b27ca85d10e6f89a3d2
+source_hash: 9c46afb8bf5d430f62f3894585bfe72b
 ---
 
 # 외부 서비스와 대화하기
@@ -37,7 +37,7 @@ UiPath **Integration Service**는 API를 지원하는 애플리케이션을 자�
 
 
 [[[
-**Maestro Agentic Process**에서 **Reject** 경로의 작업을 선택하고 액션 유형을 **Execute Connector Activity**로 설정합니다.
+**2-Way Matching Process**에서 **Reject** 경로의 작업을 선택하고 액션 유형을 **Execute Connector Activity**로 설정합니다.
 
 "**Shared Gmail Connection**"을 사용하고 "**Send Email**" 액티비티를 선택하세요.
 |30|

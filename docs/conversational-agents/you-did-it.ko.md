@@ -1,5 +1,5 @@
 ---
-source_hash: d40361d0b7935b5bb3e05e75ca39c280
+source_hash: ff931a6ed5c2f33b74a60abf8086f65a
 ---
 
 # 해냈습니다!
@@ -12,7 +12,7 @@ source_hash: d40361d0b7935b5bb3e05e75ca39c280
 
 ## 무엇을 만들었나요
 
-**Agent Builder**에서 인보이스와 ServiceNow 티켓에 대한 질문에 실시간으로 답하는 대화형 에이전트를 만들었습니다. **Context Grounding** 인덱스로 UiPath Security 문서에 근거를 두게 한 다음, **Orchestrator**에 게시된 RPA 도구와 API 도구를 모두 연결했습니다. 마지막으로 데이터 조회, 인시던트 조회, 쓰기 작업, 지식 질문에 걸쳐 테스트하며 각 도구 호출이 실시간으로 일어나는 모습을 지켜봤습니다.
+**Agent Builder**에서 인보이스와 ServiceNow 티켓에 대한 질문에 실시간으로 답하는 대화형 에이전트를 만들었습니다. **Context Grounding** 인덱스로 UiPath Security 문서에 근거를 두게 한 다음, **Orchestrator**에 배포된 RPA 도구와 API 도구를 모두 연결했습니다. 마지막으로 데이터 조회, 인시던트 조회, 쓰기 작업, 지식 질문에 걸쳐 테스트하며 각 도구 호출이 실시간으로 일어나는 모습을 지켜봤습니다.
 
 | 구성 요소 | 역할 |
 |-----------|------|
@@ -36,7 +36,7 @@ source_hash: d40361d0b7935b5bb3e05e75ca39c280
 
 ### 1. 에이전트 배포하고 공유하기
 
-**Agent Builder**에서 에이전트를 게시하고 엔드포인트를 동료와 공유해 보세요. 근거 범위 밖의 질문도 던져 보고 — 답하면 안 되는 주제를 어떻게 다루는지 살펴보세요.
+**Agent Builder**에서 에이전트를 배포하고 엔드포인트를 동료와 공유해 보세요. 근거 범위 밖의 질문도 던져 보고, 답하면 안 되는 주제를 어떻게 다루는지 살펴보세요.
 
 ### 2. 옵저버빌리티 데이터 검토하기
 
@@ -65,8 +65,8 @@ Agent Builder에서 옵저버빌리티 대시보드를 열어 보세요. 대화 
 | 리소스 | 설명 |
 |----------|-------------|
 | [대화형 에이전트](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents) | UiPath Agent Builder의 대화형 에이전트 개요 |
-| [시작하기](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents-getting-started) | 첫 대화형 에이전트를 만드는 단계별 가이드 |
-| [에이전트 설계](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents-design) | 프롬프트 구성, 도구, 그라운딩 옵션 |
-| [배포](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents-deployment) | 대화형 에이전트를 게시하고 공유하는 방법 |
+| [시작하기](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents-agent-builder-getting-started) | 첫 대화형 에이전트를 만드는 단계별 가이드 |
+| [에이전트 설계](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents-agent-builder-design) | 프롬프트 구성, 도구, 그라운딩 옵션 |
+| [배포](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents-deployment) | 대화형 에이전트를 배포하고 공유하는 방법 |
 | [옵저버빌리티](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents-observability) | 대화와 도구 사용 모니터링 |
 | [인덱스 관리](https://docs.uipath.com/orchestrator/automation-cloud/latest/user-guide/managing-indexes) | 컨텍스트 그라운딩을 위한 문서 인덱스 설정 |

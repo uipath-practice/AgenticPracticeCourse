@@ -1,5 +1,5 @@
 ---
-source_hash: 2447434c074a2c7e2e93f6bb0e58eda4
+source_hash: 61468d2bce582ac7696a27179323ab7c
 ---
 
 # 只在必要时才让人参与
@@ -59,7 +59,7 @@ source_hash: 2447434c074a2c7e2e93f6bb0e58eda4
 ![添加项目对话框中已选中验证模板](4-configure-human-validation.images/4-import-template.png){ .screenshot }
 ]]]
 
-应用出现在你的解决方案里之后，浏览一下它的结构，理解它的设计思路。
+应用出现在你的解决方案里之后，把它重命名为 **2WM Validation App IXP**。然后浏览一下它的结构，理解它的设计思路。
 
 - 应用 **UI elements**（界面元素）的结构——这是验证任务呈现在用户面前的样子。
 
@@ -72,13 +72,13 @@ source_hash: 2447434c074a2c7e2e93f6bb0e58eda4
 
 ![应用设计器中显示的验证界面布局和组件](4-configure-human-validation.images/5-app-structure-W.png){ .screenshot width="900" }
 
-看看应用的 **input**（输入）和 **output**（输出）配置。它展示了智能体会送进来什么数据，审核人的决定又会产出什么。
+看看应用的 **input**（输入）和 **output**（输出）配置。它展示了智能体和 RPA 工作流会送进来什么数据，审核人的决定又会产出什么。
 
-![应用配置显示来自智能体的输入和输出决定](4-configure-human-validation.images/6-app-arguments-W.png){ .screenshot width="900" }
+![应用配置，显示它的输入和输出决定](4-configure-human-validation.images/6-app-arguments-W.png){ .screenshot width="900" }
 
 ### 2. 在 Maestro 中配置人工任务
 
-回到 Maestro 中你的 **Agentic Process**，把 **Failed Match** 路径上的验证任务配置为 Action App 任务。
+回到你的 **2-Way Matching Process**，把 **Failed Match** 路径上的验证任务配置为 Action App 任务。
 
 
 [[[
@@ -103,14 +103,22 @@ source_hash: 2447434c074a2c7e2e93f6bb0e58eda4
 
 [[[
 
-把智能体的输出映射到应用的输入上，方法和之前配置智能体时一样。
+验证应用把所有数据集中在一个屏幕上，所以它的输入来自前面的两个步骤。在 **Inputs** 部分完成映射，做法和配置智能体时一样。
 
-在 Inputs（输入）区域，把智能体的 `out_DocumentsHTML` 和 `out_SuggestedResponse` 连接到对应的应用输入字段。
+来自你的智能体：
+
+- `out_SuggestedResponse` → `in_SuggestedResponse`
+- `out_DocumentsHTML` → `in_DocumentsHTML`
+- `out_POID` → `in_POID`
+
+来自在智能体之前运行的 RPA 工作流：
+
+- `out_InvoicePDF` → `in_InvoicePDF`
 
 在这里你可能会再次体会到遵循命名约定的真正价值！
 
 |30|
-![输入映射显示智能体输出连接到应用输入](4-configure-human-validation.images/9-configure-action-arguments.png){ .screenshot }
+![应用输入已映射到智能体和 RPA 工作流的输出](4-configure-human-validation.images/9-configure-action-arguments.png){ .screenshot }
 ]]]
 
 保存任务配置。

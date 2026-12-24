@@ -1,5 +1,5 @@
 ---
-source_hash: c4ed0390a7372653234b6f3abfe1824c
+source_hash: 5e4dd4c7afdd7dd9e5e440b7726bc24e
 ---
 
 # 使用上下文的 LLM
@@ -32,7 +32,7 @@ Evaluations（评估）让你在部署智能体之前，对它批量运行测试
 
 
 [[[
-在 **Studio Web** 中，创建一个新的 **Agent Solution**（智能体解决方案）。
+在 **Studio Web** 中，点击 **Create New**，在 **Building Blocks** 下选择 **Agent**。这会创建一个新的解决方案，里面已经包含一个智能体。
 |30|
 ![在 Studio Web 中创建新智能体](1-llm-with-context.images/1-create-agent.png){ .screenshot }
 ]]]
@@ -63,17 +63,17 @@ ServiceNow Incidents Management Agent
 
 
 [[[
-打开 **Data Manager** 面板。添加以下 **Input Arguments**（输入参数）。类型选择 **String**。
+打开 **Data Manager** 面板。添加以下 **Input Arguments**（输入参数）。类型选择 **Text (String)**。
 ```css hl_lines="1"
 IncidentShortDescription
 ```
-```
+```text
 Short description of the ServiceNow incident
 ```
 ```css hl_lines="1"
 IncidentDescription
 ```
-```
+```text
 Full description of the ServiceNow incident
 ```
 |50|
@@ -110,7 +110,7 @@ Details and results of classification
 
 ]]]
 
-幸运的是，你可以**切换到 JSON 编辑器模式**，粘贴下面的 JSON schema，一次性导入所有参数：
+幸运的是，你可以**切换到 JSON 编辑器模式**（**Outputs** 旁边的 **< >** 图标），粘贴下面的 JSON schema，一次性导入所有参数：
 
 [[[
 ```json
@@ -202,6 +202,10 @@ Every time I try to open the CRM software, it crashes immediately. I've already 
 
 没有上下文关联时，智能体可能会返回信心十足却不准确的类别和处理人信息——那些类别在你的系统里根本不存在。这就是幻觉问题。
 
+![没有上下文关联时的智能体输出，子类别是编造的，负责人为空](1-llm-with-context.images/4-ungrounded-output-W.png){ .screenshot width="900" }
+
+在这次运行中，智能体给出了子类别 **Application Crash**，但它并不在培训组织的列表里。它把 **AssigneeEmail** 留空，并在 **ExecutionDetails** 中说明自己没有值班联系人信息。你的结果可能会有所不同。
+
 为了让响应扎根于真实类别，并查到值班专家的邮箱，你要添加两样东西：
 
 - Context Grounding（上下文关联）
@@ -225,7 +229,7 @@ Context Grounding 为智能体提供一个结构化数据源。这个上下文�
 
 
 从 **ServiceNow Incidents** 文件夹下的可用资源中选择 **ServiceNow Incidents Categorization Information**，并添加以下描述：
-```
+```text
 Use this context when you need to establish the Category and Subcategory of ServiceNow incidents
 ```
 
@@ -242,10 +246,21 @@ Use this context when you need to establish the Category and Subcategory of Serv
 
 
 [[[
-搜索 "SNOW Assignee"，选择 **SNOW Assignee Lookup Automation**。
+搜索 "SNOW Assignee"，选择 **SNOW Assignee Lookup Automation**，然后点击 **Add selected**。
 |30|
 ![选择 SNOW Assignee Lookup Automation](1-llm-with-context.images/7-select-assignee-lookup.png){ .screenshot }
 ]]]
+
+??? tip "列表里找不到这个项目？"
+    先用模板创建一份你自己的副本：
+
+    1. 回到 **Studio Web** 主页，打开 **Templates** 选项卡。
+    2. 搜索 "SNOW"，找到 **SNOW Assignee Lookup Solution Template**。
+    3. 打开它的菜单（**⋮**），选择 **New solution from template**，然后选择 **Create in Cloud Workspace**。
+
+        ![用 SNOW Assignee Lookup 模板创建解决方案](1-llm-with-context.images/7-solution-from-template-W.png){ .screenshot width="900" }
+
+    4. 回到你的 ServiceNow Incidents Management Solution，再次选择 **Import existing**。现在项目就出现在列表里了。
 
 把这个自动化作为工具添加到智能体。在 **Tools** 区域点击 **Add tool**（添加工具），然后选择 **RPA workflow**。
 
@@ -295,14 +310,14 @@ Use this tool to determine the email address of the current on-duty expert for a
     ```
 
 
-```markdown hl_lines="3 10" title="更新 System Prompt，同时引用上下文和工具："
+```markdown hl_lines="5 6 7 8" title="更新 System Prompt，同时引用上下文和工具："
 You are a ServiceNow Incidents categorization agent, an AI assistant tasked with managing newly created ServiceNow incidents. Your primary responsibility is to analyze incident details and determine the correct Category, Subcategory, and Assignee email address for each incident.
 
 # Categorize the incident
 
 - Determine the Incident Category and Subcategory based on Description and Short Description from Categorization Information Context.
 - Context contains table with only possible Category-Subcategory pairs. Do not mix Category-Subcategory pairs if specific pair is not present in the context. Do not generate new categories if they are not present in the context.
-- Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category..
+- Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category.
 - Once categories have been established, determine the on-duty Assignee email address who handles this type of requests by calling Assignee Lookup automation.
 
 # Summarize the actions taken. 
@@ -327,9 +342,15 @@ In the ExecutionDetails, provide:
 
 ### 6. 使用 Evaluations 进行测试
 
-Evaluations（评估）是一种回归测试，会针对预先定义的一组输入自动验证结果。现在，先运行这个评估集，确认智能体能正确处理全部八个场景。下一步你还会进一步探索 Evaluations。
+Evaluations（评估）是一种回归测试，会针对预先定义的一组输入自动验证结果。现在，先运行这个评估集，确认智能体能正确处理全部八个场景。以后每次修改提示词，你都可以回来再运行它。
 
-前往 Evaluation sets 选项卡，点击 **Import**（导入）。
+在 Explorer 中打开 **Evaluation Sets**。点击 **Create** 旁边的箭头，选择 **Import**。
+
+![Evaluation Sets 的 Create 菜单中的 Import 选项](1-llm-with-context.images/11-import-evaluation-set-W.png){ .screenshot width="900" }
+
+选择 **Paste JSON array**：
+
+![Import datasets 对话框，显示 Paste JSON array 选项](1-llm-with-context.images/11-paste-json-array-W.png){ .screenshot width="900" }
 
 ??? tip "评估集"
     把下面的 JSON 粘贴到文本框中。导入后你应该能看到多条评估。
@@ -467,3 +488,4 @@ Evaluations（评估）是一种回归测试，会针对预先定义的一组输
 点击 **Evaluate set**（运行评估集），查看结果。每个测试用例都会把你的智能体运行一次，你能看到输出是否与期望值匹配。当你更新提示词或更换模型时，Evaluations 帮你守住质量、捕捉回归——确保为了解决一个问题而调整提示词时，不会顺手弄坏另一个用例。
 
 你的智能体的分类逻辑已经就绪。下一步，你会把它连接到 ServiceNow。
+

@@ -1,5 +1,5 @@
 ---
-source_hash: fdaa0d658dfc5971528a5d6c4cb96132
+source_hash: 0aa4d585e1953f9326027d660c9a915f
 ---
 
 # 工具与升级
@@ -46,7 +46,7 @@ UiPath 平台提供多种类型的工具——Integration Service 活动、RPA �
 [[[
 我们还需要指定这个工具使用哪个 ServiceNow **Connection**（连接）。Integration Service 连接是一份已保存、已授权的身份验证配置，让 UiPath 平台中的各项服务能够安全地连接第三方应用。
 
-从 **ServiceNow Incidents** 文件夹中选择共享的 ServiceNow 连接。
+从 **ServiceNow Incidents** 文件夹中选择 **Shared ServiceNow Connection**。
 
 |50|
 ![已选择共享的 ServiceNow 连接](2-tools-and-escalations.images/2-servicenow-connection.png){ .screenshot }
@@ -54,7 +54,7 @@ UiPath 平台提供多种类型的工具——Integration Service 活动、RPA �
 
 ### 2. 添加工具：更新 ServiceNow 事件
 
-用同样的方式添加 **UpdateServiceNowIncident** 工具。注意，这是一个现成的 RPA 流程，应该已经发布到 Orchestrator 的 "**ServiceNow Incidents**" 文件夹中。分类完成后，智能体会用这个工具更新 ServiceNow 事件。
+用同样的方式添加 **UpdateServiceNowIncident** 工具。注意，这是一个现成的 RPA 流程，应该已经部署到 Orchestrator 的 "**ServiceNow Incidents**" 文件夹中。分类完成后，智能体会用这个工具更新 ServiceNow 事件。
 
 [[[
 按如下方式配置它的参数描述：
@@ -62,27 +62,27 @@ UiPath 平台提供多种类型的工具——Integration Service 活动、RPA �
 ```css hl_lines="1" 
 Assignee 
 ```
-```
+```text
 Assignee email address
 ```
 
 ```css hl_lines="1"
 IncidentID
 ```
-```
-The ID of the ServiceNow incident — do not use the Incident Number
+```text
+The ID of the ServiceNow incident, do not use the Incident Number
 ```
 
 ```css hl_lines="1"
 Category
 ```
-```
+```text
 The Category of the ServiceNow incident
 ``` 
 ```css hl_lines="1"
 Subcategory
 ```
-```
+```text
 The Subcategory of the ServiceNow incident
 ```
 |50|
@@ -99,15 +99,15 @@ The Subcategory of the ServiceNow incident
 
 
 [[[
-Name（名称）：
-```css hl_lines="1" 
+在 **Data Manager** 中，删除现有的两个输入，然后添加下面这个。把类型设为 **Text (String)**，并勾选 **Required**。
+```css hl_lines="1"
 IncidentNumber
 ```
-|30|
-Description（描述）：
-```
+```text
 ServiceNow Incident Number
 ```
+|50|
+![Data Manager 中唯一的输入参数 IncidentNumber](2-tools-and-escalations.images/4-incident-number-input.png){ .screenshot }
 ]]]
 
 
@@ -156,7 +156,7 @@ Determine the appropriate category, subcategory, and assignee email for this inc
 
         - Determine the Incident Category and Subcategory based on Description and Short Description from Categorization Information Context.
         - Context contains table with only possible Category-Subcategory pairs. Do not mix Category-Subcategory pairs if specific pair is not present in the context. Do not generate new categories if they are not present in the context.
-        - Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category..
+        - Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category.
         - Once categories have been established, determine the on-duty Assignee email address who handles this type of requests by calling Assignee Lookup automation.
 
     +- If Category, Subcategory and Assignee have been successfully established, update the ticket by running UpdateServiceNowIncident tool.
@@ -184,7 +184,7 @@ You are a ServiceNow Incidents categorization agent, an AI assistant tasked with
 
 - Determine the Incident Category and Subcategory based on Description and Short Description from Categorization Information Context.
 - Context contains table with only possible Category-Subcategory pairs. Do not mix Category-Subcategory pairs if specific pair is not present in the context. Do not generate new categories if they are not present in the context.
-- Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category..
+- Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category.
 - Once categories have been established, determine the on-duty Assignee email address who handles this type of requests by calling Assignee Lookup automation.
 
 - If Category, Subcategory and Assignee have been successfully established, update the ticket by running UpdateServiceNowIncident tool.
@@ -201,7 +201,7 @@ In the ExecutionDetails, provide:
 
 到这里，我们已经给智能体配齐了必要的指令、相关工具和用于分析的上下文。是时候拿几条 ServiceNow 事件试一试了！
 
-打开 **[Ticket Management App](https://cloud.uipath.com/tpenlabs/apps_/default/run/production/ef96660c-6e95-4f8f-b8b6-b1c42f06edf1/80928442-e08c-4123-8b34-68577ed98704/ID771c3646cad34360806fde5bc13a47a3?el=VB&uts=true)**（工单管理应用），把 Tag 更新为你的名字，应用就会显示最近 2 天内用这个 Tag 生成的所有工单（如果有的话）。如果没有新工单，尽管生成几条——但在点击 "Generate" 之前，别忘了先把 Tag 设为你的名字。
+打开 **[Ticket Management App](https://cloud.uipath.com/tpenlabs/apps_/default/run/production/b0183de0-f112-48fa-9e86-2bf1024445da/fad27e6c-fe43-40fd-bc2e-54b6d32f79ed/ID5c25dc707b01453bba9b59f7df2da61b?el=VB&uts=true)**（工单管理应用），把 Tag 更新为你的名字，应用就会显示最近 2 天内用这个 Tag 生成的所有工单（如果有的话）。如果没有新工单，就生成几条，但在点击 "Generate" 之前，别忘了先把 Tag 设为你的名字。
 
 ![在 Ticket Management App 中生成事件](2-tools-and-escalations.images/4-generate-incidents-W.png){ .screenshot width="900" }
 
@@ -269,7 +269,6 @@ Brief explanation of the steps taken before escalating
     # If Category, Subcategory and Assignee have been successfully established, update the ticket by running UpdateServiceNowIncident tool.
 
     -# If Category, Subcategory or Assignee can not be established, do nothing.
-    +# If Category, Subcategory or Assignee can not be established, use the Escalation.
     
     +# If Category and Subcategory have been selected by the user as part of escalation, look up Assignee based on selected Category and Subcategory, and then update ticket. Only use email addresses retrieved from the lookup tool, do not generate email addresses.
 

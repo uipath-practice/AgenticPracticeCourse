@@ -1,5 +1,5 @@
 ---
-source_hash: 73978a62d1e504765c05f35ee5ca2c0e
+source_hash: 086ffa65020bec2240263e3d7be15838
 ---
 
 # 해냈습니다!
@@ -31,14 +31,24 @@ UiPath Platform 서비스를 활용하는 일이 이렇게 쉬웠던 적은 없�
 
 ## 다음 단계
 
-### 1. Maestro 대시보드에서 프로세스 게시하고 실행하기
+### 1. Maestro 대시보드에서 프로세스 배포하고 실행하기
 
-프로세스가 완성되었습니다. "**Personal Workspace**"(개인 워크스페이스)에 게시하고 다른 UiPath 프로세스와 똑같이 실행해 보세요. 올바른 순서로 로봇 작업과 에이전트 작업이 자동으로 트리거되고, 꼭 필요할 때만 사람이 개입합니다.
+이제 프로세스가 완성되었습니다. "**Personal Workspace**"에 배포하고 다른 UiPath 프로세스처럼 실행하세요. 로봇 작업과 에이전트 작업을 올바른 순서로 자동 트리거하고, 필요할 때만 사람을 참여시킵니다.
 
-- **Studio Web**에서 솔루션 열기
-- **Personal Workspace**에 게시하기 
-- **Orchestrator** 또는 **Maestro**에서 실행 트리거하기
-- **Maestro** 대시보드에서 실행 트레이스를 처음부터 끝까지 지켜보기:
+!!! info "Publish와 Deploy, 무엇이 다른가요?"
+    Publish(게시)는 솔루션을 버전이 지정된 패키지로 피드에 업로드합니다. Deploy(배포)는 그 패키지를 필요한 모든 것과 함께 폴더에 설치해 실행할 수 있게 합니다. **Deploy** 버튼은 이 두 가지를 한 번에 처리합니다.
+
+1. **Studio Web**에서 솔루션을 열고 **Deploy**를 클릭합니다. 이 버튼의 기본 동작이며, 드롭다운 메뉴에서는 배포하지 않고 게시만 할 수도 있습니다.
+2. **Create a new deployment**를 그대로 두고, **Pack to**를 **Personal**로 설정한 다음 **Deploy**를 클릭합니다.
+
+    ![2-Way Matching Solution의 배포 설정](you-did-it.images/deployment-start-W.png){ .screenshot width="900" }
+
+3. 모든 단계가 녹색이 될 때까지 기다린 다음 **Go to folder**를 클릭해 배포된 솔루션을 확인합니다.
+
+    ![Go to folder 버튼이 있는 배포 성공 화면](you-did-it.images/deployment-complete-W.png){ .screenshot width="900" }
+
+4. **Orchestrator** 또는 **Maestro**에서 실행을 트리거합니다.
+5. **Maestro** 대시보드에서 실행 트레이스를 처음부터 끝까지 지켜봅니다:
 
 ![BPMN 프로세스 맵과 실행 중인 두 개의 프로세스 인스턴스를 보여 주는 Maestro 인스턴스 관리 화면](you-did-it.images/maestro-instance-management.png){ .screenshot width="900" }
 
@@ -66,7 +76,7 @@ UiPath Platform 서비스를 활용하는 일이 이렇게 쉬웠던 적은 없�
 **한계 시험해 보기**
 
 - `in_FailureProbability`를 여러 값으로 바꿔 가며 여러 번 실행해 보세요.
-- PO ID가 빠진 인보이스를 일부러 제출하고 에스컬레이션 경로를 관찰해 보세요.
+- PO ID가 빠진 인보이스를 일부러 제출하고 휴먼 검토 경로를 관찰해 보세요.
 
 **프로세스 확장하기**
 
@@ -82,6 +92,6 @@ UiPath Platform 서비스를 활용하는 일이 이렇게 쉬웠던 적은 없�
 
 | 리소스 | 설명 |
 |----------|-------------|
-| UiPath Academy | Agent Builder와 Maestro 공식 학습 경로 |
-| UiPath Documentation | API 레퍼런스, 플랫폼 가이드, 릴리스 노트 |
-| UiPath Community | 질문, 자동화 공유, 팁을 나누는 포럼 |
+| [UiPath Academy](https://academy.uipath.com/) | Agent Builder와 Maestro 공식 학습 경로 |
+| [UiPath Documentation](https://docs.uipath.com/) | API 레퍼런스, 플랫폼 가이드, 릴리스 노트 |
+| [UiPath Community](https://forum.uipath.com/) | 질문, 자동화 공유, 팁을 나누는 포럼 |

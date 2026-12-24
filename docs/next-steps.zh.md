@@ -1,5 +1,5 @@
 ---
-source_hash: 192018f43a2fab9d65e3c452d351853e
+source_hash: eaea82af8ce4eadc1b37f3e4e1dd488b
 ---
 
 # 感谢你参加智能体自动化工作坊！
@@ -10,11 +10,13 @@ source_hash: 192018f43a2fab9d65e3c452d351853e
 
 ## 大功告成！
 
-你的第一个智能体编排流程已经完成！现在你可以把它发布到个人工作区，然后像运行 UiPath Platform 上的任何其他流程一样运行它：它会按正确的顺序自动触发相应的机器人任务和智能体任务，只在需要时才让人参与。
+你已经构建了一个事件分诊智能体、一个发票匹配流程和一个对话式智能体。你的第一个智能体编排流程完成了！现在你可以把它部署到个人工作区，像运行 UiPath Platform 上的任何其他流程一样运行它：它会按正确的顺序自动触发相应的机器人和智能体作业，只在需要时才让人参与。
 
-发布的流程运行几次之后，前往 Maestro 查看每笔事务的执行详情。分析视图会让你清楚地看到流程端到端的运转情况。
+部署的流程运行几次之后，前往 Maestro 查看每笔事务的执行详情。分析视图会让你清楚地看到流程端到端的运转情况。
 
 它看起来应该是这样的：
+
+![Maestro 监控视图叠加热力图，显示发票匹配工作流各环节的执行次数](invoice-matching-ixp/you-did-it.images/maestro-monitoring-heatmap.png){ .screenshot width="900" }
 
 通过完成这些练习，你构建了一个符合生产模式的自动化，它组合了：
 
@@ -29,12 +31,12 @@ source_hash: 192018f43a2fab9d65e3c452d351853e
 
 ## 紧接着可以做的事
 
-### 1. 发布并运行你的流程
+### 1. 部署并运行你的流程
 
-把完成的流程发布到个人工作区，然后像运行任何其他 UiPath 流程一样运行它。
+把完成的流程部署到个人工作区，然后像运行任何其他 UiPath 流程一样运行它。
 
-- 在工作区中打开 Maestro
-- 发布流程
+- 在 **Studio Web** 中打开你的解决方案，点击 **Deploy**
+- 打开 **Maestro**，找到你部署的流程
 - 用示例数据触发一次测试运行
 - 查看执行轨迹
 
@@ -79,9 +81,9 @@ source_hash: 192018f43a2fab9d65e3c452d351853e
 
 | 资源 | 说明 |
 |----------|-------------|
-| UiPath Academy | Agent Builder 和 Maestro 的官方学习路径 |
-| UiPath Documentation | API 参考、平台指南、版本说明 |
-| UiPath Community | 提问、分享自动化和技巧的论坛 |
+| [UiPath Academy](https://academy.uipath.com/) | Agent Builder 和 Maestro 的官方学习路径 |
+| [UiPath Documentation](https://docs.uipath.com/) | API 参考、平台指南、版本说明 |
+| [UiPath Community](https://forum.uipath.com/) | 提问、分享自动化和技巧的论坛 |
 
 ---
 
