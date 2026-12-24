@@ -151,7 +151,7 @@ Only add `!!! note "Content migration in progress"` placeholder blocks when real
 ```markdown
 !!! tip "Here is our plan for this lesson:"
 
-    1. Create a **Maestro** agentic process in **Studio Web** and import your BPMN diagram
+    1. Create a **Maestro** BPMN process in **Studio Web** and import your BPMN diagram
     2. Connect the RPA robotic task to the **RetrieveInvoiceDocument** process
     3. Run a debug session to verify the robot's output
     4. Learn how process inputs and outputs work
