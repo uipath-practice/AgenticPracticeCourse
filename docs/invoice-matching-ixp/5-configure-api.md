@@ -7,7 +7,7 @@
 
 ## Goal
 
-Complete the end-to-end process by adding two final tasks: a rejection email connector on the **Reject** path, and a data storage connector on the **Approve** path. Both use **Integration Service** connectors already configured in **AgenticPractice** tenant.
+Complete the end-to-end process by adding two final tasks: a rejection email connector on the **Reject** path, and a data storage connector on the **Approve** path. Both use **Integration Service** connectors already configured in **AgenticPracticeCourse** tenant.
 
 ## Integration Service and Data Fabric
 
@@ -15,8 +15,8 @@ UiPath **Integration Service** is the fastest and most convenient way to automat
 
 Two connections are already configured in your tenant:
 
-- **Gmail** — a shared mailbox for sending automated emails
-- **Data Fabric** — shared data storage for structured records (tables, files, etc.)
+- **Gmail**: a shared mailbox for sending automated emails
+- **Data Fabric**: shared data storage for structured records (tables, files, etc.)
 
 Your platform administrators have prepared these connections. You don't need to configure authentication.
 
@@ -33,7 +33,7 @@ The process should send a rejection email when an invoice fails validation. The 
 
 
 [[[
-In your **Maestro Agentic Process**, select the task on the **Reject** path and set the action type to **Execute Connector Activity**.
+In your **2-Way Matching Process**, select the task on the **Reject** path and set the action type to **Execute Connector Activity**.
 
 Use the "**Shared Gmail Connection**" and pick "**Send Email**" activity.
 |30|

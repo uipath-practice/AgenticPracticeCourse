@@ -1,5 +1,5 @@
 ---
-source_hash: 9b876c1661efeee47194472f30ce7118
+source_hash: 9c46afb8bf5d430f62f3894585bfe72b
 ---
 
 # 与外部服务打交道
@@ -11,7 +11,7 @@ source_hash: 9b876c1661efeee47194472f30ce7118
 
 ## 目标
 
-添加最后两个任务，完成端到端流程：在 **Reject** 路径上加一个拒绝邮件连接器，在 **Approve** 路径上加一个数据存储连接器。两者都使用 **AgenticPractice** 租户中已配置好的 **Integration Service** 连接器。
+添加最后两个任务，完成端到端流程：在 **Reject** 路径上加一个拒绝邮件连接器，在 **Approve** 路径上加一个数据存储连接器。两者都使用 **AgenticPracticeCourse** 租户中已配置好的 **Integration Service** 连接器。
 
 ## Integration Service 与 Data Fabric
 
@@ -37,7 +37,7 @@ UiPath **Integration Service** 是自动化各类支持 API 的应用最快捷�
 
 
 [[[
-在你的 **Maestro Agentic Process** 中，选中 **Reject** 路径上的任务，把操作类型设为 **Execute Connector Activity**（执行连接器活动）。
+在你的 **2-Way Matching Process** 中，选中 **Reject** 路径上的任务，把操作类型设为 **Execute Connector Activity**（执行连接器活动）。
 
 使用“**Shared Gmail Connection**”连接，并选择“**Send Email**”活动。
 |30|

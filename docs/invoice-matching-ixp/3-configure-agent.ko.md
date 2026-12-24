@@ -1,5 +1,5 @@
 ---
-source_hash: 636c0659ccbfd64c436a8068563c731a
+source_hash: 398c517ab9904f45955c58390658d783
 ---
 
 # 에이전트로 인지 작업 자동화하기
@@ -53,14 +53,14 @@ LLM은 이 일에 안성맞춤입니다. 어떤 형식이든 대량의 텍스트
 
 
 [[[
-**Studio Web**에서 솔루션에 새 에이전트를 추가합니다.
+**Studio Web**에서 솔루션에 새 에이전트를 추가합니다. **Explorer**에서 **+**를 클릭하고 **Building Blocks** 아래의 **Agent**를 선택하세요.
 
 솔루션에는 앱, 자동화, 워크플로, 에이전트 같은 여러 구성 요소가 들어갈 수 있다는 점을 기억하세요. 이름은 다음과 같이 지정합니다
-```
+```text
 2-Way Matching Agent
 ```
 |30|
-![Studio Web에서 생성된 새 에이전트](3-configure-agent.images/2-create-agent.png){ .screenshot }
+![Explorer 추가 메뉴의 Agent 옵션](3-configure-agent.images/2-create-agent.png){ .screenshot }
 ]]]
 
 [[[
@@ -80,6 +80,7 @@ Autopilot은 나중에 살펴봐도 됩니다. 지금은 프롬프트와 설정�
 | Name | ```in_InvoicePDF``` |
 | Type | File |
 | Description | ```Invoice File``` |
+| Required | Yes |
 
 Output 인수는 "**Editor mode**"로 전환한 뒤 아래 JSON을 에디터에 복사해 붙여 넣습니다:
 |50|
@@ -159,9 +160,9 @@ Output 인수는 "**Editor mode**"로 전환한 뒤 아래 JSON을 에디터에 
 ```cpp
 You are an AI agent specialized in comparing Invoice PDFs with Purchase Orders. Your primary responsibilities are:
 
-1. Analyze the contents of an Invoice PDF file using the InvoicesIXP tool. Extract all relevant information including company details, line items, totals, and tax information. Trigger Escalation if confidence falls beyond 60%.
+1. Analyze the contents of an Invoice PDF file using the InvoicesIXP tool. Extract all relevant information including company details, line items, totals, and tax information.
 
-2. Use the Retrieve PO Data tool to fetch Purchase Order data from the Data Fabric. The Purchase Order ID should be extracted from the Invoice. If the PO data cannot be retrieved, use Escalation.
+2. Use the Retrieve PO Details tool to fetch Purchase Order data from the Data Fabric. The Purchase Order ID should be extracted from the Invoice. If the PO data cannot be retrieved, return "Failed Match".
 
 3. Compare the Invoice details with the Purchase Order information. Identify and list any mismatches or discrepancies between the two documents. Pay special attention to:
   - Company names and details
@@ -170,7 +171,7 @@ You are an AI agent specialized in comparing Invoice PDFs with Purchase Orders. 
   - Tax information
   - Dates (order date, delivery date, payment due date)
 
-4. Handle any unexpected data formats or missing information gracefully. If crucial information is missing from either document, note this in your analysis and use Escalation.
+4. Handle any unexpected data formats or missing information gracefully. If crucial information is missing from either document, note this in your analysis and return "Failed Match".
 
 5. Provide a clear, concise report of your findings, highlighting any issues that require attention.
 
@@ -206,7 +207,7 @@ Always double-check your analysis and outputs for accuracy before finalizing you
 [[[
 다음 **User Prompt**를 입력하세요:
 |30|
-```
+```text
 Analyze {{input.in_InvoicePDF}}.
 ```
 ]]]
@@ -216,7 +217,7 @@ Analyze {{input.in_InvoicePDF}}.
 다음으로, 시스템 프롬프트에서 언급한 도구가 에이전트에 필요합니다:
 
 - **InvoicesIXP** 도구 — 기존 Invoice IXP 프로젝트로 데이터를 추출합니다
-- **Retrieve PO Data** 도구 — 추출된 PO ID로 구매 주문(PO) 상세 정보를 조회합니다
+- **Retrieve PO Details** 도구: 추출된 PO ID로 구매 주문(PO) 상세 정보를 조회합니다
 
 [[[
 캔버스 모드에서 에이전트를 선택하고 "**+**"를 클릭해 새 Tool을 추가합니다.
@@ -230,7 +231,7 @@ IXP 구성은 UiPath Cloud의 IXP 섹션에서 확인할 수 있습니다. 이�
 툴박스에서 **IXP**를 선택하고 **InvoicesIXP** 프로젝트를 선택합니다.
 
 의미 있는 설명을 추가하세요. 예를 들면: 
-```
+```text
 Invoice Data extraction tool.
 ```
 **InvoicesIXP**는 표준 인보이스 분류 체계가 미리 정의된 기본 제공 추출 모델입니다. 추출 데이터를 담은 **JSON object**를 반환합니다.
@@ -242,10 +243,13 @@ Invoice Data extraction tool.
 
 ### 4. PO 조회 도구 만들어 추가하기
 
-다음으로 **Retrieve PO Data** 도구를 새 RPA 워크플로로 만들어 봅시다. PO 데이터는 Data Fabric에 저장되어 있고, POID로 레코드를 조회할 수 있습니다.
+다음으로 **Retrieve PO Details** 도구를 새 RPA 워크플로로 만들어 봅시다. PO 데이터는 Data Fabric에 저장되어 있고, POID로 레코드를 조회할 수 있습니다.
 
 [[[
 솔루션에 새 RPA Workflow를 추가합니다. 언제나 그렇듯 의미 있는 이름을 지어 주세요:
+```text
+Retrieve PO Details
+```
 
 ![솔루션에 추가된 새 RPA 워크플로](3-configure-agent.images/11-add-rpa.png){ .screenshot }
 
@@ -298,7 +302,7 @@ Invoice Data extraction tool.
 에이전트 정의로 돌아가 이 RPA Workflow를 Tool로 추가합니다. 반드시 "In current solution"에 있는 것을 선택하세요.
 
 만약을 위해 **in_POID** 입력 인수에 대한 힌트를 에이전트에게 남겨 주세요:
-```
+```text
 Purchase Order ID. it starts with "PO-" followed by few digits, for example: "PO-123456"
 ```
 
@@ -320,12 +324,12 @@ Purchase Order ID. it starts with "PO-" followed by few digits, for example: "PO
 방금 만든 에이전트를 사용하도록 두 번째 작업을 구성하고, 에이전트의 출력에 따라 워크플로를 분기시키는 게이트웨이를 설정해 봅시다.
 
 [[[
-**Studio Web**에서 **Maestro Agentic Process**로 돌아가 두 번째 작업을 구성합니다. 액션을 **Start and wait for agent**로 설정한 다음, 솔루션(Defined Resources)에서 에이전트를 검색해 선택합니다.
+**Studio Web**에서 **2-Way Matching Process**로 돌아가 두 번째 작업을 구성합니다. 액션을 **Start and wait for agent**로 설정한 다음, 솔루션(Defined Resources)에서 에이전트를 검색해 선택합니다.
 |30|
 ![Maestro에 구성된 에이전트 작업](3-configure-agent.images/18-add-agent.png){ .screenshot }
 ]]]
 
-이전 RPA 작업(**Retrieve Invoice PDF**)의 출력을 골라 에이전트의 입력으로 추가합니다. 에이전트 작업의 Settings에서 이렇게 하면 됩니다:
+이전 RPA 작업(**Retrieve Invoice (PDF) for processing**)의 출력을 골라 에이전트의 입력으로 추가합니다. 에이전트 작업의 Settings에서 이렇게 하면 됩니다:
 
 ![로봇 출력을 에이전트 입력으로 매핑](3-configure-agent.images/19-agent-arguments.png){ .screenshot }
 
@@ -337,10 +341,10 @@ Purchase Order ID. it starts with "PO-" followed by few digits, for example: "PO
 
 에이전트의 Status(`out_Status`)를 사용해 프로세스를 다음 단계로 보내 봅시다. 인보이스를 지불 처리로 보내거나, 수동 검토로 보내는 두 갈래입니다. 
 
-이미지대로 조건을 구성하세요. 필요하다면 조건식에서 복잡한 계산도 쓸 수 있습니다. 예를 들어 **ToLower** 함수를 쓰면 조금 더 안정적으로 동작합니다.
+이미지대로 조건을 구성하세요. 필요하다면 조건식에서 복잡한 계산도 쓸 수 있습니다. 예를 들어 **toLowerCase** 함수를 쓰면 조금 더 안정적으로 동작합니다.
 
 ```css
-vars.outStatus.ToLower()=="full match"
+vars.outStatus.toLowerCase() == "full match"
 ```
 
 ![게이트웨이가 올바르게 분기하는 프로세스 디버그 실행](3-configure-agent.images/22-exclusive-gateway.png){ .screenshot }

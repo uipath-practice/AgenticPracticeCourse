@@ -4,9 +4,9 @@
 
 ## Overview
 
-**UiPath Agent Builder** is a vital tool designed to empower users in the development of intelligent automation solutions with minimal coding experience. It facilitates the creation, design, and deployment of agents that can perform various tasks, such as invoking automations, utilizing APIs, and collaborating with other systems seamlessly. 
+**UiPath Agent Builder** lets you build intelligent automation solutions with minimal coding experience. You use it to create, design, and deploy agents that can run automations, call APIs, and work with other systems.
 
-By offering a low-code environment, Agent Builder democratizes access to automation capabilities, enabling both technical and non-technical users to craft powerful, context-driven agents tailored to their unique operational needs. 
+Because Agent Builder is a low-code environment, both technical and non-technical users can build context-driven agents for their own operational needs.
 
 In this exercise you'll use **UiPath Agent Builder** to create an agent that automatically categorizes and routes ServiceNow incidents. You'll learn how to ground decisions in real data, validate performance with automated tests, and connect your agent to live systems.
 
@@ -31,4 +31,4 @@ By the end, you'll have a fully functional, production-ready triage agent. Let's
 | [**Tools and Escalations**](2-tools-and-escalations.md) | Connect your agent to ServiceNow's live API and implement escalation workflows. Retrieve incident details from real systems, update tickets with categorization decisions, and route ambiguous cases to human reviewers via Action Center. |
 
 !!! tip "Training Environment"
-    Log in at **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)** and remember using tenant **AgenticPractice** for this exercise.
+    Log in at **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)** and remember using tenant **AgenticPracticeCourse** for this exercise.

@@ -13,4 +13,4 @@
 | [**Testing Conversations**](3-testing-conversations.md) | Run conversations from different angles and evaluate the quality of responses |
 
 !!! tip "Training Environment"
-    Log in at **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)** and remember using tenant **AgenticPractice** for this exercise.
+    Log in at **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)** and remember using tenant **AgenticPracticeCourse** for this exercise.

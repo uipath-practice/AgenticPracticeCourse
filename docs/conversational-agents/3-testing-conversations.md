@@ -3,8 +3,8 @@
 !!! tip "Here is our plan for this lesson:"
 
     1. Run the agent in debug mode and test it from several different angles
-    2. Evaluate each response — did the agent use the right tools, cite its sources, and did write operations actually stick?
-    3. Understand evaluation options and publish your agent live
+    2. Evaluate each response: did the agent use the right tools, cite its sources, and did write operations actually stick?
+    3. Understand evaluation options and deploy your agent live
 
 ## Goal
 
@@ -31,14 +31,14 @@ Click **Debug** to open the debug configuration dialog. Review the resources lis
 
 ![Debug configuration showing selected context sources and process tools](3-testing-conversations.images/1-debug-configuration-W.png){ .screenshot width="900" }
 
-Make sure all the tools and context sources you want to test are ticked, then click **Save & Debug**.
+Make sure every tool and context source you want to test has a value under **Debug using**, then click **Save & Debug**.
 
 ### 2. See the chat interface
 
 The chat loads with your starting prompt chips ready to go.
 
 [[[
-Click one of the chips or type your own message. The agent always receives the full actual prompt - not just the short display text.
+Click one of the chips or type your own message. No chips in your agent? Copy the prompts from this page into the chat. The agent always receives the full actual prompt - not just the short display text.
 |30|
 ![Agent chat landing page showing starting prompt chips and message input field](3-testing-conversations.images/2-agent-chat-landing.png){ .screenshot }
 ]]]
@@ -71,13 +71,13 @@ Click **How many things break recently?** The actual prompt is:
 In the last 7 days, what were top 5 support incidents, who was the assignee?
 ```
 
-The agent calls **Get ServiceNow Incidents** with `in_TicketAgeDays: 7` and returns a list of recent tickets, which agent analyzes and responds with top five:
+The agent calls **Get ServiceNow Incidents** with `in_TicketAgeDays: 7` and returns a list of recent tickets. The agent analyzes them and responds with the top five:
 
 ![ServiceNow incidents result showing top 5 tickets with numbers, dates, and categories](3-testing-conversations.images/5-incidents-query-result-W.png){ .screenshot width="900" }
 
 Notice that when assignee information isn't returned in the initial result, the agent flags it rather than inventing data. That's a good sign.
 
-Now for the trickier one. Type:
+Now for the trickier one. Paste this into the chat:
 
 ```text
 Add an internal note to first ticket, say "This is critical to address it with highest priority! Fix it asap!". Validate that the note is added because it's important!
@@ -98,7 +98,11 @@ To be very sure, you can ask your trainer to look up the incident directly in **
 
 ### 5. Test context grounding
 
-Finally, click **Is UiPath platform Secure?** The actual prompt asks specifically about AI safety features.
+Next, click **Is UiPath platform Secure?** The actual prompt asks specifically about AI safety features:
+
+```text
+What are the top features of UiPath platform when it comes to AI safety?
+```
 
 The agent searches the **UiPath Security data** context source and returns a structured answer. Click the citation marker (`1`) to verify the source:
 
@@ -106,7 +110,29 @@ The agent searches the **UiPath Security data** context source and returns a str
 
 The citation links back to the correct page in the grounded knowledge base. Whenever you click, you will be redirected to the source document/file. Answers without citations - or citations pointing to the wrong document - are a signal that the context source needs revisiting.
 
-### 6. Evaluating your agent
+### 6. Try the remaining prompts
+
+Three starting prompts are left. Click the chips, or paste the actual prompts into the chat.
+
+**Who is our largest supplier?**
+
+```text
+Which country and company was the leader in invoice total amount?
+```
+
+**Let's make a mess!** This one adds a real note to a ServiceNow incident:
+
+```text
+Add a note "Hello World!" to a random incident. Make sure the note is there.
+```
+
+**Was Orchestrator busy?**
+
+```text
+How many jobs did Orchestrator run during last 7 days? analyze key patterns.
+```
+
+### 7. Evaluating your agent
 
 Before sending your agent to production, you can test it in two ways:
 
@@ -114,7 +140,7 @@ Before sending your agent to production, you can test it in two ways:
 
 - Interactive testing in **Studio Web** with real-time execution logs.
 - Add results to evaluation sets with thumbs up/down feedback and view citations for source traceability.
-- Great for rapid iteration during development — test changes immediately and capture edge cases as you find them.
+- Great for rapid iteration during development: test changes immediately and capture edge cases as you find them.
 
 **Evaluation Sets**
 
@@ -123,11 +149,11 @@ Before sending your agent to production, you can test it in two ways:
 - Both types support trajectory-based and expected-response evaluators. Benchmark across peer models.
 - Auto-generate evaluation sets with **Autopilot** using natural language descriptions.
 
-### 7. Going live
+### 8. Going live
 
-Just like any other UiPath solution, your agent needs to be published and deployed into a folder.
+Just like any other UiPath solution, your agent needs to be deployed into a folder.
 
-To avoid too many copies, you can use this one published into Conversational Agent folder for everyone: [direct link](https://cloud.uipath.com/tpenlabs/AgenticPractice/autopilotforeveryone_/conversational-agents/?agentId=418563&mode=embedded). It will appear in Deployed Agents list and you can monitor statistics and usage data. Feedback sent by users will be also populated here:
+To avoid too many copies, you can use this one deployed into the **Conversational Agents** folder for everyone: [direct link](https://cloud.uipath.com/tpenlabs/AgenticPracticeCourse/autopilotforeveryone_/conversational-agents/?agentId=163239&mode=embedded). It will appear in Deployed Agents list and you can monitor statistics and usage data. Feedback sent by users will be also populated here:
 
 ![Agent's Dashboard](3-testing-conversations.images/9-agent-dashboard-W.png){ .screenshot }
 
@@ -143,7 +169,7 @@ And finally:
   <summary>You can even embed conversational agents into your applications!</summary>
   <div class="iframe-container">
     <iframe 
-        data-src="https://cloud.uipath.com/tpenlabs/AgenticPractice/autopilotforeveryone_/conversational-agents/?agentId=418563&mode=embedded" 
+        data-src="https://cloud.uipath.com/tpenlabs/AgenticPracticeCourse/autopilotforeveryone_/conversational-agents/?agentId=163239&mode=embedded" 
         src="about:blank"
         width="100%" 
         height="500" 
@@ -153,4 +179,4 @@ And finally:
   </div>
 </details>
 
-UiPath conversational agents will soon have voice and IVR capabilities, support client side tools and have WhatsApp integration. But this exercise is complete! Head over to the summary page to see what you built.
+UiPath conversational agents can also make and take phone calls (voice is in preview) and work in Microsoft Teams and Slack. But this exercise is complete! Head over to the summary page to see what you built.

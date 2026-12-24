@@ -1,5 +1,5 @@
 ---
-source_hash: 636c0659ccbfd64c436a8068563c731a
+source_hash: 398c517ab9904f45955c58390658d783
 ---
 
 # 使用智能体自动化认知任务
@@ -53,14 +53,14 @@ LLM 非常适合这项工作——它能分析任意格式的大量文本，识�
 
 
 [[[
-在 **Studio Web** 中，往你的解决方案里添加一个新的智能体。
+在 **Studio Web** 中，往你的解决方案里添加一个新的智能体：点击 **Explorer** 中的 **+**，在 **Building Blocks** 下选择 **Agent**。
 
 记住，解决方案可以包含多个组件，例如应用、自动化、工作流和智能体。把它命名为
-```
+```text
 2-Way Matching Agent
 ```
 |30|
-![在 Studio Web 中新建的智能体](3-configure-agent.images/2-create-agent.png){ .screenshot }
+![Explorer 添加菜单中的 Agent 选项](3-configure-agent.images/2-create-agent.png){ .screenshot }
 ]]]
 
 [[[
@@ -80,6 +80,7 @@ LLM 非常适合这项工作——它能分析任意格式的大量文本，识�
 | Name | ```in_InvoicePDF``` |
 | Type | File |
 | Description | ```Invoice File``` |
+| Required | Yes |
 
 对于输出参数，切换到 **Editor mode**（编辑器模式）后，把下面的 JSON 复制粘贴到编辑器里：
 |50|
@@ -159,9 +160,9 @@ LLM 非常适合这项工作——它能分析任意格式的大量文本，识�
 ```cpp
 You are an AI agent specialized in comparing Invoice PDFs with Purchase Orders. Your primary responsibilities are:
 
-1. Analyze the contents of an Invoice PDF file using the InvoicesIXP tool. Extract all relevant information including company details, line items, totals, and tax information. Trigger Escalation if confidence falls beyond 60%.
+1. Analyze the contents of an Invoice PDF file using the InvoicesIXP tool. Extract all relevant information including company details, line items, totals, and tax information.
 
-2. Use the Retrieve PO Data tool to fetch Purchase Order data from the Data Fabric. The Purchase Order ID should be extracted from the Invoice. If the PO data cannot be retrieved, use Escalation.
+2. Use the Retrieve PO Details tool to fetch Purchase Order data from the Data Fabric. The Purchase Order ID should be extracted from the Invoice. If the PO data cannot be retrieved, return "Failed Match".
 
 3. Compare the Invoice details with the Purchase Order information. Identify and list any mismatches or discrepancies between the two documents. Pay special attention to:
   - Company names and details
@@ -170,7 +171,7 @@ You are an AI agent specialized in comparing Invoice PDFs with Purchase Orders. 
   - Tax information
   - Dates (order date, delivery date, payment due date)
 
-4. Handle any unexpected data formats or missing information gracefully. If crucial information is missing from either document, note this in your analysis and use Escalation.
+4. Handle any unexpected data formats or missing information gracefully. If crucial information is missing from either document, note this in your analysis and return "Failed Match".
 
 5. Provide a clear, concise report of your findings, highlighting any issues that require attention.
 
@@ -206,7 +207,7 @@ Always double-check your analysis and outputs for accuracy before finalizing you
 [[[
 输入以下 **User Prompt**：
 |30|
-```
+```text
 Analyze {{input.in_InvoicePDF}}.
 ```
 ]]]
@@ -216,7 +217,7 @@ Analyze {{input.in_InvoicePDF}}.
 接下来，我们的智能体需要系统提示词里提到的那些工具：
 
 - **InvoicesIXP** 工具——使用现有的 Invoice IXP 项目做数据提取
-- **Retrieve PO Data** 工具——用提取出的 PO ID 查询采购订单详情
+- **Retrieve PO Details** 工具：用提取出的 PO ID 查询采购订单详情
 
 [[[
 在画布模式下，选中你的智能体，点击 **+** 添加一个新工具。
@@ -230,7 +231,7 @@ Analyze {{input.in_InvoicePDF}}.
 从工具箱中选择 **IXP**，并选中 **InvoicesIXP** 项目。
 
 加一段有意义的描述，例如：
-```
+```text
 Invoice Data extraction tool.
 ```
 **InvoicesIXP** 是一个开箱即用的提取模型，内置标准的发票分类体系（taxonomy）。它会返回一个包含提取数据的 **JSON object**（JSON 对象）。
@@ -242,10 +243,13 @@ Invoice Data extraction tool.
 
 ### 4. 构建并添加 PO 查询工具
 
-接下来，我们把 **Retrieve PO Data** 工具构建成一个新的 RPA 工作流。PO 数据存放在 Data Fabric 中，我们可以用 POID 查找记录。
+接下来，我们把 **Retrieve PO Details** 工具构建成一个新的 RPA 工作流。PO 数据存放在 Data Fabric 中，我们可以用 POID 查找记录。
 
 [[[
 往你的解决方案里添加一个新的 RPA 工作流。一如既往，给它起个有意义的名字：
+```text
+Retrieve PO Details
+```
 
 ![解决方案中新添加的 RPA 工作流](3-configure-agent.images/11-add-rpa.png){ .screenshot }
 
@@ -298,7 +302,7 @@ Invoice Data extraction tool.
 回到你的智能体定义中，把这个 RPA 工作流添加为工具。注意要选 “In current solution”（当前解决方案中）里的那一个。
 
 顺便给智能体一点关于 **in_POID** 输入参数的提示：
-```
+```text
 Purchase Order ID. it starts with "PO-" followed by few digits, for example: "PO-123456"
 ```
 
@@ -320,12 +324,12 @@ Purchase Order ID. it starts with "PO-" followed by few digits, for example: "PO
 我们来配置第二个任务，让它使用你刚构建的智能体，并设置根据智能体输出对工作流进行路由的网关。
 
 [[[
-在 **Studio Web** 中回到你的 **Maestro Agentic Process**，配置第二个任务。把操作设为 **Start and wait for agent**（启动并等待智能体），然后在你的解决方案（Defined Resources）中搜索并选中这个智能体。
+在 **Studio Web** 中回到你的 **2-Way Matching Process**，配置第二个任务。把操作设为 **Start and wait for agent**（启动并等待智能体），然后在你的解决方案（Defined Resources）中搜索并选中这个智能体。
 |30|
 ![在 Maestro 中配置好的智能体任务](3-configure-agent.images/18-add-agent.png){ .screenshot }
 ]]]
 
-从上一个 RPA 任务（**Retrieve Invoice PDF**）的输出中挑选数据，作为输入添加给智能体——在智能体任务的 Settings（设置）里这样操作：
+从上一个 RPA 任务（**Retrieve Invoice (PDF) for processing**）的输出中挑选数据，作为输入添加给智能体。在智能体任务的 Settings（设置）里这样操作：
 
 ![从机器人输出到智能体输入的映射](3-configure-agent.images/19-agent-arguments.png){ .screenshot }
 
@@ -337,10 +341,10 @@ Purchase Order ID. it starts with "PO-" followed by few digits, for example: "PO
 
 我们用智能体的状态（`out_Status`）来决定流程的下一步——要么把发票送去付款，要么转入人工审核。
 
-按照图中所示配置条件。注意，如有需要，条件中的表达式支持复杂计算。例如，使用 **ToLower** 函数会让它更可靠一些。
+按照图中所示配置条件。注意，如有需要，条件中的表达式支持复杂计算。例如，使用 **toLowerCase** 函数会让它更可靠一些。
 
 ```css
-vars.outStatus.ToLower()=="full match"
+vars.outStatus.toLowerCase() == "full match"
 ```
 
 ![流程调试运行显示网关路由正确](3-configure-agent.images/22-exclusive-gateway.png){ .screenshot }

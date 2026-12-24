@@ -211,7 +211,7 @@ For short configuration expressions, use ` ```css ` for readable highlighting:
 
 ```markdown
 ```css
-vars.outStatus.ToLower()=="full match"
+vars.outStatus.toLowerCase() == "full match"
 ` ` `
 ```
 
@@ -352,7 +352,7 @@ Use this exact text in exercise overview pages:
 
 ```markdown
 !!! tip "Training Environment"
-    Log in at **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)** and remember using tenant **AgenticPractice** for this exercise.
+    Log in at **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)** and remember using tenant **AgenticPracticeCourse** for this exercise.
 ```
 
 ### Admonitions inside content

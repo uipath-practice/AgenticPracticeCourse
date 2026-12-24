@@ -28,11 +28,11 @@ The agent receives a PDF invoice, extracts structured data (including PO details
 
 One of the steps in our process is to compare Purchase Order and Invoice.
 
-You can write traditional code that would compare and analyze invoice data and line items, but it might be fairly challenging, since "rules" are usually flexible — for example, tables might include lines with semantically similar but not identical descriptions, or there may be some other acceptable variations. This increases code complexity and implementation time for every such edge case.
+You can write traditional code that would compare and analyze invoice data and line items, but it might be fairly challenging, since "rules" are usually flexible. For example, tables might include lines with semantically similar but not identical descriptions, or there may be some other acceptable variations. This increases code complexity and implementation time for every such edge case.
 
 Also, if discrepancies are detected, the usual next step is to write to the sender and request to update the invoice.
 
-LLMs are ideal for this job — they can analyze large amounts of text in any format, identify discrepancies and exceptions, then follow the instructions in prompts to generate a validation summary or email response in the required format and language.
+LLMs are ideal for this job. They can analyze large amounts of text in any format, identify discrepancies and exceptions, then follow the instructions in prompts to generate a validation summary or email response in the required format and language.
 
 [[[
 Here is the structure of the agent's inputs and outputs, as well as Tools that agent will require to perform the task:
@@ -49,20 +49,20 @@ Here is the structure of the agent's inputs and outputs, as well as Tools that a
 
 
 [[[
-In **Studio Web**, add a new Agent to your solution.
+In **Studio Web**, add a new Agent to your solution: click **+** in the **Explorer** and select **Agent** under **Building Blocks**.
 
 Remember that Solutions can have multiple components such as apps, automations, workflows and agents. Name it as
-```
+```text
 2-Way Matching Agent
 ```
 |30|
-![New agent created in Studio Web](3-configure-agent.images/2-create-agent.png){ .screenshot }
+![Agent option in the Explorer add menu](3-configure-agent.images/2-create-agent.png){ .screenshot }
 ]]]
 
 [[[
 Dismiss the Autopilot screen when you see the prompt to generate a new agent.
 
-You can explore Autopilot later. For now, you'll configure prompts and settings manually — click **Start fresh**.
+You can explore Autopilot later. For now, you'll configure prompts and settings manually. Click **Start fresh**.
 |30|
 ![Autopilot](3-configure-agent.images/3-autopilot.png){ .screenshot }
 ]]]
@@ -76,6 +76,7 @@ Just like a Robot, Agent has its inputs and outputs, called Arguments. Click on 
 | Name | ```in_InvoicePDF``` |
 | Type | File |
 | Description | ```Invoice File``` |
+| Required | Yes |
 
 For Output arguments, copy paste below JSON into editor after switching to "**Editor mode**":
 |50|
@@ -130,7 +131,7 @@ For Output arguments, copy paste below JSON into editor after switching to "**Ed
 [[[
 ![ChatGPT wizdom](3-configure-agent.images/7-gpt-logo.png){ .screenshot }
 |30|
-> ***"Precision in prompts, like in coding, leads to powerful and predictable results. If your prompt is messy, expect messy output. Treat it like code, and write every word with purpose!"*** — another piece of advice from gpt-4o
+> ***"Precision in prompts, like in coding, leads to powerful and predictable results. If your prompt is messy, expect messy output. Treat it like code, and write every word with purpose!"*** (another piece of advice from gpt-4o)
 ]]]
 
 
@@ -155,9 +156,9 @@ Enter the following **System Prompt**:
 ```cpp
 You are an AI agent specialized in comparing Invoice PDFs with Purchase Orders. Your primary responsibilities are:
 
-1. Analyze the contents of an Invoice PDF file using the InvoicesIXP tool. Extract all relevant information including company details, line items, totals, and tax information. Trigger Escalation if confidence falls beyond 60%.
+1. Analyze the contents of an Invoice PDF file using the InvoicesIXP tool. Extract all relevant information including company details, line items, totals, and tax information.
 
-2. Use the Retrieve PO Data tool to fetch Purchase Order data from the Data Fabric. The Purchase Order ID should be extracted from the Invoice. If the PO data cannot be retrieved, use Escalation.
+2. Use the Retrieve PO Details tool to fetch Purchase Order data from the Data Fabric. The Purchase Order ID should be extracted from the Invoice. If the PO data cannot be retrieved, return "Failed Match".
 
 3. Compare the Invoice details with the Purchase Order information. Identify and list any mismatches or discrepancies between the two documents. Pay special attention to:
   - Company names and details
@@ -166,7 +167,7 @@ You are an AI agent specialized in comparing Invoice PDFs with Purchase Orders. 
   - Tax information
   - Dates (order date, delivery date, payment due date)
 
-4. Handle any unexpected data formats or missing information gracefully. If crucial information is missing from either document, note this in your analysis and use Escalation.
+4. Handle any unexpected data formats or missing information gracefully. If crucial information is missing from either document, note this in your analysis and return "Failed Match".
 
 5. Provide a clear, concise report of your findings, highlighting any issues that require attention.
 
@@ -202,7 +203,7 @@ Always double-check your analysis and outputs for accuracy before finalizing you
 [[[
 Enter the following **User Prompt**:
 |30|
-```
+```text
 Analyze {{input.in_InvoicePDF}}.
 ```
 ]]]
@@ -211,8 +212,8 @@ Analyze {{input.in_InvoicePDF}}.
 
 Next, our agent will need tools that we mentioned in the system prompt:
 
-- **InvoicesIXP** tool — uses the existing Invoice IXP project for data extraction
-- **Retrieve PO Data** tool — looks up Purchase Order details using the extracted PO ID
+- **InvoicesIXP** tool: uses the existing Invoice IXP project for data extraction
+- **Retrieve PO Details** tool: looks up Purchase Order details using the extracted PO ID
 
 [[[
 In canvas mode, select your agent and add a new Tool by clicking "**+**".
@@ -226,7 +227,7 @@ You will be able to see the IXP configuration inside IXP section of UiPath Cloud
 Select **IXP** from the toolbox and choose the **InvoicesIXP** project.
 
 Add a meaningful description, for example: 
-```
+```text
 Invoice Data extraction tool.
 ```
 **InvoicesIXP** is an out-of-the box extraction model with predefined standard Invoice taxonomy. It will return **JSON object** containing extraction data.
@@ -238,10 +239,13 @@ That's all we need to do to enable Invoice extraction!
 
 ### 4. Build and add the PO lookup tool
 
-Next, let's build the **Retrieve PO Data** tool as a new RPA workflow. PO data is stored in Data Fabric and we can look up records using POID.
+Next, let's build the **Retrieve PO Details** tool as a new RPA workflow. PO data is stored in Data Fabric and we can look up records using POID.
 
 [[[
 Add a new RPA Workflow into your solution. Give it a meaningful name, like always:
+```text
+Retrieve PO Details
+```
 
 ![New RPA workflow added to solution](3-configure-agent.images/11-add-rpa.png){ .screenshot }
 
@@ -294,7 +298,7 @@ Here is what you should get in the end. Try running it if you have a PO ID from 
 Back in your Agent's definition, add this RPA Workflow as a Tool. Make sure you pick the one "In current solution".
 
 Just in case, give a hint to Agent about **in_POID** input argument:
-```
+```text
 Purchase Order ID. it starts with "PO-" followed by few digits, for example: "PO-123456"
 ```
 
@@ -316,12 +320,12 @@ Think about what could be the right way to test this agent and make sure that fu
 Let's configure the second task to use the agent you just built, and set up the gateway that routes the workflow based on the agent's output.
 
 [[[
-In **Studio Web** return to your **Maestro Agentic Process** and configure the second task. Set the action to **Start and wait for agent**, then search for the agent in your solution (Defined Resources) and select it.
+In **Studio Web** return to your **2-Way Matching Process** and configure the second task. Set the action to **Start and wait for agent**, then search for the agent in your solution (Defined Resources) and select it.
 |30|
 ![Agent task configured in Maestro](3-configure-agent.images/18-add-agent.png){ .screenshot }
 ]]]
 
-Pick outputs from the previous RPA Task (**Retrieve Invoice PDF**) and add them as inputs to the Agent — here is how you do it in your Agentic Task's Settings:
+Pick outputs from the previous RPA Task (**Retrieve Invoice (PDF) for processing**) and add them as inputs to the Agent. Here is how you do it in your Agentic Task's Settings:
 
 ![Input mapping from robot output to agent input](3-configure-agent.images/19-agent-arguments.png){ .screenshot }
 
@@ -331,12 +335,12 @@ Note that Agent's outputs were also automatically added to the workflow, so you 
 ![Automatically generated Agent's outputs](3-configure-agent.images/20-agent-outputs.png){ .screenshot }
 ]]]
 
-Let's use Agent's Status (`out_Status`) and direct the process to the next step — either sending the invoice for payment, or towards manual review. 
+Let's use Agent's Status (`out_Status`) and direct the process to the next step: either sending the invoice for payment, or towards manual review. 
 
-Configure conditions as per the image. Note that expressions in condition allow using complex calculations, if required. For example, using **ToLower** function will make it a bit more reliable.
+Configure conditions as per the image. Note that expressions in condition allow using complex calculations, if required. For example, using the **toLowerCase** function will make it a bit more reliable.
 
 ```css
-vars.outStatus.ToLower()=="full match"
+vars.outStatus.toLowerCase() == "full match"
 ```
 
 ![Process debug run showing correct gateway routing](3-configure-agent.images/22-exclusive-gateway.png){ .screenshot }
@@ -352,4 +356,4 @@ Process is ready for testing - click on that Debug button again!
 
 ![Process debug ](3-configure-agent.images/24-execution-audit.png){ .screenshot }
 
-Your agent is ready. However, in most cases you will need to come back multiple times and improve the prompt in order for it to be more flexible — this way users need to perform less manual validation and it will work more reliably.
+Your agent is ready. However, in most cases you will need to come back multiple times and improve the prompt in order for it to be more flexible. This way users need to perform less manual validation and it will work more reliably.

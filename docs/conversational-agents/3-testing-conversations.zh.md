@@ -1,5 +1,5 @@
 ---
-source_hash: 07185e64a6f32e9d734977e8fe6a6628
+source_hash: 5bb4f952cf3a31feb8f8e7defe517596
 ---
 
 # 一试身手
@@ -8,7 +8,7 @@ source_hash: 07185e64a6f32e9d734977e8fe6a6628
 
     1. 以调试模式运行智能体，从多个不同角度测试它
     2. 评估每个回答——智能体用对工具了吗？引用来源了吗？写入操作真的生效了吗？
-    3. 了解评估选项，并将你的智能体正式发布上线
+    3. 了解评估选项，并将你的智能体部署上线
 
 ## 目标
 
@@ -35,14 +35,14 @@ source_hash: 07185e64a6f32e9d734977e8fe6a6628
 
 ![调试配置，显示已选择的上下文来源和流程工具](3-testing-conversations.images/1-debug-configuration-W.png){ .screenshot width="900" }
 
-确认所有你想测试的工具和上下文来源都已勾选，然后点击 **Save & Debug**。
+确认每个你想测试的工具和上下文来源在 **Debug using** 下都有值，然后点击 **Save & Debug**。
 
 ### 2. 查看聊天界面
 
 聊天加载完成后，你的起始提示词气泡已经就位。
 
 [[[
-点击某个气泡，或输入你自己的消息。智能体收到的始终是完整的实际提示词——而不只是简短的显示文本。
+点击某个气泡，或输入你自己的消息。你的智能体没有气泡？把本页的提示词复制到聊天中即可。智能体收到的始终是完整的实际提示词，而不只是简短的显示文本。
 |30|
 ![智能体聊天首页，显示起始提示词气泡和消息输入框](3-testing-conversations.images/2-agent-chat-landing.png){ .screenshot }
 ]]]
@@ -75,13 +75,13 @@ Calculate total sum of all invoices during last 30 days.
 In the last 7 days, what were top 5 support incidents, who was the assignee?
 ```
 
-智能体以 `in_TicketAgeDays: 7` 调用 **Get ServiceNow Incidents**，得到一份近期工单列表，随后分析并给出前五名：
+智能体以 `in_TicketAgeDays: 7` 调用 **Get ServiceNow Incidents**，得到一份近期工单列表。随后它分析这些工单，并给出前五名：
 
 ![ServiceNow 事件结果，显示前 5 个工单的编号、日期和类别](3-testing-conversations.images/5-incidents-query-result-W.png){ .screenshot width="900" }
 
 注意，当初始结果中没有返回处理人信息时，智能体会如实指出，而不是编造数据。这是一个好迹象。
 
-接下来是更有难度的一个。输入：
+接下来是更有难度的一个。把下面的内容粘贴到聊天中：
 
 ```text
 Add an internal note to first ticket, say "This is critical to address it with highest priority! Fix it asap!". Validate that the note is added because it's important!
@@ -102,7 +102,11 @@ Add an internal note to first ticket, say "This is critical to address it with h
 
 ### 5. 测试上下文关联
 
-最后，点击 **Is UiPath platform Secure?**（UiPath 平台安全吗？）。实际提示词专门询问的是 AI 安全特性。
+接下来，点击 **Is UiPath platform Secure?**（UiPath 平台安全吗？）。实际提示词专门询问的是 AI 安全特性：
+
+```text
+What are the top features of UiPath platform when it comes to AI safety?
+```
 
 智能体搜索 **UiPath Security data** 上下文来源，返回一个结构化的回答。点击引用标记（`1`）核实来源：
 
@@ -110,7 +114,29 @@ Add an internal note to first ticket, say "This is critical to address it with h
 
 引用会链接回知识库中正确的页面。每次点击引用，你都会被带到源文档/文件。没有引用的回答——或者引用指向了错误文档——都是上下文来源需要重新检查的信号。
 
-### 6. 评估你的智能体
+### 6. 试试其余的提示词
+
+还剩三个起始提示词。点击气泡，或者把实际提示词粘贴到聊天中。
+
+**Who is our largest supplier?**
+
+```text
+Which country and company was the leader in invoice total amount?
+```
+
+**Let's make a mess!** 这个提示词会给一个 ServiceNow 事件添加真实的备注：
+
+```text
+Add a note "Hello World!" to a random incident. Make sure the note is there.
+```
+
+**Was Orchestrator busy?**
+
+```text
+How many jobs did Orchestrator run during last 7 days? analyze key patterns.
+```
+
+### 7. 评估你的智能体
 
 在把智能体送入生产环境之前，你可以用两种方式测试它：
 
@@ -127,11 +153,11 @@ Add an internal note to first ticket, say "This is critical to address it with h
 - 两种类型都支持基于执行轨迹和基于期望回答的评估器。还可以在同类模型之间做基准对比。
 - 用 **Autopilot** 通过自然语言描述自动生成评估集。
 
-### 7. 正式上线
+### 8. 正式上线
 
-和其他 UiPath 解决方案一样，你的智能体需要发布并部署到一个文件夹中。
+和其他 UiPath 解决方案一样，你的智能体需要部署到一个文件夹中。
 
-为了避免产生太多副本，大家可以共用这个已发布到 Conversational Agent 文件夹的智能体：[直达链接](https://cloud.uipath.com/tpenlabs/AgenticPractice/autopilotforeveryone_/conversational-agents/?agentId=418563&mode=embedded)。它会出现在 Deployed Agents（已部署智能体）列表中，你可以在这里监控统计和使用数据。用户发送的反馈也会汇总到这里：
+为了避免产生太多副本，大家可以共用这个已部署到 **Conversational Agents** 文件夹的智能体：[直达链接](https://cloud.uipath.com/tpenlabs/AgenticPracticeCourse/autopilotforeveryone_/conversational-agents/?agentId=163239&mode=embedded)。它会出现在 Deployed Agents（已部署智能体）列表中，你可以在这里监控统计和使用数据。用户发送的反馈也会汇总到这里：
 
 ![智能体仪表盘](3-testing-conversations.images/9-agent-dashboard-W.png){ .screenshot }
 
@@ -147,7 +173,7 @@ Add an internal note to first ticket, say "This is critical to address it with h
   <summary>你甚至可以把对话式智能体嵌入到自己的应用程序里！</summary>
   <div class="iframe-container">
     <iframe 
-        data-src="https://cloud.uipath.com/tpenlabs/AgenticPractice/autopilotforeveryone_/conversational-agents/?agentId=418563&mode=embedded" 
+        data-src="https://cloud.uipath.com/tpenlabs/AgenticPracticeCourse/autopilotforeveryone_/conversational-agents/?agentId=163239&mode=embedded" 
         src="about:blank"
         width="100%" 
         height="500" 
@@ -157,4 +183,4 @@ Add an internal note to first ticket, say "This is critical to address it with h
   </div>
 </details>
 
-UiPath 对话式智能体很快将具备语音和 IVR 能力，支持客户端工具，并提供 WhatsApp 集成。但这个练习到此就完成了！前往总结页面，看看你都构建了什么。
+UiPath 对话式智能体还能拨打和接听电话（语音功能处于预览阶段），也可以在 Microsoft Teams 和 Slack 中使用。不过，这个练习到这里就完成了！前往总结页面，看看你构建了什么。

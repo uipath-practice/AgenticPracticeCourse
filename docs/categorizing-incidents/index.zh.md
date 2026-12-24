@@ -1,5 +1,5 @@
 ---
-source_hash: 5760bd52225a25fb54927c6473e1276d
+source_hash: 9740a266afae2bf1128fc17d8a602102
 ---
 
 # 技术支持事件分类
@@ -8,9 +8,9 @@ source_hash: 5760bd52225a25fb54927c6473e1276d
 
 ## 概览
 
-**UiPath Agent Builder** 是一款重要工具：即使几乎没有编码经验，你也能用它开发智能自动化解决方案。它让创建、设计和部署智能体变得简单——这些智能体可以调用自动化、使用 API，并与其他系统无缝协作。
+**UiPath Agent Builder** 让你只需很少的编码经验就能构建智能自动化解决方案。你可以用它创建、设计和部署智能体，这些智能体能运行自动化、调用 API，并与其他系统协作。
 
-通过提供低代码环境，Agent Builder 让自动化能力人人可及：无论是技术用户还是非技术用户，都能打造强大的、由上下文驱动、贴合自身业务需求的智能体。
+Agent Builder 是低代码环境，所以无论是技术用户还是非技术用户，都能根据自己的业务需求构建由上下文驱动的智能体。
 
 在本练习中，你将使用 **UiPath Agent Builder** 创建一个自动分类并路由 ServiceNow 事件的智能体。你会学到如何让决策扎根于真实数据、如何用自动化测试验证表现，以及如何把智能体连接到线上系统。
 
@@ -35,4 +35,4 @@ source_hash: 5760bd52225a25fb54927c6473e1276d
 | [**工具与升级**](2-tools-and-escalations.md) | 把智能体连接到 ServiceNow 的实时 API，并实现升级工作流。从真实系统获取事件详情，用分类决策更新工单，并通过 Action Center 把含糊不清的案例转交给人工审核者。 |
 
 !!! tip "训练环境"
-    登录 **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)**，并记得在本练习中使用租户 **AgenticPractice**。
+    登录 **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)**，并记得在本练习中使用租户 **AgenticPracticeCourse**。

@@ -58,7 +58,7 @@ Two to three sentences about the business process and what platform features are
 | [**Lesson Three Title**](3-verb-noun.md) | Brief description |
 
 !!! tip "Training Environment"
-    Log in at **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)** and remember using tenant **AgenticPractice** for this exercise.
+    Log in at **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)** and remember using tenant **AgenticPracticeCourse** for this exercise.
 ````
 
 ### Real example (Invoice Matching with IXP)
@@ -81,7 +81,7 @@ Two to three sentences about the business process and what platform features are
 | [**Configure API Integration**](5-configure-api.md) | Send rejection emails and store approved invoices for payment processing |
 
 !!! tip "Training Environment"
-    Log in at **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)** and remember using tenant **AgenticPractice** for this exercise.
+    Log in at **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)** and remember using tenant **AgenticPracticeCourse** for this exercise.
 ````
 
 ---
@@ -216,7 +216,7 @@ In this simulated scenario, the company processes hundreds of invoices per day. 
 
 ### 1. Create the Agentic Process
 
-In [**Studio Web**](https://cloud.uipath.com/tpenlabs/studio_/projects), make sure you are building in the right Tenant (**AgenticPractice**), click **Create New** and select **Agentic Process**.
+In [**Studio Web**](https://cloud.uipath.com/tpenlabs/studio_/projects), make sure you are building in the right Tenant (**AgenticPracticeCourse**), click **Create New** and select **Agentic Process**.
 
 ![New Agentic Process in Studio Web](configure-robot.images/1-new-agentic-process.png){ .screenshot }
 ````
@@ -248,7 +248,7 @@ The summary page celebrates completion and gives the learner directions for what
 
 - **Congratulations admonition** — One sentence summarizing what was built
 - **What you built** — 2–3 sentences, then a component/role table
-- **Next steps** — Practical steps: publish, run, explore dashboards
+- **Next steps** — Practical steps: deploy, run, explore dashboards
 - **Keep iterating** — 2–3 suggestions for extending or improving the exercise
 - **Learn more** — Table with links to documentation, academy, community. Pull links from `documentation.txt` in the exercise folder.
 
@@ -277,9 +277,9 @@ Two to three sentences summarizing the end-to-end process and what makes it work
 
 ## Next steps
 
-### 1. Publish and run your process
+### 1. Deploy and run your process
 
-Brief instructions on publishing and triggering a run.
+Brief instructions on deploying and triggering a run.
 
 ### 2. Explore the results
 

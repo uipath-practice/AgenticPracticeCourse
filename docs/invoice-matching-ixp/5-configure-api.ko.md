@@ -1,5 +1,5 @@
 ---
-source_hash: 9b876c1661efeee47194472f30ce7118
+source_hash: 9c46afb8bf5d430f62f3894585bfe72b
 ---
 
 # 외부 서비스와 대화하기
@@ -11,7 +11,7 @@ source_hash: 9b876c1661efeee47194472f30ce7118
 
 ## 목표
 
-마지막 두 작업을 추가해 엔드투엔드 프로세스를 완성합니다: **Reject** 경로에는 반려 이메일 커넥터를, **Approve** 경로에는 데이터 저장 커넥터를 추가합니다. 둘 다 **AgenticPractice** 테넌트에 이미 구성된 **Integration Service** 커넥터를 사용합니다.
+마지막 두 작업을 추가해 엔드투엔드 프로세스를 완성합니다: **Reject** 경로에는 반려 이메일 커넥터를, **Approve** 경로에는 데이터 저장 커넥터를 추가합니다. 둘 다 **AgenticPracticeCourse** 테넌트에 이미 구성된 **Integration Service** 커넥터를 사용합니다.
 
 ## Integration Service와 Data Fabric
 
@@ -37,7 +37,7 @@ UiPath **Integration Service**는 API를 지원하는 애플리케이션을 자�
 
 
 [[[
-**Maestro Agentic Process**에서 **Reject** 경로의 작업을 선택하고 액션 유형을 **Execute Connector Activity**로 설정합니다.
+**2-Way Matching Process**에서 **Reject** 경로의 작업을 선택하고 액션 유형을 **Execute Connector Activity**로 설정합니다.
 
 "**Shared Gmail Connection**"을 사용하고 "**Send Email**" 액티비티를 선택하세요.
 |30|

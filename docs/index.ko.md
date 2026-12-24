@@ -1,5 +1,5 @@
 ---
-source_hash: 1d6878562219b18ed1e2f63fd53e9834
+source_hash: 1605b9ef02c02e4c323608c62df2c187
 ---
 
 # UiPath 워크숍에 오신 것을 환영합니다
@@ -12,7 +12,7 @@ source_hash: 1d6878562219b18ed1e2f63fd53e9834
 
 !!! tip "실습 환경"
     - **플랫폼:** [**cloud.uipath.com/tpenlabs**](https://cloud.uipath.com/tpenlabs)
-    - **테넌트:** ***AgenticPractice***
+    - **테넌트:** ***AgenticPracticeCourse***
 
 ## 무엇을 만들게 되나요
 

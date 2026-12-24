@@ -1,5 +1,5 @@
 ---
-source_hash: 5760bd52225a25fb54927c6473e1276d
+source_hash: 9740a266afae2bf1128fc17d8a602102
 ---
 
 # 기술 지원 인시던트 분류하기
@@ -8,9 +8,9 @@ source_hash: 5760bd52225a25fb54927c6473e1276d
 
 ## 개요
 
-**UiPath Agent Builder**는 코딩 경험이 거의 없어도 지능형 자동화 솔루션을 개발할 수 있게 해 주는 핵심 도구입니다. 자동화 호출, API 활용, 다른 시스템과의 매끄러운 연동 등 다양한 작업을 수행하는 에이전트를 만들고, 설계하고, 배포할 수 있습니다.
+**UiPath Agent Builder**를 사용하면 코딩 경험이 거의 없어도 지능형 자동화 솔루션을 만들 수 있습니다. 자동화를 실행하고, API를 호출하고, 다른 시스템과 연동하는 에이전트를 만들고 설계하고 배포할 수 있습니다.
 
-Agent Builder는 로우코드 환경을 제공해 자동화 역량의 문턱을 낮춥니다. 덕분에 기술 전문가든 비전문가든 각자의 운영 요구에 딱 맞는 강력한 컨텍스트 기반 에이전트를 만들 수 있습니다.
+Agent Builder는 로우코드 환경이므로, 기술 전문가든 비전문가든 각자의 운영 요구에 맞는 컨텍스트 기반 에이전트를 만들 수 있습니다.
 
 이번 실습에서는 **UiPath Agent Builder**로 ServiceNow 인시던트를 자동으로 분류하고 라우팅하는 에이전트를 만듭니다. 의사 결정을 실제 데이터에 근거시키는 방법, 자동화된 테스트로 성능을 검증하는 방법, 에이전트를 실제 운영 시스템에 연결하는 방법을 배웁니다.
 
@@ -35,4 +35,4 @@ Agent Builder는 로우코드 환경을 제공해 자동화 역량의 문턱을 
 | [**도구와 에스컬레이션**](2-tools-and-escalations.md) | 에이전트를 ServiceNow의 실제 API에 연결하고 에스컬레이션 워크플로를 구현합니다. 실제 시스템에서 인시던트 상세 정보를 조회하고, 분류 결과로 티켓을 업데이트하고, 모호한 케이스는 Action Center를 통해 휴먼 리뷰어에게 전달합니다. |
 
 !!! tip "실습 환경"
-    **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)**에 로그인하고, 이 실습에서는 **AgenticPractice** 테넌트를 사용해야 한다는 점을 기억하세요.
+    **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)**에 로그인하고, 이 실습에서는 **AgenticPracticeCourse** 테넌트를 사용해야 한다는 점을 기억하세요.

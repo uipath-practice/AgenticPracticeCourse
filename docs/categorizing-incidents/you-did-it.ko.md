@@ -1,5 +1,5 @@
 ---
-source_hash: a2a3bbd398c7fe8982d1fffad16cf0c9
+source_hash: 9a19dbd053394d85dca29cce671109c0
 ---
 
 # 해냈습니다!
@@ -30,10 +30,10 @@ source_hash: a2a3bbd398c7fe8982d1fffad16cf0c9
 
 ### 1. 실제 인시던트로 에이전트 실행하기
 
-에이전트는 이제 온디맨드로 실행할 준비가 되었습니다. 솔루션을 **Personal Workspace**에 게시하고, 실제 Incident Number를 입력으로 전달하며 **Orchestrator**에서 트리거하세요.
+에이전트는 이제 온디맨드로 실행할 준비가 되었습니다. 솔루션을 **Personal Workspace**에 배포하고, 실제 Incident Number를 입력으로 전달하며 **Orchestrator**에서 트리거하세요.
 
 - **Studio Web**에서 솔루션을 엽니다
-- **Personal Workspace**에 게시합니다
+- **Personal Workspace**에 배포합니다
 - **Orchestrator**에서 실행을 트리거하고 실제 인시던트 번호를 전달합니다
 - **Agent Builder**에서 Execution Trace를 검토해 조회, 분류, 담당자 조회, 업데이트까지 모든 단계를 확인합니다
 
@@ -49,11 +49,11 @@ source_hash: a2a3bbd398c7fe8982d1fffad16cf0c9
 
 ## 계속 다듬어 보세요
 
-**확신도 임곗값 조정하기**
+**관련성 임곗값 조정하기**
 
-- Context Grounding 설정을 열고 확신도 임곗값을 낮춰 보세요.
+- Context Grounding 설정을 열고 관련성 점수 임곗값(Relevance score threshold)을 높여 보세요.
 - 이전에는 확신 있게 분류되던 케이스가 에스컬레이션되기 시작하는 것을 관찰하세요.
-- 임곗값을 올리면 자동 분류가 더 과감해집니다. 때로는 정확도를 대가로 치르면서요.
+- 임곗값을 낮추면 자동 분류가 더 과감해집니다. 때로는 정확도를 대가로 치르면서요.
 - 알맞은 균형을 찾는 일은 프로덕션 에이전트 설계의 핵심입니다.
 - 카테고리 목록과 설명을 다듬어 모호함을 줄이세요.
 

@@ -1,5 +1,5 @@
 ---
-source_hash: f5dace92b48b8305fc193ea1106a663e
+source_hash: ff931a6ed5c2f33b74a60abf8086f65a
 ---
 
 # 大功告成！
@@ -12,7 +12,7 @@ source_hash: f5dace92b48b8305fc193ea1106a663e
 
 ## 你构建了什么
 
-你在 **Agent Builder** 中创建了一个对话式智能体，它能实时回答关于发票和 ServiceNow 工单的问题。你用一个 **Context Grounding** 索引让它以 UiPath Security 文档为依据，然后把它连接到了发布在 **Orchestrator** 中的 RPA 和 API 工具。最后，你通过一次数据查询、一次事件查找、一次写入操作和一个知识问答对它做了测试——全程实时观看每一次工具调用。
+你在 **Agent Builder** 中创建了一个对话式智能体，它能实时回答关于发票和 ServiceNow 工单的问题。你用一个 **Context Grounding** 索引让它以 UiPath Security 文档为依据，然后把它连接到了部署在 **Orchestrator** 中的 RPA 和 API 工具。最后，你通过一次数据查询、一次事件查找、一次写入操作和一个知识问答对它做了测试，全程实时观看每一次工具调用。
 
 | 组件 | 角色 |
 |-----------|------|
@@ -36,7 +36,7 @@ source_hash: f5dace92b48b8305fc193ea1106a663e
 
 ### 1. 部署并分享你的智能体
 
-从 **Agent Builder** 发布你的智能体，把端点分享给同事。试着问它一些超出知识范围的问题——观察它如何处理不该回答的话题。
+从 **Agent Builder** 部署你的智能体，把端点分享给同事。试着问它一些超出知识范围的问题，观察它如何处理不该回答的话题。
 
 ### 2. 查看可观测性数据
 
@@ -65,8 +65,8 @@ source_hash: f5dace92b48b8305fc193ea1106a663e
 | 资源 | 说明 |
 |----------|-------------|
 | [对话式智能体](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents) | UiPath Agent Builder 中对话式智能体的概览 |
-| [快速入门](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents-getting-started) | 手把手教你创建第一个对话式智能体 |
-| [智能体设计](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents-design) | 提示词配置、工具与知识关联选项 |
-| [部署](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents-deployment) | 如何发布和分享对话式智能体 |
+| [快速入门](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents-agent-builder-getting-started) | 手把手教你创建第一个对话式智能体 |
+| [智能体设计](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents-agent-builder-design) | 提示词配置、工具与知识关联选项 |
+| [部署](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents-deployment) | 如何部署和分享对话式智能体 |
 | [可观测性](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents-observability) | 监控对话和工具使用情况 |
 | [索引管理](https://docs.uipath.com/orchestrator/automation-cloud/latest/user-guide/managing-indexes) | 为上下文关联配置文档索引 |

@@ -23,12 +23,12 @@ This is a production-pattern process. The same design — Extraction → Agent �
 
 ## Next steps
 
-### 1. Publish and run your process
+### 1. Deploy and run your process
 
-Publish to your **Personal Workspace** and run it like any other UiPath process — it triggers extraction, agent, and human tasks automatically, in the right sequence.
+Deploy to your **Personal Workspace** and run it like any other UiPath process — it triggers extraction, agent, and human tasks automatically, in the right sequence.
 
 - Open your solution in **Studio Web**
-- Publish to your **Personal Workspace**
+- Deploy to your **Personal Workspace**
 - Trigger a run from **Orchestrator** or **Maestro**
 - Watch the execution trace end-to-end from the **Maestro** dashboard:
 

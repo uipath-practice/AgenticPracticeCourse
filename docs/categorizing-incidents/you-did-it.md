@@ -2,13 +2,13 @@
 
 !!! tip "Congratulations!"
 
-    You've built a fully functional ServiceNow incident categorization agent — grounded in real data, connected to live systems, and capable of routing ambiguous cases to humans.
+    You've built a fully functional ServiceNow incident categorization agent. It is grounded in real data, connected to live systems, and capable of routing ambiguous cases to humans.
 
 ---
 
 ## What you built
 
-Your agent takes an Incident Number, retrieves the full ticket from **ServiceNow**, categorizes it using a grounded context source, looks up the right assignee, and writes the result back — without a single line of code. When a ticket is too vague to classify, it escalates to a human in **Action Center** and resumes once the reviewer decides.
+Your agent takes an Incident Number, retrieves the full ticket from **ServiceNow**, categorizes it using a grounded context source, looks up the right assignee, and writes the result back, all without a single line of code. When a ticket is too vague to classify, it escalates to a human in **Action Center** and resumes once the reviewer decides.
 
 | Component | Role |
 |-----------|------|
@@ -26,12 +26,12 @@ Your agent takes an Incident Number, retrieves the full ticket from **ServiceNow
 
 ### 1. Run your agent on live incidents
 
-Your agent is ready to run on demand. Publish the solution to your **Personal Workspace** and trigger it from **Orchestrator**, passing a real Incident Number as input.
+Your agent is ready to run on demand. Deploy the solution to your **Personal Workspace** and trigger it from **Orchestrator**, passing a real Incident Number as input.
 
 - Open the solution in **Studio Web**
-- Publish to your **Personal Workspace**
+- Deploy to your **Personal Workspace**
 - Trigger a run from **Orchestrator** and pass a live incident number
-- Review the Execution Trace in **Agent Builder** to verify every step — retrieval, categorization, lookup, and update
+- Review the Execution Trace in **Agent Builder** to verify every step: retrieval, categorization, lookup, and update
 
 ### 2. Connect to an automated trigger
 
@@ -45,17 +45,17 @@ Instead of running manually, wire your agent to a trigger so it fires whenever a
 
 ## Keep iterating
 
-**Tune the confidence threshold**
+**Tune the relevance threshold**
 
-- Open the Context Grounding settings and lower the confidence threshold.
+- Open the Context Grounding settings and raise the relevance score threshold.
 - Watch previously confident categorizations start escalating instead.
-- Raise it and observe more aggressive auto-classification — sometimes at the cost of accuracy.
+- Lower it and observe more aggressive auto-classification, sometimes at the cost of accuracy.
 - Finding the right balance is a key part of production agent design.
 - Refine the list of categories and descriptions to reduce ambiguity.
 
 **Improve the system prompt**
 
-- The current prompt escalates anything ambiguous. Try adding a fallback rule before escalation — for example, pick the closest category but flag it in `ExecutionDetails`.
+- The current prompt escalates anything ambiguous. Try adding a fallback rule before escalation. For example, pick the closest category but flag it in `ExecutionDetails`.
 - Add examples in the system prompt for categories that are easy to confuse (e.g., *Software / Email* vs *Network / DNS*).
 - Re-run the Evaluation set after each change to measure the impact.
 
@@ -63,9 +63,9 @@ Instead of running manually, wire your agent to a trigger so it fires whenever a
 
 - Add a second context source for a different ServiceNow table, such as Change Requests.
 - Introduce priority routing: high-priority incidents skip normal categorization and escalate immediately.
-- Add a post-escalation audit step that logs every human override — useful training data for future prompt improvements.
+- Add a post-escalation audit step that logs every human override. That's useful training data for future prompt improvements.
 
-The skills you practiced here — context grounding, tool integration, escalation design, prompt iteration, and regression testing with Evaluations — are the core building blocks of production-ready agentic automation. Keep experimenting. Change the prompts. Break things. Fix them.
+The skills you practiced here are context grounding, tool integration, escalation design, prompt iteration, and regression testing with Evaluations. They are the core building blocks of production-ready agentic automation. Keep experimenting. Change the prompts. Break things. Fix them.
 
 ---
 

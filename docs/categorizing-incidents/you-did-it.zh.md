@@ -1,5 +1,5 @@
 ---
-source_hash: a2a3bbd398c7fe8982d1fffad16cf0c9
+source_hash: 9a19dbd053394d85dca29cce671109c0
 ---
 
 # 大功告成！
@@ -30,10 +30,10 @@ source_hash: a2a3bbd398c7fe8982d1fffad16cf0c9
 
 ### 1. 在真实事件上运行智能体
 
-你的智能体已经可以按需运行了。把解决方案发布到你的 **Personal Workspace**（个人工作区），从 **Orchestrator** 触发它，并传入一个真实的 Incident Number 作为输入。
+你的智能体已经可以按需运行了。把解决方案部署到你的 **Personal Workspace**（个人工作区），从 **Orchestrator** 触发它，并传入一个真实的 Incident Number 作为输入。
 
 - 在 **Studio Web** 中打开解决方案
-- 发布到你的 **Personal Workspace**
+- 部署到你的 **Personal Workspace**
 - 从 **Orchestrator** 触发一次运行，传入一个真实的事件编号
 - 在 **Agent Builder** 中查看 Execution Trace（执行轨迹），逐项核对每一步——获取、分类、查询、更新
 
@@ -49,11 +49,11 @@ source_hash: a2a3bbd398c7fe8982d1fffad16cf0c9
 
 ## 持续迭代
 
-**调整置信度阈值**
+**调整相关性阈值**
 
-- 打开 Context Grounding 设置，调低置信度阈值。
+- 打开 Context Grounding 设置，调高相关性分数阈值（Relevance score threshold）。
 - 观察之前信心十足的分类开始转为升级。
-- 再调高它，观察自动分类变得更激进——有时会以牺牲准确性为代价。
+- 再调低它，观察自动分类变得更激进，有时会以牺牲准确性为代价。
 - 找到合适的平衡点，是生产级智能体设计的关键一环。
 - 打磨类别列表和描述，减少歧义。
 

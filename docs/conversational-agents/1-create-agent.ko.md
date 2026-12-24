@@ -1,5 +1,5 @@
 ---
-source_hash: 6f9859a85684dafb0674c1aff4cbac32
+source_hash: da88ca9705ef446b4eaa3f8ba39da72f
 ---
 
 # Autopilot으로 대화형 에이전트 만들기
@@ -8,12 +8,12 @@ source_hash: 6f9859a85684dafb0674c1aff4cbac32
 
     1. **Studio Web**에서 새 대화형 에이전트 만들기
     2. **Autopilot**이 에이전트의 목적 설명을 바탕으로 시스템 프롬프트를 생성하도록 맡기기
-    3. Autopilot이 찾아낸 도구와 컨텍스트 검토하기
+    3. Autopilot이 찾아낸 도구와 컨텍스트 소스 중 에이전트가 사용할 것을 선택하기
     4. **Context Grounding 인덱스**를 연결해 에이전트 응답에 근거 부여하기
 
 ## 목표
 
-이전 실습에서 다룬 인보이스와 ServiceNow 티켓에 대한 질문에 답하는 대화형 에이전트를 만듭니다. **Autopilot**이 여러분의 설명을 분석하고, 사용 가능한 도구를 자동으로 연결하고, 에이전트의 행동을 이끄는 시스템 프롬프트를 생성합니다. 레슨이 끝나면 챗봇 에이전트가 실제 데이터와 문서에 근거를 두게 되어 환각(hallucination) 답변을 방지할 수 있습니다.
+이전 실습에서 다룬 인보이스와 ServiceNow 티켓에 대한 질문에 답하는 대화형 에이전트를 만듭니다. **Autopilot**이 설명을 분석하고, 여러분이 연결할 수 있는 도구를 찾고, 에이전트의 동작을 안내하는 시스템 프롬프트를 생성합니다. 완성된 챗봇 에이전트는 실제 데이터와 문서에 근거를 두므로 지어낸 답변을 막을 수 있습니다.
 
 ## Autopilot이 중요한 이유
 
@@ -25,9 +25,9 @@ source_hash: 6f9859a85684dafb0674c1aff4cbac32
 
 
 [[[
-**Studio Web**에서 오른쪽 상단의 파란색 **Create New**(새로 만들기) 버튼을 클릭합니다. 드롭다운에서 **Agent**를 선택해 새 솔루션을 만듭니다.
+**Studio Web**에서 오른쪽 위의 파란색 **Create New** 버튼을 클릭합니다. **Start building** 대화 상자에서 **Building Blocks** 아래의 **Agent**를 선택합니다. 에이전트가 들어 있는 새 솔루션이 만들어집니다.
 |30|
-![Agent 옵션이 강조된 Studio Web의 Create New 메뉴](1-create-agent.images/1-create-new-menu.png){ .screenshot }
+![Agent 옵션이 강조된 Studio Web의 Start building 대화 상자](1-create-agent.images/1-create-new-menu.png){ .screenshot }
 ]]]
 
 ### 2. Conversational 에이전트 유형 선택하기
@@ -43,7 +43,7 @@ source_hash: 6f9859a85684dafb0674c1aff4cbac32
 설명 입력란에 에이전트가 해야 할 일을 **Autopilot**에게 알려 주세요:
 
 ```text
-This conversational agent that will use available tools from UiPath Orchestrator and context grounding indexes to answer various questions about: Invoice processing documents, ServiceNow incidents and associated Orchestrator Jobs.
+The conversational agent that will use available tools from UiPath Orchestrator and context grounding indexes to answer various questions about: Invoice processing documents, ServiceNow incidents and associated Orchestrator Jobs.
 ```
 ]]]
 
@@ -62,39 +62,48 @@ This conversational agent that will use available tools from UiPath Orchestrator
 - 컨텍스트 소스(예: **Context Grounding 인덱스**) 식별
 - 설명을 분석해 무엇이 관련 있는지 판단
 
-![도구와 컨텍스트 발견에 성공한 Autopilot 분석 진행 화면](1-create-agent.images/3-autopilot-analyzing.png){ .screenshot width="800" }
+[[[
+이어서 **Autopilot**이 **Which existing resources should I reuse?**(어떤 기존 리소스를 재사용할까요?)라고 묻습니다. 목록에는 **Orchestrator**에서 찾은 도구와 컨텍스트가 표시됩니다. 꼼꼼히 검토하세요. 각 도구는 에이전트가 호출할 수 있는 RPA 프로세스, API 또는 기타 자동화를 나타냅니다.
 
-**Autopilot**이 **Orchestrator**에서 찾은 도구 목록을 보여 줍니다. 목록을 꼼꼼히 검토하세요. 각 도구는 에이전트가 호출할 수 있는 RPA 프로세스, API 또는 기타 자동화를 나타냅니다.
+여섯 가지 리소스가 모두 체크되어 있는지 확인하세요.
 
-![Accept 버튼이 강조된, Autopilot이 발견한 사용 가능한 도구 목록](1-create-agent.images/4-available-tools.png){ .screenshot width="800" }
+- **Get Approved Invoices**
+- **Get ServiceNow Incidents**
+- **Get ServiceNow Incident Notes**
+- **Post ServiceNow Incident Note**
+- **Get Orchestrator Jobs**
+- **ServiceNow Incidents Categorization Information**(**Context Grounding 인덱스**)
 
-**Accept**(수락)를 클릭해 이 도구들을 에이전트가 사용할 수 있도록 확정합니다. Orchestrator의 역할 기반 접근 제어(RBAC)에 따라 본인에게 사용 권한이 있는 도구만 보인다는 점에 주목하세요. 이 자동화를 게시하고 실행할 때는 로봇 사용자에게도 같은 권한이 필요합니다 — 그렇지 않으면 도구 호출이 실패합니다.
+**Submit**을 클릭해 에이전트에 연결합니다. 선택하지 않은 리소스는 지금은 구성되지 않은 상태로 남습니다.
+|50|
+![다섯 개의 도구와 하나의 Context Grounding 인덱스가 모두 체크된 Autopilot 질문과 Submit 버튼](1-create-agent.images/4-available-tools.png){ .screenshot }
+]]]
+
+Orchestrator의 역할 기반 접근 제어(RBAC)에 따라 본인에게 사용 권한이 있는 도구만 보인다는 점에 주목하세요. 이 자동화를 배포하고 실행할 때는 로봇 사용자에게도 같은 권한이 필요합니다. 그렇지 않으면 도구 호출이 실패합니다.
 
 ### 4. 생성된 시스템 프롬프트 검토하기
 
 **Autopilot**이 이제 완전한 시스템 프롬프트를 만들었습니다. 이 프롬프트는 다음을 정의합니다.
 
-- **역할** — 에이전트가 무엇인지 (예: "You are an invoice and job query specialist")
-- **도구 규칙** — 각 도구를 언제, 어떻게 사용할지
-- **도메인 제약** — 에이전트가 해야 할 일과 하지 말아야 할 일
+- **역할**: 에이전트가 무엇인지(예: "You are a conversational operations assistant for invoice processing...")
+- **범위**: 에이전트가 해야 할 일과 하지 말아야 할 일
+- **출처와 근거**: 어떤 컨텍스트를 사용할지, 데이터가 없을 때 어떻게 할지
+- **도구**: 사용 가능한 각 도구를 언제, 어떻게 사용할지
+- **대화 방식**: 에이전트가 질문에 답할 때 따르는 단계
+
+**Autopilot**은 매번 새 프롬프트를 작성하므로 여러분의 문구는 스크린샷과 다를 것입니다.
 
 !!! tip
     시스템 프롬프트는 에이전트의 기능 가이드이자 직무 기술서입니다. 잘 쓴 프롬프트가 도움이 되는 에이전트와 환각을 내뱉는 에이전트를 가릅니다.
 
 
-![왼쪽은 시스템 프롬프트 편집기, 오른쪽은 생성된 프롬프트를 보여 주는 Autopilot Preview](1-create-agent.images/5-review-system-prompt-W.png){ .screenshot width="900" }
+![연결된 도구와 컨텍스트가 녹색으로 강조된, 생성된 프롬프트를 보여 주는 시스템 프롬프트 편집기](1-create-agent.images/5-review-system-prompt-W.png){ .screenshot width="900" }
 
-[[[
-프롬프트가 괜찮아 보이면 **Accept**를 클릭해 확정하세요.
-
-나중에 언제든 수정할 수 있습니다.
-|50|
-![에이전트 행동 가이드라인이 담긴 최종 확인 대화 상자](1-create-agent.images/6-confirm-behavior.png){ .screenshot }
-]]]
+녹색 레이블은 여러분이 연결한 도구와 컨텍스트입니다. 프롬프트가 괜찮아 보이면 그대로 두세요. 나중에 언제든 편집할 수 있습니다.
 
 ### 5. Context Grounding 인덱스 추가하기
 
-완성도를 높이기 위해 기존 인덱스의 데이터를 추가해 봅시다. 컨텍스트가 있으면 대화형 에이전트가 출처를 인용할 수 있어, 길고 복잡한 문서를 읽어야 하는 챗봇 자동화에 특히 유용합니다.
+완성도를 높이기 위해 기존 인덱스 하나의 데이터를 더 추가해 봅시다. 컨텍스트가 있으면 대화형 에이전트가 출처를 인용할 수 있어, 길고 복잡한 문서를 읽어야 하는 챗봇 자동화에 특히 유용합니다.
 
 **에이전트 캔버스**에서 Agent 노드의 **Context** 아래 **+** 아이콘을 클릭해 지식 소스를 추가합니다.
 
@@ -102,7 +111,7 @@ This conversational agent that will use available tools from UiPath Orchestrator
 
 오른쪽 패널이 열리면서 사용 가능한 컨텍스트 소스가 표시됩니다. "security"를 검색해 UiPath 플랫폼에 관한 매우 포괄적인 문서를 담고 있는 **UiPath Security data** 인덱스를 찾으세요. 질문해 볼 만한 주제로는 **데이터 암호화(data encryption), 역할 기반 접근 제어(role based access controls), 에이전틱 보안(agentic security), 데이터 레지던시(data residency)** 등이 있습니다.
 
-- 원본 파일을 보관하고 싶다면 다운로드하세요: [UiPath Security Whitepaper.pdf](../assets/UiPath Security Whitepaper.pdf)
+- 주요 원본 파일을 보관하고 싶다면 다운로드하세요: [UiPath Agentic Security Handbook.pdf](../assets/UiPath Agentic Security Handbook.pdf)
 - [UiPath Trust Portal](https://trust.uipath.com/)과 [UiPath Security 페이지](https://www.uipath.com/legal/trust-and-security/security)에서 더 많은 흥미로운 백서를 살펴보고 UiPath 플랫폼 보안에 대해 알아보세요.
 
 ### 6. 에이전트가 인덱스에서 검색하는 방식 구성하기
@@ -111,6 +120,12 @@ This conversational agent that will use available tools from UiPath Orchestrator
 인덱스를 선택하면 구성 폼이 나타납니다.
 
 이 설정들은 에이전트가 정보를 검색하고 가져오는 방식을 제어합니다.
+
+에이전트가 이 인덱스를 언제 사용해야 하는지 알 수 있도록 다음 텍스트를 **Description** 필드에 붙여넣으세요.
+
+```text
+UiPath Security data containing information about UiPath platform architecture and features
+```
 
 단순 시맨틱 검색을 사용하세요. 관련성 임계값을 0.3–0.5로 올리면 결과 범위를 좁힐 수 있습니다 — 이 문서처럼 큰 문서에 유용합니다.
 
@@ -127,7 +142,7 @@ This conversational agent that will use available tools from UiPath Orchestrator
 
 
 [[[
-늘 그렇듯, 의미 있는 이름을 붙이는 것도 잊지 마세요.
+늘 그렇듯 솔루션과 에이전트에 의미 있는 이름을 붙이는 것을 잊지 마세요. 예를 들면 **Billing Assistant**와 **Conversational Agent**입니다.
 |50|
 ![솔루션 Explorer에서 펼쳐진 Conversational Agent 컴포넌트](1-create-agent.images/10-agent-in-explorer.png){ .screenshot }
 ]]]

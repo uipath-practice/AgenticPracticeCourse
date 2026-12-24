@@ -1,5 +1,5 @@
 ---
-source_hash: 034a3bbdb1913877dcec7a6dd471c54d
+source_hash: 00f1c4a6431f4e5c9178c9eedc38e660
 ---
 
 # 使用 IXP 进行发票匹配
@@ -19,4 +19,4 @@ source_hash: 034a3bbdb1913877dcec7a6dd471c54d
 | [**配置 API 集成**](5-configure-api.md) | 发送拒绝邮件，并存储批准的发票以供付款处理 |
 
 !!! tip "训练环境"
-    登录 **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)**，并记得在本练习中使用 **AgenticPractice** 租户。
+    登录 **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)**，并记得在本练习中使用 **AgenticPracticeCourse** 租户。

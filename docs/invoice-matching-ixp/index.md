@@ -4,7 +4,7 @@
 
 ## Overview
 
-**UiPath Maestro** enables agentic orchestration — coordinating long-running enterprise processes between humans, robots, and AI agents across different systems of record and engagement. This exercise adds **IXP** (Intelligent eXtraction & Processing) to the mix, using it to extract structured invoice data from PDF documents.
+**UiPath Maestro** enables agentic orchestration: coordinating long-running enterprise processes between humans, robots, and AI agents across different systems of record and engagement. This exercise adds **IXP** (Intelligent eXtraction & Processing) to the mix, using it to extract structured invoice data from PDF documents.
 
 | Step | Focus |
 | ---: | :--- |
@@ -15,4 +15,4 @@
 | [**Configure API Integration**](5-configure-api.md) | Send rejection emails and store approved invoices for payment processing |
 
 !!! tip "Training Environment"
-    Log in at **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)** and remember using tenant **AgenticPractice** for this exercise.
+    Log in at **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)** and remember using tenant **AgenticPracticeCourse** for this exercise.

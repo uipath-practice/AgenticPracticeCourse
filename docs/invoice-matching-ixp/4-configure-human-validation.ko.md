@@ -1,5 +1,5 @@
 ---
-source_hash: 300815cd671e260b015e86a398564f4a
+source_hash: 61468d2bce582ac7696a27179323ab7c
 ---
 
 # 꼭 필요할 때만 사람 개입시키기
@@ -59,7 +59,7 @@ source_hash: 300815cd671e260b015e86a398564f4a
 ![검증 템플릿이 선택된 프로젝트 추가 대화 상자](4-configure-human-validation.images/4-import-template.png){ .screenshot }
 ]]]
 
-앱이 솔루션에 나타나면 구조를 살펴보면서 설계 접근 방식을 이해해 보세요. 
+앱이 솔루션에 나타나면 이름을 **2WM Validation App IXP**로 바꾸세요. 그런 다음 구조를 살펴보면서 설계 접근 방식을 이해해 보세요.
 
 - 앱 **UI elements**의 구조 — 검증 작업이 사용자 앞에 표시되는 모습입니다.
 
@@ -72,13 +72,13 @@ source_hash: 300815cd671e260b015e86a398564f4a
 
 ![검증 인터페이스 레이아웃과 구성 요소를 보여 주는 앱 디자이너](4-configure-human-validation.images/5-app-structure-W.png){ .screenshot width="900" }
 
-앱의 **input**과 **output** 구성을 살펴보세요. 에이전트가 어떤 데이터를 보내오고, 검토자의 결정이 무엇을 만들어 내는지 보여 줍니다.
+앱의 **input**과 **output** 구성을 살펴보세요. 에이전트와 RPA 워크플로가 어떤 데이터를 보내오고, 검토자의 결정이 무엇을 만들어 내는지 보여 줍니다.
 
-![에이전트로부터의 입력과 출력 결정을 보여 주는 앱 구성](4-configure-human-validation.images/6-app-arguments-W.png){ .screenshot width="900" }
+![입력과 출력 결정을 보여 주는 앱 구성](4-configure-human-validation.images/6-app-arguments-W.png){ .screenshot width="900" }
 
 ### 2. Maestro에서 휴먼 작업 구성하기
 
-Maestro의 **Agentic Process**로 돌아가 **Failed Match** 경로의 검증 작업을 Action App 작업으로 구성합니다.
+**2-Way Matching Process**로 돌아가 **Failed Match** 경로의 검증 작업을 Action App 작업으로 구성합니다.
 
 
 [[[
@@ -103,14 +103,22 @@ Maestro의 **Agentic Process**로 돌아가 **Failed Match** 경로의 검증 �
 
 [[[
 
-에이전트에서 했던 것과 같은 방식으로, 에이전트의 출력을 앱의 입력에 매핑합니다.
+검증 앱은 모든 데이터를 한 화면에 모아 보여 주므로, 입력은 앞선 두 단계에서 옵니다. 에이전트를 구성할 때와 같은 방법으로 **Inputs** 섹션에서 매핑하세요.
 
-Inputs 섹션에서 에이전트의 `out_DocumentsHTML`과 `out_SuggestedResponse`를 해당하는 앱 입력 필드에 연결합니다.
+에이전트에서 오는 입력:
+
+- `out_SuggestedResponse` → `in_SuggestedResponse`
+- `out_DocumentsHTML` → `in_DocumentsHTML`
+- `out_POID` → `in_POID`
+
+에이전트보다 먼저 실행되는 RPA 워크플로에서 오는 입력:
+
+- `out_InvoicePDF` → `in_InvoicePDF`
 
 여기서 네이밍 컨벤션을 지키는 일의 진가를 다시 한번 실감할 수 있습니다!
 
 |30|
-![에이전트 출력이 앱 입력에 연결된 입력 매핑](4-configure-human-validation.images/9-configure-action-arguments.png){ .screenshot }
+![에이전트와 RPA 워크플로의 출력에 매핑된 앱 입력](4-configure-human-validation.images/9-configure-action-arguments.png){ .screenshot }
 ]]]
 
 작업 구성을 저장하세요.

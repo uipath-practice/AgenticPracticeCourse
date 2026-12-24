@@ -1,5 +1,5 @@
 ---
-source_hash: 4262ca8efeab28bc0918d9c0e797205c
+source_hash: dc45b7218d93465f31bca2f9c37267bf
 ---
 
 # 对话式智能体
@@ -17,4 +17,4 @@ source_hash: 4262ca8efeab28bc0918d9c0e797205c
 | [**测试对话**](3-testing-conversations.md) | 从不同角度发起对话，并评估回答的质量 |
 
 !!! tip "训练环境"
-    登录 **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)**，并记得在本练习中使用租户 **AgenticPractice**。
+    登录 **[cloud.uipath.com/tpenlabs](https://cloud.uipath.com/tpenlabs)**，并记得在本练习中使用租户 **AgenticPracticeCourse**。

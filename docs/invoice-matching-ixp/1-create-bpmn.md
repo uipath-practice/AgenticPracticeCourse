@@ -12,17 +12,17 @@ In this step, you'll design the process flow diagram for the invoice matching au
 
 ## The 2-Way Matching Process
 
-2-way matching is one of the most common processes in finance — validating a supplier invoice against the original Purchase Order.
+2-way matching is one of the most common processes in finance: validating a supplier invoice against the original Purchase Order.
 
 Here are the common steps:
 
-1. **Purchase Order creation** — the purchasing department creates a formal PO with item descriptions, quantities, unit prices, and agreed payment terms.
-2. **Invoice receipt and data entry** — after the vendor delivers goods or services, they submit an invoice. The Accounts Payable team receives it and enters the data into the accounting system, often via automated extraction (OCR + IXP).
-3. **Document validation** — the AP team retrieves the original PO and compares it against the invoice, checking for consistency in key fields: PO number, total amount, price, and line items.
+1. **Purchase Order creation**: the purchasing department creates a formal PO with item descriptions, quantities, unit prices, and agreed payment terms.
+2. **Invoice receipt and data entry**: after the vendor delivers goods or services, they submit an invoice. The Accounts Payable team receives it and enters the data into the accounting system, often via automated extraction (OCR + IXP).
+3. **Document validation**: the AP team retrieves the original PO and compares it against the invoice, checking for consistency in key fields: PO number, total amount, price, and line items.
       - Companies often set tolerance levels (e.g., a 5% price variance) to determine if minor differences are acceptable. If within tolerance, the invoice moves to approval; otherwise, it is flagged.
       - A single PO may be covered by multiple invoices (partial delivery).
-4. **Approval or exception handling** — a matching invoice is approved for payment. If a discrepancy exists, the invoice is placed on hold and sent for investigation.
-5. **Payment processing and documentation** — the approved invoice is scheduled for payment. All records are stored together for audit purposes.
+4. **Approval or exception handling**: a matching invoice is approved for payment. If a discrepancy exists, the invoice is placed on hold and sent for investigation.
+5. **Payment processing and documentation**: the approved invoice is scheduled for payment. All records are stored together for audit purposes.
 
 ### Matching Variants
 
@@ -46,8 +46,8 @@ For this exercise, focus on steps 2–4. The simplified process:
       - **Full match:** names, quantities, and prices match across all line items, company details, totals, and tax information align.
       - **Failed match:** discrepancies found: wrong company entity, missing line items, unmatched descriptions, or nothing in common at all.
 3. **If the invoice and PO match** (or if a human reviewed and approved it): invoice details are updated in **Data Fabric** and sent for payment.
-4. **If they don't match** — a validation task is created in **Action Center** for the Accounts Payable team to review and then approve or reject.
-5. **If rejected** — an email is generated and sent to the supplier with reasons and a request to fix and resubmit the invoice. The resubmitted invoice is processed following the same steps.
+4. **If they don't match**: a validation task is created in **Action Center** for the Accounts Payable team to review and then approve or reject.
+5. **If rejected**: an email is generated and sent to the supplier with reasons and a request to fix and resubmit the invoice. The resubmitted invoice is processed following the same steps.
 
 ## Build the diagram
 
@@ -63,5 +63,5 @@ For this exercise, focus on steps 2–4. The simplified process:
 [[[
 ![Wise robot](1-create-bpmn.images/2-wise-robot.png){ .screenshot }
 |30|
-In later steps, you'll connect each task in this diagram to UiPath platform components. When the process runs, Orchestrator will trigger robotic and agentic jobs — or route tasks to humans. Let's add some action into this diagram by **[adding a Robot](2-configure-robot.md)**!
+In later steps, you'll connect each task in this diagram to UiPath platform components. When the process runs, Orchestrator will trigger robotic and agentic jobs, or route tasks to humans. Let's add some action into this diagram by **[adding a Robot](2-configure-robot.md)**!
 ]]]
