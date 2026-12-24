@@ -12,7 +12,7 @@
 
 ## Goal
 
-Create a Maestro BPMN process, import your BPMN diagram, and connect the first task to the **RetrieveInvoiceDocument** RPA process. The robot simulates retrieving an invoice PDF and outputs the file name stored in a Storage Bucket. The agent in the next step will extract structured data from that PDF using IXP.
+Create a Maestro BPMN process, import your BPMN diagram, and connect the first task to the **RetrieveInvoiceDocument** RPA process. The robot simulates retrieving an invoice and outputs the PDF file, along with its file name in a Storage Bucket. The agent in the next step will extract structured data from that PDF using IXP.
 
 ## About the Robot Process
 

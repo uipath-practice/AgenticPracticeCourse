@@ -338,7 +338,7 @@ The output should now show only valid categories and an assignee email retrieved
 
 ### 6. Test with Evaluations
 
-Evaluations are a form of regression testing that automatically validate results against a predefined set of inputs. For now, run the evaluation set to confirm the agent handles all eight scenarios correctly. You'll explore Evaluations further in the next step.
+Evaluations are a form of regression testing that automatically validate results against a predefined set of inputs. For now, run the evaluation set to confirm the agent handles all eight scenarios correctly. You can come back to it whenever you change your prompts.
 
 Open **Evaluation Sets** in the Explorer. Click the arrow next to **Create** and select **Import**.
 

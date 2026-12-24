@@ -45,11 +45,11 @@ Instead of running manually, wire your agent to a trigger so it fires whenever a
 
 ## Keep iterating
 
-**Tune the confidence threshold**
+**Tune the relevance threshold**
 
-- Open the Context Grounding settings and lower the confidence threshold.
+- Open the Context Grounding settings and raise the relevance score threshold.
 - Watch previously confident categorizations start escalating instead.
-- Raise it and observe more aggressive auto-classification, sometimes at the cost of accuracy.
+- Lower it and observe more aggressive auto-classification, sometimes at the cost of accuracy.
 - Finding the right balance is a key part of production agent design.
 - Refine the list of categories and descriptions to reduce ambiguity.
 

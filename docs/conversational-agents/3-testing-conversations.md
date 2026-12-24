@@ -179,4 +179,4 @@ And finally:
   </div>
 </details>
 
-UiPath conversational agents will soon have voice and IVR capabilities, support client side tools and have WhatsApp integration. But this exercise is complete! Head over to the summary page to see what you built.
+UiPath conversational agents can also make and take phone calls (voice is in preview) and work in Microsoft Teams and Slack. But this exercise is complete! Head over to the summary page to see what you built.

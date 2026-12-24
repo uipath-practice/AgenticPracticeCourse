@@ -61,8 +61,8 @@ Open the observability dashboard in Agent Builder. Check conversation logs, tool
 | Resource | Description |
 |----------|-------------|
 | [Conversational Agents](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents) | Overview of conversational agents in UiPath Agent Builder |
-| [Getting Started](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents-getting-started) | Step-by-step guide to creating your first conversational agent |
-| [Agent Design](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents-design) | Prompt configuration, tools, and grounding options |
+| [Getting Started](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents-agent-builder-getting-started) | Step-by-step guide to creating your first conversational agent |
+| [Agent Design](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents-agent-builder-design) | Prompt configuration, tools, and grounding options |
 | [Deployment](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents-deployment) | How to deploy and share a conversational agent |
 | [Observability](https://docs.uipath.com/agents/automation-cloud/latest/user-guide/conversational-agents-observability) | Monitoring conversations and tool usage |
 | [Managing Indexes](https://docs.uipath.com/orchestrator/automation-cloud/latest/user-guide/managing-indexes) | Setting up documentation indexes for context grounding |

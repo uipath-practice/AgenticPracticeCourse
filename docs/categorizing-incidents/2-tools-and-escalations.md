@@ -265,7 +265,6 @@ Update the **System Prompt** to include both tool usage and escalation handling.
     # If Category, Subcategory and Assignee have been successfully established, update the ticket by running UpdateServiceNowIncident tool.
 
     -# If Category, Subcategory or Assignee can not be established, do nothing.
-    +# If Category, Subcategory or Assignee can not be established, use the Escalation.
     
     +# If Category and Subcategory have been selected by the user as part of escalation, look up Assignee based on selected Category and Subcategory, and then update ticket. Only use email addresses retrieved from the lookup tool, do not generate email addresses.
 

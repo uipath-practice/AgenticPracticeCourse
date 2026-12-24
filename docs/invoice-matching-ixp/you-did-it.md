@@ -72,7 +72,7 @@ After a few runs, head over to **Maestro** to explore execution details for each
 **Test the boundaries**
 
 - Set `in_FailureProbability` to different values and run multiple times.
-- Deliberately submit an invoice with a missing PO ID and observe the escalation path.
+- Deliberately submit an invoice with a missing PO ID and observe the human review path.
 
 **Expand the process**
 
@@ -88,6 +88,6 @@ The skills you practiced here (prompt engineering, agentic orchestration, human-
 
 | Resource | Description |
 |----------|-------------|
-| UiPath Academy | Official learning paths for Agent Builder and Maestro |
-| UiPath Documentation | API references, platform guides, release notes |
-| UiPath Community | Forum for questions, shared automations, and tips |
+| [UiPath Academy](https://academy.uipath.com/) | Official learning paths for Agent Builder and Maestro |
+| [UiPath Documentation](https://docs.uipath.com/) | API references, platform guides, release notes |
+| [UiPath Community](https://forum.uipath.com/) | Forum for questions, shared automations, and tips |

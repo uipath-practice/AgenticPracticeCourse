@@ -37,7 +37,7 @@ Open the three-dot menu on the template card and select **New solution from temp
 
 ### 2. Examine API workflows
 
-Once the template solution loads, expand the **Orchestrator Tools** folder in the Explorer panel on the left.
+Once the template solution loads, expand it in the Explorer panel on the left.
 
 You'll see a list of available tools. Select API workflow called **Get ServiceNow Incident Notes** to start with.
 
