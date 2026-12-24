@@ -215,7 +215,7 @@ Always double-check amounts and policy thresholds before finalizing.
 ### 5. Integrate the agent into Maestro
 
 [[[
-In **Studio Web**, return to your **Maestro Agentic Process**. Configure the second task: set the action to **Start and wait for agent**, then select the agent from your solution.
+In **Studio Web**, return to your **2-Way Matching Process**. Configure the second task: set the action to **Start and wait for agent**, then select the agent from your solution.
 |30|
 ![Agent task configured in Maestro](configure-agent.images/9-add-agent.png){ .screenshot }
 ]]]

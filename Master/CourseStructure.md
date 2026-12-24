@@ -199,14 +199,14 @@ Continue the hands-on steps until the lesson goal is achieved.
 
 !!! tip "Here is our plan for this lesson:"
 
-    1. Create a **Maestro** agentic process in **Studio Web** and import your BPMN diagram
+    1. Create a **Maestro** BPMN process in **Studio Web** and import your BPMN diagram
     2. Connect the RPA robotic task to the **RetrieveInvoiceDocument** process
     3. Run a debug session to verify the robot's output
     4. Learn how process inputs and outputs work
 
 ## Goal
 
-Create a Maestro Agentic Process, import your BPMN diagram, and connect the first task to the **RetrieveInvoiceDocument** RPA process. The robot simulates retrieving an invoice PDF and outputs the file name stored in a Storage Bucket. The agent in the next step will extract structured data from that PDF using IXP.
+Create a Maestro BPMN process, import your BPMN diagram, and connect the first task to the **RetrieveInvoiceDocument** RPA process. The robot simulates retrieving an invoice PDF and outputs the PDF file, along with its file name in a Storage Bucket. The agent in the next step will extract structured data from that PDF using IXP.
 
 ## About the Robot Process
 
@@ -214,11 +214,11 @@ In this simulated scenario, the company processes hundreds of invoices per day. 
 
 ## Steps
 
-### 1. Create the Agentic Process
+### 1. Create the BPMN process
 
-In [**Studio Web**](https://cloud.uipath.com/tpenlabs/studio_/projects), make sure you are building in the right Tenant (**AgenticPracticeCourse**), click **Create New** and select **Agentic Process**.
+In [**Studio Web**](https://cloud.uipath.com/tpenlabs/studio_/projects), make sure you are building in the right Tenant (**AgenticPracticeCourse**), click **Create New** and select **BPMN** under **Maestro Orchestrate**.
 
-![New Agentic Process in Studio Web](configure-robot.images/1-new-agentic-process.png){ .screenshot }
+![BPMN option in the Start building dialog of Studio Web](configure-robot.images/1-new-agentic-process.png){ .screenshot }
 ````
 
 ---
