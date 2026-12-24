@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -63,7 +63,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -130,7 +130,12 @@
     
     
     
-      <div class="md-header__option">
+      
+<a href="https://tpenlabs.uipath.host/wtf-portal" class="md-header__button md-icon" title="My courses and catalog" aria-label="My courses and catalog (opens in a new window)" target="_blank" rel="noopener noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></svg>
+</a>
+
+<div class="md-header__option">
   <div class="md-select">
     
     <button class="md-header__button md-icon" aria-label="Select language">
@@ -314,25 +319,6 @@
     
   
   Next Steps
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://uipath-practice.github.io/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Catalog
 
       </a>
     </li>
@@ -886,10 +872,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1-publish-and-run-your-process-from-maestro-dashboard" class="md-nav__link">
+  <a href="#1-deploy-and-run-your-process-from-maestro-dashboard" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Publish and run your process from Maestro dashboard
+        1. Deploy and run your process from Maestro dashboard
       
     </span>
   </a>
@@ -1176,33 +1162,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://uipath-practice.github.io/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1227,7 +1186,7 @@
 </div>
 <hr />
 <h2 id="what-you-built">What you built<a class="headerlink" href="#what-you-built" title="Permanent link">&para;</a></h2>
-<p>Everything works as planned! The process is now complete — it retrieves invoice PDFs, extracts and validates data using IXP, routes exceptions to human review, sends rejection emails, and stores approved records for payment processing. All orchestrated by Maestro.</p>
+<p>Everything works as planned! The process is now complete. It retrieves invoice PDFs, extracts and validates data using IXP, routes exceptions to human review, sends rejection emails, and stores approved records for payment processing. All orchestrated by Maestro.</p>
 <p>Using UiPath Platform services has never been so easy!</p>
 <p>Summary:</p>
 <table>
@@ -1256,17 +1215,30 @@
 </tr>
 </tbody>
 </table>
-<p>This is a production-pattern process. The same design — Robot → Agent → Human → API — applies to a wide range of real-world document processing scenarios.</p>
+<p>This is a production-pattern process. The same design (Robot → Agent → Human → API) applies to a wide range of real-world document processing scenarios.</p>
 <hr />
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
-<h3 id="1-publish-and-run-your-process-from-maestro-dashboard">1. Publish and run your process from Maestro dashboard<a class="headerlink" href="#1-publish-and-run-your-process-from-maestro-dashboard" title="Permanent link">&para;</a></h3>
-<p>Your process is now complete. Publish it to your "<strong>Personal Workspace</strong>" and run it like any other UiPath process — it triggers robotic and agentic jobs automatically, in the right sequence, involving humans only when needed.</p>
-<ul>
-<li>Open your solution in <strong>Studio Web</strong></li>
-<li>Publish to your <strong>Personal Workspace</strong> </li>
-<li>Trigger a run from <strong>Orchestrator</strong> or <strong>Maestro</strong></li>
-<li>Watch the execution trace end-to-end from <strong>Maestro</strong> dashboard:</li>
-</ul>
+<h3 id="1-deploy-and-run-your-process-from-maestro-dashboard">1. Deploy and run your process from Maestro dashboard<a class="headerlink" href="#1-deploy-and-run-your-process-from-maestro-dashboard" title="Permanent link">&para;</a></h3>
+<p>Your process is now complete. Deploy it to your "<strong>Personal Workspace</strong>" and run it like any other UiPath process. It triggers robotic and agentic jobs automatically, in the right sequence, involving humans only when needed.</p>
+<div class="admonition info">
+<p class="admonition-title">Publish or deploy?</p>
+<p>Publishing uploads your solution to a feed as a versioned package. Deploying rolls that package out to a folder with everything it needs, so that you can run it. <strong>Deploy</strong> does both in one go.</p>
+</div>
+<ol>
+<li>Open your solution in <strong>Studio Web</strong> and click <strong>Deploy</strong>. It's the default action of this button; its drop-down menu also lets you publish without deploying.</li>
+<li>
+<p>Keep <strong>Create a new deployment</strong>, set <strong>Pack to</strong> to <strong>Personal</strong>, and click <strong>Deploy</strong>.</p>
+<p><img alt="Deploy settings for the 2-Way Matching Solution" class="screenshot" src="../you-did-it.images/deployment-start-W.png" width="900" /></p>
+</li>
+<li>
+<p>Wait until all steps are green, then click <strong>Go to folder</strong> to see your deployed solution.</p>
+<p><img alt="Deployment successful screen with the Go to folder button" class="screenshot" src="../you-did-it.images/deployment-complete-W.png" width="900" /></p>
+</li>
+<li>
+<p>Trigger a run from <strong>Orchestrator</strong> or <strong>Maestro</strong>.</p>
+</li>
+<li>Watch the execution trace end-to-end from the <strong>Maestro</strong> dashboard:</li>
+</ol>
 <p><img alt="Maestro instance management view showing a BPMN process map and two running process instances" class="screenshot" src="../you-did-it.images/maestro-instance-management.png" width="900" /></p>
 <h3 id="2-explore-maestro-analytics">2. Explore Maestro analytics<a class="headerlink" href="#2-explore-maestro-analytics" title="Permanent link">&para;</a></h3>
 <p>After a few runs, head over to <strong>Maestro</strong> to explore execution details for each transaction. Here is how the analytics view looks:</p>
@@ -1280,14 +1252,14 @@
 <h2 id="keep-iterating">Keep iterating<a class="headerlink" href="#keep-iterating" title="Permanent link">&para;</a></h2>
 <p><strong>Improve the agent prompt</strong></p>
 <ul>
-<li>The current prompt misses some edge cases — similar-but-not-identical line item descriptions, for example.</li>
+<li>The current prompt misses some edge cases, for example similar-but-not-identical line item descriptions.</li>
 <li>Modify the system prompt and re-test with the same invoices.</li>
 <li>Measure how the matching decision changes.</li>
 </ul>
 <p><strong>Test the boundaries</strong></p>
 <ul>
 <li>Set <code>in_FailureProbability</code> to different values and run multiple times.</li>
-<li>Deliberately submit an invoice with a missing PO ID and observe the escalation path.</li>
+<li>Deliberately submit an invoice with a missing PO ID and observe the human review path.</li>
 </ul>
 <p><strong>Expand the process</strong></p>
 <ul>
@@ -1295,7 +1267,7 @@
 <li>Introduce a new escalation path for high-value mismatches.</li>
 <li>Connect the approval path to an additional downstream system.</li>
 </ul>
-<p>The skills you practiced here — prompt engineering, agentic orchestration, human-in-the-loop design, API integration — are the building blocks of modern enterprise automation. Keep experimenting. Change the prompts. Break things. Fix them. That's how it sticks.</p>
+<p>The skills you practiced here (prompt engineering, agentic orchestration, human-in-the-loop design, API integration) are the building blocks of modern enterprise automation. Keep experimenting. Change the prompts. Break things. Fix them. That's how it sticks.</p>
 <hr />
 <h2 id="learn-more">Learn more<a class="headerlink" href="#learn-more" title="Permanent link">&para;</a></h2>
 <table>
@@ -1307,15 +1279,15 @@
 </thead>
 <tbody>
 <tr>
-<td>UiPath Academy</td>
+<td><a href="https://academy.uipath.com/">UiPath Academy</a></td>
 <td>Official learning paths for Agent Builder and Maestro</td>
 </tr>
 <tr>
-<td>UiPath Documentation</td>
+<td><a href="https://docs.uipath.com/">UiPath Documentation</a></td>
 <td>API references, platform guides, release notes</td>
 </tr>
 <tr>
-<td>UiPath Community</td>
+<td><a href="https://forum.uipath.com/">UiPath Community</a></td>
 <td>Forum for questions, shared automations, and tips</td>
 </tr>
 </tbody>
@@ -1415,7 +1387,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/extra.js"></script>
       

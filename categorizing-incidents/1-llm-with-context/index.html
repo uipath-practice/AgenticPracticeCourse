@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -63,7 +63,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -130,7 +130,12 @@
     
     
     
-      <div class="md-header__option">
+      
+<a href="https://tpenlabs.uipath.host/wtf-portal" class="md-header__button md-icon" title="My courses and catalog" aria-label="My courses and catalog (opens in a new window)" target="_blank" rel="noopener noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></svg>
+</a>
+
+<div class="md-header__option">
   <div class="md-select">
     
     <button class="md-header__button md-icon" aria-label="Select language">
@@ -314,25 +319,6 @@
     
   
   Next Steps
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://uipath-practice.github.io/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Catalog
 
       </a>
     </li>
@@ -1220,33 +1206,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://uipath-practice.github.io/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1278,15 +1237,15 @@
 <h2 id="goal">Goal<a class="headerlink" href="#goal" title="Permanent link">&para;</a></h2>
 <p>Create a ServiceNow incident categorization agent in <strong>Agent Builder</strong>, configure its prompts, learn how to ground it in real data using <strong>Context Grounding</strong>, and build <strong>Evaluations</strong> for quality assurance and reliability testing.</p>
 <h2 id="how-context-grounding-works">How Context Grounding Works<a class="headerlink" href="#how-context-grounding-works" title="Permanent link">&para;</a></h2>
-<p>Without grounding, an LLM may produce plausible-sounding but incorrect category–subcategory pairs — combinations that don't exist in your system. Context Grounding anchors the agent to a real data source, so every decision traces back to valid entries in your context.</p>
+<p>Without grounding, an LLM may produce plausible-sounding but incorrect category-subcategory pairs: combinations that don't exist in your system. Context Grounding anchors the agent to a real data source, so every decision traces back to valid entries in your context.</p>
 <p>When the agent categorizes an incident, it references actual category and subcategory combinations from your data, eliminating the risk of inventing new ones.</p>
 <h2 id="what-the-evaluations-step-adds">What the Evaluations Step Adds<a class="headerlink" href="#what-the-evaluations-step-adds" title="Permanent link">&para;</a></h2>
-<p>Evaluations let you run a batch of test cases against your agent before deploying it. You define expected outputs for a set of sample incidents, run the evaluation, and measure how well the agent performs across edge cases. This is a form of regression testing — it helps ensure that prompt changes or model upgrades don't break existing functionality.</p>
+<p>Evaluations let you run a batch of test cases against your agent before deploying it. You define expected outputs for a set of sample incidents, run the evaluation, and measure how well the agent performs across edge cases. This is a form of regression testing. It helps ensure that prompt changes or model upgrades don't break existing functionality.</p>
 <h2 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
 <h3 id="1-create-and-configure-the-agent">1. Create and configure the agent<a class="headerlink" href="#1-create-and-configure-the-agent" title="Permanent link">&para;</a></h3>
 <div class="img-cols img-cols-30">
 <div>
-<p>In <strong>Studio Web</strong>, create a new <strong>Agent Solution</strong>.
+<p>In <strong>Studio Web</strong>, click <strong>Create New</strong> and select <strong>Agent</strong> under <strong>Building Blocks</strong>. This creates a new solution with an agent inside.
   </p>
 </div>
 <div>
@@ -1326,7 +1285,7 @@
 </div>
 <div class="img-cols img-cols-50">
 <div>
-<p>Open the <strong>Data Manager</strong> panel. Add the following <strong>Input Arguments</strong>. Type should be <strong>String</strong>.
+<p>Open the <strong>Data Manager</strong> panel. Add the following <strong>Input Arguments</strong>. Type should be <strong>Text (String)</strong>.
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="hll"><span class="nt">IncidentShortDescription</span>
 </span></code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Short description of the ServiceNow incident
@@ -1365,7 +1324,7 @@
 </div>
 <div></div>
 </div>
-<p>Luckily, you can import them at once by <strong>switching to JSON editor mode</strong> and pasting the below JSON schema:</p>
+<p>Luckily, you can import them at once by <strong>switching to JSON editor mode</strong> (the <strong>&lt; &gt;</strong> icon next to <strong>Outputs</strong>) and pasting the below JSON schema:</p>
 <div class="img-cols img-cols-50">
 <div>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="p">{</span>
@@ -1441,14 +1400,16 @@
 <div class="highlight"><span class="filename">Description:</span><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nt">Every</span><span class="w"> </span><span class="nt">time</span><span class="w"> </span><span class="nt">I</span><span class="w"> </span><span class="nt">try</span><span class="w"> </span><span class="nt">to</span><span class="w"> </span><span class="nt">open</span><span class="w"> </span><span class="nt">the</span><span class="w"> </span><span class="nt">CRM</span><span class="w"> </span><span class="nt">software</span><span class="o">,</span><span class="w"> </span><span class="nt">it</span><span class="w"> </span><span class="nt">crashes</span><span class="w"> </span><span class="nt">immediately</span><span class="o">.</span><span class="w"> </span><span class="nt">I</span><span class="err">'</span><span class="nt">ve</span><span class="w"> </span><span class="nt">already</span><span class="w"> </span><span class="nt">tried</span><span class="w"> </span><span class="nt">reinstalling</span><span class="w"> </span><span class="nt">it</span><span class="o">.</span>
 </code></pre></div>
 <p>In the output panel you'll see the agent send the request to the LLM and receive a response. But how does it determine the category names and the assignee email address?</p>
-<p>Without context grounding, the agent may return confident but inaccurate categories and assignee information—categories that don't actually exist in your system. This is the hallucination problem.</p>
+<p>Without context grounding, the agent may return confident but inaccurate categories and assignee information, including categories that don't actually exist in your system. This is the hallucination problem.</p>
+<p><img alt="Agent output without grounding, with an invented subcategory and an empty assignee" class="screenshot" src="../1-llm-with-context.images/4-ungrounded-output-W.png" width="900" /></p>
+<p>In this run, the agent came up with the subcategory <strong>Application Crash</strong>, which isn't on the training organization's list. It left <strong>AssigneeEmail</strong> empty and explained in <strong>ExecutionDetails</strong> that it had no on-duty contact information. Your result may differ.</p>
 <p>To ground responses in real categories and look up the on-duty expert's email, you'll add two things:</p>
 <ul>
 <li>Context Grounding</li>
 <li>Assignee Lookup automation</li>
 </ul>
 <h3 id="3-add-context-grounding">3. Add context grounding<a class="headerlink" href="#3-add-context-grounding" title="Permanent link">&para;</a></h3>
-<p>Context Grounding provides the agent with a structured data source. The context is named <strong>ServiceNow Incidents Categorization Information</strong> and contains the valid Category–Subcategory pairs used in our training organization. It lists available categories and subcategories with a brief description for each:</p>
+<p>Context Grounding provides the agent with a structured data source. The context is named <strong>ServiceNow Incidents Categorization Information</strong> and contains the valid Category-Subcategory pairs used in our training organization. It lists available categories and subcategories with a brief description for each:</p>
 <p><img alt="What's behind the context grounding" class="screenshot" src="../1-llm-with-context.images/5-context-source.png" width="900" /></p>
 <div class="img-cols img-cols-30">
 <div>
@@ -1479,7 +1440,7 @@
 </div>
 <div class="img-cols img-cols-30">
 <div>
-<p>Search for "SNOW Assignee" and select <strong>SNOW Assignee Lookup Automation</strong>.
+<p>Search for "SNOW Assignee", select <strong>SNOW Assignee Lookup Automation</strong>, and click <strong>Add selected</strong>.
   </p>
 </div>
 <div>
@@ -1487,6 +1448,21 @@
   </p>
 </div>
 </div>
+<details class="tip">
+<summary>Can't find the project in the list?</summary>
+<p>Create your own copy from the template first:</p>
+<ol>
+<li>Go back to the <strong>Studio Web</strong> home page and open the <strong>Templates</strong> tab.</li>
+<li>Search for "SNOW" and find <strong>SNOW Assignee Lookup Solution Template</strong>.</li>
+<li>
+<p>Open its menu (<strong>⋮</strong>) and select <strong>New solution from template</strong>, then <strong>Create in Cloud Workspace</strong>.</p>
+<p><img alt="Creating a solution from the SNOW Assignee Lookup template" class="screenshot" src="../1-llm-with-context.images/7-solution-from-template-W.png" width="900" /></p>
+</li>
+<li>
+<p>Return to your ServiceNow Incidents Management Solution and choose <strong>Import existing</strong> again. The project is now in the list.</p>
+</li>
+</ol>
+</details>
 <p>Add this automation as a tool to your agent. Click <strong>Add tool</strong> in the <strong>Tools</strong> section, then select <strong>RPA workflow</strong>.</p>
 <p><img alt="Adding RPA tool in Agent Builder" class="screenshot" src="../1-llm-with-context.images/8-add-rpa-tool.png" width="800" /></p>
 <div class="img-cols img-cols-50">
@@ -1537,15 +1513,15 @@
 </details>
 <div class="highlight"><span class="filename">Update the System Prompt to reference both the context and the tool:</span><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>You are a ServiceNow Incidents categorization agent, an AI assistant tasked with managing newly created ServiceNow incidents. Your primary responsibility is to analyze incident details and determine the correct Category, Subcategory, and Assignee email address for each incident.
 <a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>
-<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="hll"><span class="gh"># Categorize the incident</span>
-</span><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>
-<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="k">-</span><span class="w"> </span>Determine the Incident Category and Subcategory based on Description and Short Description from Categorization Information Context.
-<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="k">-</span><span class="w"> </span>Context contains table with only possible Category-Subcategory pairs. Do not mix Category-Subcategory pairs if specific pair is not present in the context. Do not generate new categories if they are not present in the context.
-<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="k">-</span><span class="w"> </span>Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category..
-<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="k">-</span><span class="w"> </span>Once categories have been established, determine the on-duty Assignee email address who handles this type of requests by calling Assignee Lookup automation.
-<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>
-<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a><span class="hll"><span class="gh"># Summarize the actions taken. </span>
-</span><a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="gh"># Categorize the incident</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="hll"><span class="k">-</span><span class="w"> </span>Determine the Incident Category and Subcategory based on Description and Short Description from Categorization Information Context.
+</span><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="hll"><span class="k">-</span><span class="w"> </span>Context contains table with only possible Category-Subcategory pairs. Do not mix Category-Subcategory pairs if specific pair is not present in the context. Do not generate new categories if they are not present in the context.
+</span><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="hll"><span class="k">-</span><span class="w"> </span>Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category.
+</span><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="hll"><span class="k">-</span><span class="w"> </span>Once categories have been established, determine the on-duty Assignee email address who handles this type of requests by calling Assignee Lookup automation.
+</span><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>
+<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a><span class="gh"># Summarize the actions taken. </span>
+<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>
 <a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>In the ExecutionDetails, provide:
 <a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a><span class="k">-</span><span class="w"> </span>Incident Category
 <a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a><span class="k">-</span><span class="w"> </span>Incident Subcategory
@@ -1560,10 +1536,13 @@
 <li>The final categorization in the Result tab</li>
 </ul>
 <p><img alt="Agent test output with execution trace" class="screenshot" src="../1-llm-with-context.images/10-agent-test-output.png" width="900" /></p>
-<p>The output should now show only valid categories and an assignee email retrieved from the lookup tool — no hallucinations. Congratulations!</p>
+<p>The output should now show only valid categories and an assignee email retrieved from the lookup tool, with no hallucinations. Congratulations!</p>
 <h3 id="6-test-with-evaluations">6. Test with Evaluations<a class="headerlink" href="#6-test-with-evaluations" title="Permanent link">&para;</a></h3>
-<p>Evaluations are a form of regression testing that automatically validate results against a predefined set of inputs. For now, run the evaluation set to confirm the agent handles all eight scenarios correctly. You'll explore Evaluations further in the next step.</p>
-<p>Go to the Evaluation sets tab and click <strong>Import</strong>. </p>
+<p>Evaluations are a form of regression testing that automatically validate results against a predefined set of inputs. For now, run the evaluation set to confirm the agent handles all eight scenarios correctly. You can come back to it whenever you change your prompts.</p>
+<p>Open <strong>Evaluation Sets</strong> in the Explorer. Click the arrow next to <strong>Create</strong> and select <strong>Import</strong>.</p>
+<p><img alt="Import option in the Create menu of Evaluation Sets" class="screenshot" src="../1-llm-with-context.images/11-import-evaluation-set-W.png" width="900" /></p>
+<p>Choose <strong>Paste JSON array</strong>:</p>
+<p><img alt="Import datasets dialog with the Paste JSON array option" class="screenshot" src="../1-llm-with-context.images/11-paste-json-array-W.png" width="900" /></p>
 <details class="tip">
 <summary>Evaluation set</summary>
 <p>Paste the JSON below into the text field. After import you should see several evaluations.
@@ -1793,7 +1772,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/extra.js"></script>
       

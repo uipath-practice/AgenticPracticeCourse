@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -63,7 +63,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -130,7 +130,12 @@
     
     
     
-      <div class="md-header__option">
+      
+<a href="https://tpenlabs.uipath.host/wtf-portal" class="md-header__button md-icon" title="My courses and catalog" aria-label="My courses and catalog (opens in a new window)" target="_blank" rel="noopener noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></svg>
+</a>
+
+<div class="md-header__option">
   <div class="md-select">
     
     <button class="md-header__button md-icon" aria-label="Select language">
@@ -314,25 +319,6 @@
     
   
   Next Steps
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://uipath-practice.github.io/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Catalog
 
       </a>
     </li>
@@ -1220,33 +1206,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://uipath-practice.github.io/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1270,23 +1229,23 @@
 <ol>
 <li>Create a new conversational agent in <strong>Studio Web</strong></li>
 <li>Let <strong>Autopilot</strong> generate a system prompt from your agent's purpose description</li>
-<li>Review the tools and context that Autopilot discovered</li>
+<li>Choose which of the tools and context sources Autopilot found your agent should use</li>
 <li>Connect a <strong>Context Grounding index</strong> to ground the agent's responses</li>
 </ol>
 </div>
 <h2 id="goal">Goal<a class="headerlink" href="#goal" title="Permanent link">&para;</a></h2>
-<p>You'll create a working conversational agent that answers questions about invoices and ServiceNow tickets from previous exercises. <strong>Autopilot</strong> will analyze your description, automatically wire up available tools, and generate a system prompt that guides the agent's behavior. By the end, your chatbot-agent will be grounded in real data and documentation, preventing hallucinated answers.</p>
+<p>You'll create a working conversational agent that answers questions about invoices and ServiceNow tickets from previous exercises. <strong>Autopilot</strong> will analyze your description, find the available tools for you to attach, and generate a system prompt that guides the agent's behavior. By the end, your chatbot-agent will be grounded in real data and documentation, preventing hallucinated answers.</p>
 <h2 id="why-autopilot-matters">Why Autopilot Matters<a class="headerlink" href="#why-autopilot-matters" title="Permanent link">&para;</a></h2>
-<p>Configuring an agent from scratch can feel overwhelming. You need to choose the right tools, write clear instructions, and ensure everything works together. <strong>Autopilot</strong> handles the heavy lifting: it reads your natural-language description, scans <strong>Orchestrator</strong> for available tools and context sources, and generates a system prompt that brings it all together. Review the result and adjust — manually or via the Autopilot chat.</p>
+<p>Configuring an agent from scratch can feel overwhelming. You need to choose the right tools, write clear instructions, and ensure everything works together. <strong>Autopilot</strong> handles the heavy lifting: it reads your natural-language description, scans <strong>Orchestrator</strong> for available tools and context sources, and generates a system prompt that brings it all together. Review the result and adjust it, manually or via the Autopilot chat.</p>
 <h2 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
 <h3 id="1-open-studio-web-and-create-a-new-agent">1. Open Studio Web and create a new agent<a class="headerlink" href="#1-open-studio-web-and-create-a-new-agent" title="Permanent link">&para;</a></h3>
 <div class="img-cols img-cols-30">
 <div>
-<p>In <strong>Studio Web</strong>, click the blue <strong>Create New</strong> button in the top-right corner. From the dropdown, select <strong>Agent</strong> to create a new solution.
+<p>In <strong>Studio Web</strong>, click the blue <strong>Create New</strong> button in the top-right corner. In the <strong>Start building</strong> dialog, select <strong>Agent</strong> under <strong>Building Blocks</strong>. This creates a new solution with an agent inside.
   </p>
 </div>
 <div>
-<p><img alt="Studio Web Create New menu with Agent option highlighted" class="screenshot" src="../1-create-agent.images/1-create-new-menu.png" />
+<p><img alt="Start building dialog of Studio Web with the Agent option highlighted" class="screenshot" src="../1-create-agent.images/1-create-new-menu.png" />
   </p>
 </div>
 </div>
@@ -1298,9 +1257,9 @@
   </p>
 </div>
 <div>
-<p>Choose <strong>Conversational</strong> — this type is designed for interactive dialogue where the agent answers user questions via continuous dialogue.</p>
+<p>Choose <strong>Conversational</strong>. This type is designed for interactive dialogue where the agent answers user questions via continuous dialogue.</p>
 <p>In the description field, tell <strong>Autopilot</strong> what your agent should do:</p>
-<p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>This conversational agent that will use available tools from UiPath Orchestrator and context grounding indexes to answer various questions about: Invoice processing documents, ServiceNow incidents and associated Orchestrator Jobs.
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>The conversational agent that will use available tools from UiPath Orchestrator and context grounding indexes to answer various questions about: Invoice processing documents, ServiceNow incidents and associated Orchestrator Jobs.
 </code></pre></div>
   </p>
 </div>
@@ -1318,40 +1277,50 @@
 <li>Identifies context sources (like <strong>Context Grounding indexes</strong>)</li>
 <li>Analyzes your description to decide what's relevant</li>
 </ul>
-<p><img alt="Autopilot analysis in progress, showing successful discovery of tools and context" class="screenshot" src="../1-create-agent.images/3-autopilot-analyzing.png" width="800" /></p>
-<p><strong>Autopilot</strong> displays a list of tools it found in your <strong>Orchestrator</strong>. Review the list carefully. Each tool represents an RPA process, API, or other automation your agent can invoke.</p>
-<p><img alt="List of available tools discovered by Autopilot, with Accept button highlighted" class="screenshot" src="../1-create-agent.images/4-available-tools.png" width="800" /></p>
-<p>Click <strong>Accept</strong> to confirm these tools will be available to your agent. Notice that you can only see tools you have permission to use, based on Orchestrator's role-based access controls (RBAC). When you publish and run this automation, the robot user needs those same permissions — otherwise tool calls will fail.</p>
+<div class="img-cols img-cols-50">
+<div>
+<p><strong>Autopilot</strong> then asks: <strong>Which existing resources should I reuse?</strong> The list shows the tools and context it found in your <strong>Orchestrator</strong>. Review it carefully. Each tool represents an RPA process, API, or other automation your agent can invoke.</p>
+<p>Make sure all six resources are ticked:</p>
+<ul>
+<li><strong>Get Approved Invoices</strong></li>
+<li><strong>Get ServiceNow Incidents</strong></li>
+<li><strong>Get ServiceNow Incident Notes</strong></li>
+<li><strong>Post ServiceNow Incident Note</strong></li>
+<li><strong>Get Orchestrator Jobs</strong></li>
+<li><strong>ServiceNow Incidents Categorization Information</strong>, a <strong>Context Grounding index</strong></li>
+</ul>
+<p>Click <strong>Submit</strong> to attach them to your agent. Anything you leave out stays unconfigured for now.
+  </p>
+</div>
+<div>
+<p><img alt="Autopilot question listing five tools and one Context Grounding index, all ticked, with the Submit button" class="screenshot" src="../1-create-agent.images/4-available-tools.png" />
+  </p>
+</div>
+</div>
+<p>Notice that you can only see tools you have permission to use, based on Orchestrator's role-based access controls (RBAC). When you deploy and run this automation, the robot user needs those same permissions, otherwise tool calls will fail.</p>
 <h3 id="4-review-the-generated-system-prompt">4. Review the generated system prompt<a class="headerlink" href="#4-review-the-generated-system-prompt" title="Permanent link">&para;</a></h3>
 <p><strong>Autopilot</strong> has now created a complete system prompt. This prompt defines:</p>
 <ul>
-<li><strong>Role</strong> — what the agent is (e.g., "You are an invoice and job query specialist")</li>
-<li><strong>Tool Rules</strong> — when and how to use each available tool</li>
-<li><strong>Domain constraints</strong> — what the agent should and shouldn't do</li>
+<li><strong>Role</strong>: what the agent is (e.g., "You are a conversational operations assistant for invoice processing...")</li>
+<li><strong>Scope</strong>: what the agent should and shouldn't do</li>
+<li><strong>Sources and grounding</strong>: which context to use, and what to do when data is missing</li>
+<li><strong>Tools</strong>: when and how to use each available tool</li>
+<li><strong>Conversation behavior</strong>: the steps the agent follows to answer a question</li>
 </ul>
+<p>Your wording will differ from the screenshot, because <strong>Autopilot</strong> writes a new prompt every time.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>The system prompt is the agent's functional guide and job description. A well-written prompt is the difference between helpful and hallucinating.</p>
 </div>
-<p><img alt="System prompt editor on the left, Autopilot Preview on the right showing the generated prompt" class="screenshot" src="../1-create-agent.images/5-review-system-prompt-W.png" width="900" /></p>
-<div class="img-cols img-cols-50">
-<div>
-<p>If the prompt looks good, click <strong>Accept</strong> to confirm. </p>
-<p>You will be able to edit it later.
-  </p>
-</div>
-<div>
-<p><img alt="Final confirmation dialog with agent behavior guidelines" class="screenshot" src="../1-create-agent.images/6-confirm-behavior.png" />
-  </p>
-</div>
-</div>
+<p><img alt="System prompt editor showing the generated prompt with the attached tools and context highlighted in green" class="screenshot" src="../1-create-agent.images/5-review-system-prompt-W.png" width="900" /></p>
+<p>The green labels are the tools and context you attached. If the prompt looks good, keep it as it is. You will be able to edit it later.</p>
 <h3 id="5-add-context-grounding-indexes">5. Add Context Grounding indexes<a class="headerlink" href="#5-add-context-grounding-indexes" title="Permanent link">&para;</a></h3>
-<p>Just to make it complete, let's add data from some existing indexes. With context, conversational agents will be able to cite sources, which is very useful for a chatbot automation reading long complex documents.</p>
+<p>Just to make it complete, let's add data from one more existing index. With context, conversational agents will be able to cite sources, which is very useful for a chatbot automation reading long complex documents.</p>
 <p>On the <strong>agent canvas</strong> click the <strong>+</strong> icon under <strong>Context</strong> on the Agent node to add a knowledge source.</p>
 <p><img alt="Agent canvas showing Context connection point with the add button highlighted" class="screenshot" src="../1-create-agent.images/7-add-context.png" width="800" /></p>
 <p>A right-side panel opens showing available context sources. Search for "security" to find the <strong>UiPath Security data</strong> index containing very comprehensive documentation about UiPath platform. A few topics you could inquire about will include: <strong>data encryption, role based access controls, agentic security, data residency</strong>.</p>
 <ul>
-<li>Download the source file if you want to keep it: <a href="../../assets/UiPath%20Security%20Whitepaper.pdf">UiPath Security Whitepaper.pdf</a></li>
+<li>Download the main source file if you want to keep it: <a href="../../assets/UiPath%20Agentic%20Security%20Handbook.pdf">UiPath Agentic Security Handbook.pdf</a></li>
 <li>Explore more interesting whitepapers and learn about UiPath platform security in <a href="https://trust.uipath.com/">UiPath Trust Portal</a> and <a href="https://www.uipath.com/legal/trust-and-security/security">UiPath Security page</a></li>
 </ul>
 <h3 id="6-configure-how-the-agent-retrieves-from-the-index">6. Configure how the agent retrieves from the index<a class="headerlink" href="#6-configure-how-the-agent-retrieves-from-the-index" title="Permanent link">&para;</a></h3>
@@ -1359,7 +1328,10 @@
 <div>
 <p>After selecting the index, a configuration form appears. </p>
 <p>These settings control how the agent searches and retrieves information. </p>
-<p>Use simple semantic search. You can increase the relevance threshold to 0.3–0.5 to narrow down results — useful for large documents like this one.</p>
+<p>Paste this text into the <strong>Description</strong> field, so the agent knows when to use this index:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>UiPath Security data containing information about UiPath platform architecture and features
+</code></pre></div>
+<p>Use simple semantic search. You can increase the relevance threshold to 0.3–0.5 to narrow down results, which is useful for large documents like this one.</p>
 <p>Your agent is now fully configured.
   </p>
 </div>
@@ -1373,7 +1345,7 @@
 <p><img alt="Complete agent configuration showing context and tools connected to the central Agent node" class="screenshot" src="../1-create-agent.images/9-complete-agent-W.png" width="900" /></p>
 <div class="img-cols img-cols-50">
 <div>
-<p>Don't forget to give it a meaningful name, as usually:
+<p>Don't forget to give the solution and the agent meaningful names, as usual. For example, <strong>Billing Assistant</strong> and <strong>Conversational Agent</strong>:
   </p>
 </div>
 <div>
@@ -1481,7 +1453,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/extra.js"></script>
       

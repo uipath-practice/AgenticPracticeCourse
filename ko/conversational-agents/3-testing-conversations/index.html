@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -63,7 +63,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -130,7 +130,12 @@
     
     
     
-      <div class="md-header__option">
+      
+<a href="https://tpenlabs.uipath.host/wtf-portal" class="md-header__button md-icon" title="My courses and catalog" aria-label="My courses and catalog (opens in a new window)" target="_blank" rel="noopener noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></svg>
+</a>
+
+<div class="md-header__option">
   <div class="md-select">
     
     <button class="md-header__button md-icon" aria-label="언어설정">
@@ -314,25 +319,6 @@
     
   
   다음 단계
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://uipath-practice.github.io/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Catalog
 
       </a>
     </li>
@@ -1126,7 +1112,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. 에이전트 평가하기
+        6. 나머지 프롬프트 시도하기
       
     </span>
   </a>
@@ -1137,7 +1123,18 @@
   <a href="#7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7. 실서비스로 내보내기
+        7. 에이전트 평가하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 실서비스로 내보내기
       
     </span>
   </a>
@@ -1220,33 +1217,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://uipath-practice.github.io/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1270,7 +1240,7 @@
 <ol>
 <li>디버그 모드에서 에이전트를 실행하고 여러 각도에서 테스트하기</li>
 <li>각 응답 평가하기 — 에이전트가 올바른 도구를 사용했는지, 출처를 인용했는지, 쓰기 작업이 실제로 반영되었는지 확인하기</li>
-<li>평가 옵션을 이해하고 에이전트를 실서비스로 게시하기</li>
+<li>평가 옵션을 이해하고 에이전트를 실서비스로 배포하기</li>
 </ol>
 </div>
 <h2 id="_2">목표<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
@@ -1289,12 +1259,12 @@
 <h3 id="1">1. 채팅 세션 시작하기<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
 <p><strong>Debug</strong>(디버그)를 클릭해 디버그 구성 대화 상자를 엽니다. <strong>Context</strong>와 <strong>Processes</strong> 아래에 나열된 리소스를 검토하세요 — 세션 동안 에이전트가 접근할 수 있는 대상입니다.</p>
 <p><img alt="선택된 컨텍스트 소스와 프로세스 도구를 보여 주는 디버그 구성" class="screenshot" src="../../../conversational-agents/3-testing-conversations.images/1-debug-configuration-W.png" width="900" /></p>
-<p>테스트하려는 도구와 컨텍스트 소스가 모두 체크되어 있는지 확인한 다음 <strong>Save &amp; Debug</strong>를 클릭합니다.</p>
+<p>테스트하려는 모든 도구와 컨텍스트 소스의 <strong>Debug using</strong> 항목에 값이 있는지 확인한 다음 <strong>Save &amp; Debug</strong>를 클릭합니다.</p>
 <h3 id="2">2. 채팅 인터페이스 확인하기<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
 <p>시작 프롬프트 칩이 준비된 채로 채팅 화면이 로드됩니다.</p>
 <div class="img-cols img-cols-30">
 <div>
-<p>칩 중 하나를 클릭하거나 직접 메시지를 입력하세요. 에이전트는 항상 짧은 표시 텍스트가 아니라 전체 실제 프롬프트를 받습니다.
+<p>칩 중 하나를 클릭하거나 직접 메시지를 입력하세요. 에이전트에 칩이 없나요? 이 페이지의 프롬프트를 복사해 채팅에 붙여넣으세요. 에이전트는 항상 짧은 표시 텍스트가 아니라 전체 실제 프롬프트를 받습니다.
   </p>
 </div>
 <div>
@@ -1323,10 +1293,10 @@
 <p><strong>How many things break recently?</strong>(최근에 뭐가 얼마나 고장 났나요?)를 클릭하세요. 실제 프롬프트는 다음과 같습니다.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>In the last 7 days, what were top 5 support incidents, who was the assignee?
 </code></pre></div>
-<p>에이전트가 <code>in_TicketAgeDays: 7</code>로 <strong>Get ServiceNow Incidents</strong>를 호출해 최근 티켓 목록을 받고, 이를 분석해 상위 다섯 건으로 응답합니다.</p>
+<p>에이전트가 <code>in_TicketAgeDays: 7</code>로 <strong>Get ServiceNow Incidents</strong>를 호출해 최근 티켓 목록을 받습니다. 그런 다음 이를 분석해 상위 다섯 건으로 응답합니다.</p>
 <p><img alt="번호, 날짜, 카테고리와 함께 상위 5개 티켓을 보여 주는 ServiceNow 인시던트 결과" class="screenshot" src="../../../conversational-agents/3-testing-conversations.images/5-incidents-query-result-W.png" width="900" /></p>
 <p>첫 결과에 담당자 정보가 없을 때 에이전트가 데이터를 지어내지 않고 그 사실을 짚고 넘어간다는 점에 주목하세요. 좋은 신호입니다.</p>
-<p>이제 조금 더 까다로운 것을 해 봅시다. 다음을 입력하세요.</p>
+<p>이제 조금 더 까다로운 것을 해 봅시다. 다음을 채팅에 붙여넣으세요.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Add an internal note to first ticket, say "This is critical to address it with highest priority! Fix it asap!". Validate that the note is added because it's important!
 </code></pre></div>
 <p>에이전트가 <strong>Post ServiceNow Incident Note</strong>를 호출한 뒤, 곧바로 <strong>Get ServiceNow Incident Notes</strong>를 실행해 변경 사항을 검증합니다.</p>
@@ -1343,11 +1313,24 @@
 </div>
 </div>
 <h3 id="5">5. 컨텍스트 그라운딩 테스트<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
-<p>마지막으로 <strong>Is UiPath platform Secure?</strong>(UiPath 플랫폼은 안전한가요?)를 클릭하세요. 실제 프롬프트는 AI 안전 기능에 대해 구체적으로 묻습니다.</p>
+<p>다음으로 <strong>Is UiPath platform Secure?</strong>(UiPath 플랫폼은 안전한가요?)를 클릭하세요. 실제 프롬프트는 AI 안전 기능에 대해 구체적으로 묻습니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>What are the top features of UiPath platform when it comes to AI safety?
+</code></pre></div>
 <p>에이전트가 <strong>UiPath Security data</strong> 컨텍스트 소스를 검색해 구조화된 답변을 돌려줍니다. 인용 마커(<code>1</code>)를 클릭해 출처를 확인하세요.</p>
 <p><img alt="문서 이름과 페이지 번호가 담긴 인용 팝오버가 표시된 보안 질문 응답" class="screenshot" src="../../../conversational-agents/3-testing-conversations.images/8-security-context-citation-W.png" width="900" /></p>
 <p>인용은 그라운딩된 지식 베이스의 정확한 페이지로 연결됩니다. 클릭할 때마다 원본 문서/파일로 이동합니다. 인용이 없는 답변 — 또는 엉뚱한 문서를 가리키는 인용 — 은 컨텍스트 소스를 다시 손봐야 한다는 신호입니다.</p>
-<h3 id="6">6. 에이전트 평가하기<a class="headerlink" href="#6" title="Permanent link">&para;</a></h3>
+<h3 id="6">6. 나머지 프롬프트 시도하기<a class="headerlink" href="#6" title="Permanent link">&para;</a></h3>
+<p>시작 프롬프트가 세 개 남았습니다. 칩을 클릭하거나 실제 프롬프트를 채팅에 붙여넣으세요.</p>
+<p><strong>Who is our largest supplier?</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Which country and company was the leader in invoice total amount?
+</code></pre></div>
+<p><strong>Let's make a mess!</strong> 이 프롬프트는 ServiceNow 인시던트에 실제 노트를 추가합니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Add a note "Hello World!" to a random incident. Make sure the note is there.
+</code></pre></div>
+<p><strong>Was Orchestrator busy?</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>How many jobs did Orchestrator run during last 7 days? analyze key patterns.
+</code></pre></div>
+<h3 id="7">7. 에이전트 평가하기<a class="headerlink" href="#7" title="Permanent link">&para;</a></h3>
 <p>에이전트를 프로덕션으로 보내기 전에 두 가지 방식으로 테스트할 수 있습니다.</p>
 <p><strong>Debug Chat</strong></p>
 <ul>
@@ -1362,9 +1345,9 @@
 <li>두 유형 모두 궤적 기반(trajectory-based) 평가기와 기대 응답(expected-response) 평가기를 지원합니다. 여러 동급 모델 간 벤치마크도 가능합니다.</li>
 <li><strong>Autopilot</strong>으로 자연어 설명만 가지고 평가 세트를 자동 생성할 수 있습니다.</li>
 </ul>
-<h3 id="7">7. 실서비스로 내보내기<a class="headerlink" href="#7" title="Permanent link">&para;</a></h3>
-<p>다른 UiPath 솔루션과 마찬가지로 에이전트도 게시하고 폴더에 배포해야 합니다.</p>
-<p>사본이 너무 많아지는 것을 피하려면, 모두를 위해 Conversational Agent 폴더에 게시해 둔 이 에이전트를 사용해도 됩니다: <a href="https://cloud.uipath.com/tpenlabs/AgenticPractice/autopilotforeveryone_/conversational-agents/?agentId=418563&amp;mode=embedded">직접 링크</a>. 에이전트는 Deployed Agents 목록에 나타나며 통계와 사용 데이터를 모니터링할 수 있습니다. 사용자가 보낸 피드백도 여기에 쌓입니다.</p>
+<h3 id="8">8. 실서비스로 내보내기<a class="headerlink" href="#8" title="Permanent link">&para;</a></h3>
+<p>다른 UiPath 솔루션과 마찬가지로 에이전트도 폴더에 배포해야 합니다.</p>
+<p>사본이 너무 많아지는 것을 피하려면, 모두를 위해 <strong>Conversational Agents</strong> 폴더에 배포해 둔 이 에이전트를 사용해도 됩니다: <a href="https://cloud.uipath.com/tpenlabs/AgenticPracticeCourse/autopilotforeveryone_/conversational-agents/?agentId=163239&amp;mode=embedded">직접 링크</a>. 에이전트는 Deployed Agents 목록에 나타나며 통계와 사용 데이터를 모니터링할 수 있습니다. 사용자가 보낸 피드백도 여기에 쌓입니다.</p>
 <p><img alt="에이전트 대시보드" class="screenshot" src="../../../conversational-agents/3-testing-conversations.images/9-agent-dashboard-W.png" /></p>
 <p>옵저버빌리티 대시보드는 에이전트의 성능을 상세히 들여다볼 수 있게 해 줍니다. 예를 들면 다음과 같습니다.</p>
 <ul>
@@ -1377,7 +1360,7 @@
   <summary>대화형 에이전트를 여러분의 애플리케이션에 임베드할 수도 있습니다!</summary>
   <div class="iframe-container">
     <iframe 
-        data-src="https://cloud.uipath.com/tpenlabs/AgenticPractice/autopilotforeveryone_/conversational-agents/?agentId=418563&mode=embedded" 
+        data-src="https://cloud.uipath.com/tpenlabs/AgenticPracticeCourse/autopilotforeveryone_/conversational-agents/?agentId=163239&mode=embedded" 
         src="about:blank"
         width="100%" 
         height="500" 
@@ -1387,7 +1370,7 @@
   </div>
 </details>
 
-<p>UiPath 대화형 에이전트는 곧 음성과 IVR 기능, 클라이언트 사이드 도구 지원, WhatsApp 통합을 갖추게 됩니다. 하지만 이 실습은 여기서 완료입니다! 요약 페이지로 이동해 무엇을 만들었는지 확인해 보세요.</p>
+<p>UiPath 대화형 에이전트는 전화를 걸고 받을 수도 있으며(음성 기능은 프리뷰 단계), Microsoft Teams와 Slack에서도 사용할 수 있습니다. 하지만 이 실습은 여기서 완료입니다! 요약 페이지로 이동해 무엇을 만들었는지 확인해 보세요.</p>
 
 
 
@@ -1486,7 +1469,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/extra.js"></script>
       

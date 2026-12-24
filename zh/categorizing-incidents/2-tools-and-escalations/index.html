@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -63,7 +63,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -130,7 +130,12 @@
     
     
     
-      <div class="md-header__option">
+      
+<a href="https://tpenlabs.uipath.host/wtf-portal" class="md-header__button md-icon" title="My courses and catalog" aria-label="My courses and catalog (opens in a new window)" target="_blank" rel="noopener noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></svg>
+</a>
+
+<div class="md-header__option">
   <div class="md-select">
     
     <button class="md-header__button md-icon" aria-label="选择当前语言">
@@ -314,25 +319,6 @@
     
   
   后续步骤
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://uipath-practice.github.io/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Catalog
 
       </a>
     </li>
@@ -1198,33 +1184,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://uipath-practice.github.io/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1277,7 +1236,7 @@
 <div class="img-cols img-cols-50">
 <div>
 <p>我们还需要指定这个工具使用哪个 ServiceNow <strong>Connection</strong>（连接）。Integration Service 连接是一份已保存、已授权的身份验证配置，让 UiPath 平台中的各项服务能够安全地连接第三方应用。</p>
-<p>从 <strong>ServiceNow Incidents</strong> 文件夹中选择共享的 ServiceNow 连接。
+<p>从 <strong>ServiceNow Incidents</strong> 文件夹中选择 <strong>Shared ServiceNow Connection</strong>。
   </p>
 </div>
 <div>
@@ -1286,7 +1245,7 @@
 </div>
 </div>
 <h3 id="2-servicenow">2. 添加工具：更新 ServiceNow 事件<a class="headerlink" href="#2-servicenow" title="Permanent link">&para;</a></h3>
-<p>用同样的方式添加 <strong>UpdateServiceNowIncident</strong> 工具。注意，这是一个现成的 RPA 流程，应该已经发布到 Orchestrator 的 "<strong>ServiceNow Incidents</strong>" 文件夹中。分类完成后，智能体会用这个工具更新 ServiceNow 事件。</p>
+<p>用同样的方式添加 <strong>UpdateServiceNowIncident</strong> 工具。注意，这是一个现成的 RPA 流程，应该已经部署到 Orchestrator 的 "<strong>ServiceNow Incidents</strong>" 文件夹中。分类完成后，智能体会用这个工具更新 ServiceNow 事件。</p>
 <div class="img-cols img-cols-50">
 <div>
 <p>按如下方式配置它的参数描述：</p>
@@ -1296,7 +1255,7 @@
 </code></pre></div></p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="hll"><span class="nt">IncidentID</span>
 </span></code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>The ID of the ServiceNow incident — do not use the Incident Number
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>The ID of the ServiceNow incident, do not use the Incident Number
 </code></pre></div></p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="hll"><span class="nt">Category</span>
 </span></code></pre></div>
@@ -1319,17 +1278,17 @@
 </div>
 <h3 id="3">3. 更新系统提示词和用户提示词<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
 <p>现在来简化智能体的输入参数。有了刚添加的工具，智能体可以直接从 ServiceNow 获取事件详情，你不再需要把描述作为参数传入。把输入参数改为只接收 Incident Number：</p>
-<div class="img-cols img-cols-30">
+<div class="img-cols img-cols-50">
 <div>
-<p>Name（名称）：
+<p>在 <strong>Data Manager</strong> 中，删除现有的两个输入，然后添加下面这个。把类型设为 <strong>Text (String)</strong>，并勾选 <strong>Required</strong>。
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="hll"><span class="nt">IncidentNumber</span>
 </span></code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ServiceNow Incident Number
+</code></pre></div>
   </p>
 </div>
 <div>
-<p>Description（描述）：
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ServiceNow Incident Number
-</code></pre></div>
+<p><img alt="Data Manager 中唯一的输入参数 IncidentNumber" class="screenshot" src="../../../categorizing-incidents/2-tools-and-escalations.images/4-incident-number-input.png" />
   </p>
 </div>
 </div>
@@ -1374,7 +1333,7 @@
 <a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>
 <a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="w"> </span>   - Determine the Incident Category and Subcategory based on Description and Short Description from Categorization Information Context.
 <a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="w"> </span>   - Context contains table with only possible Category-Subcategory pairs. Do not mix Category-Subcategory pairs if specific pair is not present in the context. Do not generate new categories if they are not present in the context.
-<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="w"> </span>   - Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category..
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="w"> </span>   - Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category.
 <a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a><span class="w"> </span>   - Once categories have been established, determine the on-duty Assignee email address who handles this type of requests by calling Assignee Lookup automation.
 <a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>
 <a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a><span class="gi">+- If Category, Subcategory and Assignee have been successfully established, update the ticket by running UpdateServiceNowIncident tool.</span>
@@ -1401,7 +1360,7 @@
 <a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>
 <a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="k">-</span><span class="w"> </span>Determine the Incident Category and Subcategory based on Description and Short Description from Categorization Information Context.
 <a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="k">-</span><span class="w"> </span>Context contains table with only possible Category-Subcategory pairs. Do not mix Category-Subcategory pairs if specific pair is not present in the context. Do not generate new categories if they are not present in the context.
-<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="k">-</span><span class="w"> </span>Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category..
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="k">-</span><span class="w"> </span>Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category.
 <a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="k">-</span><span class="w"> </span>Once categories have been established, determine the on-duty Assignee email address who handles this type of requests by calling Assignee Lookup automation.
 <a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>
 <a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a><span class="hll"><span class="k">-</span><span class="w"> </span>If Category, Subcategory and Assignee have been successfully established, update the ticket by running UpdateServiceNowIncident tool.
@@ -1416,7 +1375,7 @@
 <a id="__codelineno-13-25" name="__codelineno-13-25" href="#__codelineno-13-25"></a><span class="k">-</span><span class="w"> </span>Reasoning for your decisions
 </code></pre></div>
 <p>到这里，我们已经给智能体配齐了必要的指令、相关工具和用于分析的上下文。是时候拿几条 ServiceNow 事件试一试了！</p>
-<p>打开 <strong><a href="https://cloud.uipath.com/tpenlabs/apps_/default/run/production/ef96660c-6e95-4f8f-b8b6-b1c42f06edf1/80928442-e08c-4123-8b34-68577ed98704/ID771c3646cad34360806fde5bc13a47a3?el=VB&amp;uts=true">Ticket Management App</a></strong>（工单管理应用），把 Tag 更新为你的名字，应用就会显示最近 2 天内用这个 Tag 生成的所有工单（如果有的话）。如果没有新工单，尽管生成几条——但在点击 "Generate" 之前，别忘了先把 Tag 设为你的名字。</p>
+<p>打开 <strong><a href="https://cloud.uipath.com/tpenlabs/apps_/default/run/production/b0183de0-f112-48fa-9e86-2bf1024445da/fad27e6c-fe43-40fd-bc2e-54b6d32f79ed/ID5c25dc707b01453bba9b59f7df2da61b?el=VB&amp;uts=true">Ticket Management App</a></strong>（工单管理应用），把 Tag 更新为你的名字，应用就会显示最近 2 天内用这个 Tag 生成的所有工单（如果有的话）。如果没有新工单，就生成几条，但在点击 "Generate" 之前，别忘了先把 Tag 设为你的名字。</p>
 <p><img alt="在 Ticket Management App 中生成事件" class="screenshot" src="../../../categorizing-incidents/2-tools-and-escalations.images/4-generate-incidents-W.png" width="900" /></p>
 <p>你可以把第一个列表 <strong>Ticket Number</strong> 列中的 <strong>Incident Number</strong> 作为智能体的输入。处理完成后，已分类的事件会移到下方列表，方便你验证结果。</p>
 <p><img alt="智能体测试输出，显示所有工具均被调用" class="screenshot" src="../../../categorizing-incidents/2-tools-and-escalations.images/5-agent-test-output-W.png" width="900" /></p>
@@ -1471,11 +1430,10 @@
 <a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a># If Category, Subcategory and Assignee have been successfully established, update the ticket by running UpdateServiceNowIncident tool.
 <a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>
 <a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a><span class="gd">-# If Category, Subcategory or Assignee can not be established, do nothing.</span>
-<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a><span class="gi">+# If Category, Subcategory or Assignee can not be established, use the Escalation.</span>
-<a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a>
-<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a><span class="gi">+# If Category and Subcategory have been selected by the user as part of escalation, look up Assignee based on selected Category and Subcategory, and then update ticket. Only use email addresses retrieved from the lookup tool, do not generate email addresses.</span>
-<a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a>
-<a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a># Summarize the actions taken.
+<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a>
+<a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a><span class="gi">+# If Category and Subcategory have been selected by the user as part of escalation, look up Assignee based on selected Category and Subcategory, and then update ticket. Only use email addresses retrieved from the lookup tool, do not generate email addresses.</span>
+<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a>
+<a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a># Summarize the actions taken.
 </code></pre></div></p>
 </details>
 <p><div class="highlight"><span class="filename">带升级处理的 System Prompt：</span><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>You are a ServiceNow Incidents categorization agent, an AI assistant tasked with managing newly created ServiceNow incidents. Your primary responsibility is to analyze incident details and determine the correct Category, Subcategory, and Assignee email address for each incident.
@@ -1618,7 +1576,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/extra.js"></script>
       

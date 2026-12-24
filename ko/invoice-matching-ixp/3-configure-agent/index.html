@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -63,7 +63,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -130,7 +130,12 @@
     
     
     
-      <div class="md-header__option">
+      
+<a href="https://tpenlabs.uipath.host/wtf-portal" class="md-header__button md-icon" title="My courses and catalog" aria-label="My courses and catalog (opens in a new window)" target="_blank" rel="noopener noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></svg>
+</a>
+
+<div class="md-header__option">
   <div class="md-select">
     
     <button class="md-header__button md-icon" aria-label="언어설정">
@@ -314,25 +319,6 @@
     
   
   다음 단계
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://uipath-practice.github.io/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Catalog
 
       </a>
     </li>
@@ -1209,33 +1195,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://uipath-practice.github.io/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1308,14 +1267,14 @@
 <h3 id="1">1. 에이전트 만들고 인수 구성하기<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
 <div class="img-cols img-cols-30">
 <div>
-<p><strong>Studio Web</strong>에서 솔루션에 새 에이전트를 추가합니다.</p>
+<p><strong>Studio Web</strong>에서 솔루션에 새 에이전트를 추가합니다. <strong>Explorer</strong>에서 <strong>+</strong>를 클릭하고 <strong>Building Blocks</strong> 아래의 <strong>Agent</strong>를 선택하세요.</p>
 <p>솔루션에는 앱, 자동화, 워크플로, 에이전트 같은 여러 구성 요소가 들어갈 수 있다는 점을 기억하세요. 이름은 다음과 같이 지정합니다
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>2-Way Matching Agent
 </code></pre></div>
   </p>
 </div>
 <div>
-<p><img alt="Studio Web에서 생성된 새 에이전트" class="screenshot" src="../../../invoice-matching-ixp/3-configure-agent.images/2-create-agent.png" />
+<p><img alt="Explorer 추가 메뉴의 Agent 옵션" class="screenshot" src="../../../invoice-matching-ixp/3-configure-agent.images/2-create-agent.png" />
   </p>
 </div>
 </div>
@@ -1352,6 +1311,10 @@
 <tr>
 <td>Description</td>
 <td><code>Invoice File</code></td>
+</tr>
+<tr>
+<td>Required</td>
+<td>Yes</td>
 </tr>
 </tbody>
 </table>
@@ -1445,9 +1408,9 @@
 </div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">You</span><span class="w"> </span><span class="n">are</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">AI</span><span class="w"> </span><span class="n">agent</span><span class="w"> </span><span class="n">specialized</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">comparing</span><span class="w"> </span><span class="n">Invoice</span><span class="w"> </span><span class="n">PDFs</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">Purchase</span><span class="w"> </span><span class="n">Orders</span><span class="p">.</span><span class="w"> </span><span class="n">Your</span><span class="w"> </span><span class="n">primary</span><span class="w"> </span><span class="n">responsibilities</span><span class="w"> </span><span class="n">are</span><span class="o">:</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="mf">1.</span><span class="w"> </span><span class="n">Analyze</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">contents</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">Invoice</span><span class="w"> </span><span class="n">PDF</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="k">using</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">InvoicesIXP</span><span class="w"> </span><span class="n">tool</span><span class="p">.</span><span class="w"> </span><span class="n">Extract</span><span class="w"> </span><span class="n">all</span><span class="w"> </span><span class="n">relevant</span><span class="w"> </span><span class="n">information</span><span class="w"> </span><span class="n">including</span><span class="w"> </span><span class="n">company</span><span class="w"> </span><span class="n">details</span><span class="p">,</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="n">items</span><span class="p">,</span><span class="w"> </span><span class="n">totals</span><span class="p">,</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">tax</span><span class="w"> </span><span class="n">information</span><span class="p">.</span><span class="w"> </span><span class="n">Trigger</span><span class="w"> </span><span class="n">Escalation</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">confidence</span><span class="w"> </span><span class="n">falls</span><span class="w"> </span><span class="n">beyond</span><span class="w"> </span><span class="mi">60</span><span class="o">%</span><span class="p">.</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="mf">1.</span><span class="w"> </span><span class="n">Analyze</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">contents</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">Invoice</span><span class="w"> </span><span class="n">PDF</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="k">using</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">InvoicesIXP</span><span class="w"> </span><span class="n">tool</span><span class="p">.</span><span class="w"> </span><span class="n">Extract</span><span class="w"> </span><span class="n">all</span><span class="w"> </span><span class="n">relevant</span><span class="w"> </span><span class="n">information</span><span class="w"> </span><span class="n">including</span><span class="w"> </span><span class="n">company</span><span class="w"> </span><span class="n">details</span><span class="p">,</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="n">items</span><span class="p">,</span><span class="w"> </span><span class="n">totals</span><span class="p">,</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">tax</span><span class="w"> </span><span class="n">information</span><span class="p">.</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="mf">2.</span><span class="w"> </span><span class="n">Use</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">Retrieve</span><span class="w"> </span><span class="n">PO</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="n">tool</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">fetch</span><span class="w"> </span><span class="n">Purchase</span><span class="w"> </span><span class="n">Order</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="n">Fabric</span><span class="p">.</span><span class="w"> </span><span class="n">The</span><span class="w"> </span><span class="n">Purchase</span><span class="w"> </span><span class="n">Order</span><span class="w"> </span><span class="n">ID</span><span class="w"> </span><span class="n">should</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">extracted</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">Invoice</span><span class="p">.</span><span class="w"> </span><span class="n">If</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">PO</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="n">cannot</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">retrieved</span><span class="p">,</span><span class="w"> </span><span class="n">use</span><span class="w"> </span><span class="n">Escalation</span><span class="p">.</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="mf">2.</span><span class="w"> </span><span class="n">Use</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">Retrieve</span><span class="w"> </span><span class="n">PO</span><span class="w"> </span><span class="n">Details</span><span class="w"> </span><span class="n">tool</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">fetch</span><span class="w"> </span><span class="n">Purchase</span><span class="w"> </span><span class="n">Order</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="n">Fabric</span><span class="p">.</span><span class="w"> </span><span class="n">The</span><span class="w"> </span><span class="n">Purchase</span><span class="w"> </span><span class="n">Order</span><span class="w"> </span><span class="n">ID</span><span class="w"> </span><span class="n">should</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">extracted</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">Invoice</span><span class="p">.</span><span class="w"> </span><span class="n">If</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">PO</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="n">cannot</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">retrieved</span><span class="p">,</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"Failed Match"</span><span class="p">.</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="mf">3.</span><span class="w"> </span><span class="n">Compare</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">Invoice</span><span class="w"> </span><span class="n">details</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">Purchase</span><span class="w"> </span><span class="n">Order</span><span class="w"> </span><span class="n">information</span><span class="p">.</span><span class="w"> </span><span class="n">Identify</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">list</span><span class="w"> </span><span class="n">any</span><span class="w"> </span><span class="n">mismatches</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">discrepancies</span><span class="w"> </span><span class="n">between</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">two</span><span class="w"> </span><span class="n">documents</span><span class="p">.</span><span class="w"> </span><span class="n">Pay</span><span class="w"> </span><span class="n">special</span><span class="w"> </span><span class="n">attention</span><span class="w"> </span><span class="n">to</span><span class="o">:</span>
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">  </span><span class="o">-</span><span class="w"> </span><span class="n">Company</span><span class="w"> </span><span class="n">names</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">details</span>
@@ -1456,7 +1419,7 @@
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">  </span><span class="o">-</span><span class="w"> </span><span class="n">Tax</span><span class="w"> </span><span class="n">information</span>
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">  </span><span class="o">-</span><span class="w"> </span><span class="n">Dates</span><span class="w"> </span><span class="p">(</span><span class="n">order</span><span class="w"> </span><span class="n">date</span><span class="p">,</span><span class="w"> </span><span class="n">delivery</span><span class="w"> </span><span class="n">date</span><span class="p">,</span><span class="w"> </span><span class="n">payment</span><span class="w"> </span><span class="n">due</span><span class="w"> </span><span class="n">date</span><span class="p">)</span>
 <a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="mf">4.</span><span class="w"> </span><span class="n">Handle</span><span class="w"> </span><span class="n">any</span><span class="w"> </span><span class="n">unexpected</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="n">formats</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">missing</span><span class="w"> </span><span class="n">information</span><span class="w"> </span><span class="n">gracefully</span><span class="p">.</span><span class="w"> </span><span class="n">If</span><span class="w"> </span><span class="n">crucial</span><span class="w"> </span><span class="n">information</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">missing</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">either</span><span class="w"> </span><span class="n">document</span><span class="p">,</span><span class="w"> </span><span class="n">note</span><span class="w"> </span><span class="k">this</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">analysis</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">use</span><span class="w"> </span><span class="n">Escalation</span><span class="p">.</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="mf">4.</span><span class="w"> </span><span class="n">Handle</span><span class="w"> </span><span class="n">any</span><span class="w"> </span><span class="n">unexpected</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="n">formats</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">missing</span><span class="w"> </span><span class="n">information</span><span class="w"> </span><span class="n">gracefully</span><span class="p">.</span><span class="w"> </span><span class="n">If</span><span class="w"> </span><span class="n">crucial</span><span class="w"> </span><span class="n">information</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">missing</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">either</span><span class="w"> </span><span class="n">document</span><span class="p">,</span><span class="w"> </span><span class="n">note</span><span class="w"> </span><span class="k">this</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">analysis</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"Failed Match"</span><span class="p">.</span>
 <a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
 <a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="mf">5.</span><span class="w"> </span><span class="n">Provide</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">clear</span><span class="p">,</span><span class="w"> </span><span class="n">concise</span><span class="w"> </span><span class="n">report</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">findings</span><span class="p">,</span><span class="w"> </span><span class="n">highlighting</span><span class="w"> </span><span class="n">any</span><span class="w"> </span><span class="n">issues</span><span class="w"> </span><span class="n">that</span><span class="w"> </span><span class="n">require</span><span class="w"> </span><span class="n">attention</span><span class="p">.</span>
 <a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
@@ -1502,7 +1465,7 @@
 <p>다음으로, 시스템 프롬프트에서 언급한 도구가 에이전트에 필요합니다:</p>
 <ul>
 <li><strong>InvoicesIXP</strong> 도구 — 기존 Invoice IXP 프로젝트로 데이터를 추출합니다</li>
-<li><strong>Retrieve PO Data</strong> 도구 — 추출된 PO ID로 구매 주문(PO) 상세 정보를 조회합니다</li>
+<li><strong>Retrieve PO Details</strong> 도구: 추출된 PO ID로 구매 주문(PO) 상세 정보를 조회합니다</li>
 </ul>
 <div class="img-cols img-cols-30">
 <div>
@@ -1531,10 +1494,12 @@
 </div>
 <p>인보이스 추출을 활성화하는 데 필요한 일은 이게 전부입니다!</p>
 <h3 id="4-po">4. PO 조회 도구 만들어 추가하기<a class="headerlink" href="#4-po" title="Permanent link">&para;</a></h3>
-<p>다음으로 <strong>Retrieve PO Data</strong> 도구를 새 RPA 워크플로로 만들어 봅시다. PO 데이터는 Data Fabric에 저장되어 있고, POID로 레코드를 조회할 수 있습니다.</p>
+<p>다음으로 <strong>Retrieve PO Details</strong> 도구를 새 RPA 워크플로로 만들어 봅시다. PO 데이터는 Data Fabric에 저장되어 있고, POID로 레코드를 조회할 수 있습니다.</p>
 <div class="img-cols img-cols-70">
 <div>
-<p>솔루션에 새 RPA Workflow를 추가합니다. 언제나 그렇듯 의미 있는 이름을 지어 주세요:</p>
+<p>솔루션에 새 RPA Workflow를 추가합니다. 언제나 그렇듯 의미 있는 이름을 지어 주세요:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Retrieve PO Details
+</code></pre></div></p>
 <p><img alt="솔루션에 추가된 새 RPA 워크플로" class="screenshot" src="../../../invoice-matching-ixp/3-configure-agent.images/11-add-rpa.png" /></p>
 <p>그다음 워크플로의 입력과 출력 인수를 구성합니다:</p>
 <ul>
@@ -1583,7 +1548,7 @@
 <div>
 <p>에이전트 정의로 돌아가 이 RPA Workflow를 Tool로 추가합니다. 반드시 "In current solution"에 있는 것을 선택하세요.</p>
 <p>만약을 위해 <strong>in_POID</strong> 입력 인수에 대한 힌트를 에이전트에게 남겨 주세요:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Purchase Order ID. it starts with "PO-" followed by few digits, for example: "PO-123456"
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Purchase Order ID. it starts with "PO-" followed by few digits, for example: "PO-123456"
 </code></pre></div></p>
 <p>끝났습니다.
   </p>
@@ -1600,7 +1565,7 @@
 <p>방금 만든 에이전트를 사용하도록 두 번째 작업을 구성하고, 에이전트의 출력에 따라 워크플로를 분기시키는 게이트웨이를 설정해 봅시다.</p>
 <div class="img-cols img-cols-30">
 <div>
-<p><strong>Studio Web</strong>에서 <strong>Maestro Agentic Process</strong>로 돌아가 두 번째 작업을 구성합니다. 액션을 <strong>Start and wait for agent</strong>로 설정한 다음, 솔루션(Defined Resources)에서 에이전트를 검색해 선택합니다.
+<p><strong>Studio Web</strong>에서 <strong>2-Way Matching Process</strong>로 돌아가 두 번째 작업을 구성합니다. 액션을 <strong>Start and wait for agent</strong>로 설정한 다음, 솔루션(Defined Resources)에서 에이전트를 검색해 선택합니다.
   </p>
 </div>
 <div>
@@ -1608,7 +1573,7 @@
   </p>
 </div>
 </div>
-<p>이전 RPA 작업(<strong>Retrieve Invoice PDF</strong>)의 출력을 골라 에이전트의 입력으로 추가합니다. 에이전트 작업의 Settings에서 이렇게 하면 됩니다:</p>
+<p>이전 RPA 작업(<strong>Retrieve Invoice (PDF) for processing</strong>)의 출력을 골라 에이전트의 입력으로 추가합니다. 에이전트 작업의 Settings에서 이렇게 하면 됩니다:</p>
 <p><img alt="로봇 출력을 에이전트 입력으로 매핑" class="screenshot" src="../../../invoice-matching-ixp/3-configure-agent.images/19-agent-arguments.png" /></p>
 <div class="img-cols img-cols-50">
 <div>
@@ -1621,8 +1586,8 @@
 </div>
 </div>
 <p>에이전트의 Status(<code>out_Status</code>)를 사용해 프로세스를 다음 단계로 보내 봅시다. 인보이스를 지불 처리로 보내거나, 수동 검토로 보내는 두 갈래입니다. </p>
-<p>이미지대로 조건을 구성하세요. 필요하다면 조건식에서 복잡한 계산도 쓸 수 있습니다. 예를 들어 <strong>ToLower</strong> 함수를 쓰면 조금 더 안정적으로 동작합니다.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">vars</span><span class="p">.</span><span class="nc">outStatus</span><span class="p">.</span><span class="nc">ToLower</span><span class="o">()==</span><span class="s2">"full match"</span>
+<p>이미지대로 조건을 구성하세요. 필요하다면 조건식에서 복잡한 계산도 쓸 수 있습니다. 예를 들어 <strong>toLowerCase</strong> 함수를 쓰면 조금 더 안정적으로 동작합니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">vars</span><span class="p">.</span><span class="nc">outStatus</span><span class="p">.</span><span class="nc">toLowerCase</span><span class="o">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"full match"</span>
 </code></pre></div>
 <p><img alt="게이트웨이가 올바르게 분기하는 프로세스 디버그 실행" class="screenshot" src="../../../invoice-matching-ixp/3-configure-agent.images/22-exclusive-gateway.png" /></p>
 <p>다양한 예상 입력을 표현식 편집기에서 바로 테스트할 수 있습니다. 기본 경로를 <strong>Failed Match</strong>로 설정하는 것을 잊지 마세요!</p>
@@ -1732,7 +1697,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/extra.js"></script>
       

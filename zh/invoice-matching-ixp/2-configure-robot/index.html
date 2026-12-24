@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -63,7 +63,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -130,7 +130,12 @@
     
     
     
-      <div class="md-header__option">
+      
+<a href="https://tpenlabs.uipath.host/wtf-portal" class="md-header__button md-icon" title="My courses and catalog" aria-label="My courses and catalog (opens in a new window)" target="_blank" rel="noopener noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></svg>
+</a>
+
+<div class="md-header__option">
   <div class="md-select">
     
     <button class="md-header__button md-icon" aria-label="选择当前语言">
@@ -314,25 +319,6 @@
     
   
   后续步骤
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://uipath-practice.github.io/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Catalog
 
       </a>
     </li>
@@ -785,10 +771,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
+  <a href="#1-bpmn" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. 创建智能体流程
+        1. 创建 BPMN 流程
       
     </span>
   </a>
@@ -1176,33 +1162,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://uipath-practice.github.io/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1225,7 +1184,7 @@
 <p class="admonition-title">本课的计划如下：</p>
 <ol>
 <li>
-<p>在 <strong>Studio Web</strong> 中创建一个 <strong>Maestro</strong> 智能体流程，并导入你的 BPMN 图</p>
+<p>在 <strong>Studio Web</strong> 中创建一个 <strong>Maestro</strong> BPMN 流程，并导入你的 BPMN 图</p>
 </li>
 <li>
 <p>把 RPA 机器人任务连接到 <strong>RetrieveInvoiceDocument</strong> 流程</p>
@@ -1239,25 +1198,25 @@
 </ol>
 </div>
 <h2 id="_2">目标<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<p>创建一个 Maestro 智能体流程（Agentic Process），导入你的 BPMN 图，并把第一个任务连接到 <strong>RetrieveInvoiceDocument</strong> RPA 流程。这个机器人会模拟获取一张发票 PDF，并输出它在 Storage Bucket 中的文件名。下一步的智能体会用 IXP 从这份 PDF 中提取结构化数据。</p>
+<p>创建一个 Maestro BPMN 流程，导入你的 BPMN 图，并把第一个任务连接到 <strong>RetrieveInvoiceDocument</strong> RPA 流程。这个机器人会模拟获取一张发票，并输出 PDF 文件以及它在 Storage Bucket 中的文件名。下一步的智能体会用 IXP 从这份 PDF 中提取结构化数据。</p>
 <h2 id="_3">关于机器人流程<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p>在这个模拟场景中，公司每天要处理数百张发票。数据存放在 ERP 和应付账款系统里，而这些系统并不总是提供 API 或直接的数据库访问。通过 UI 交互的 RPA 自动化往往是提取这些数据的唯一方式，而这正是 UiPath 的强项。</p>
-<p>有一个等待处理的发票队列，以及一个外部事务处理机制，让自动化可以取出下一张发票。机器人获取发票，从 PDF 中提取数据，然后找到并取回当初发给供应商的原始采购订单。它会把两份单据的详细信息以 JSON 格式输出，交给智能体处理。</p>
+<p>有一个等待处理的发票队列，以及一个外部事务处理机制，让自动化可以取出下一张发票。机器人获取发票，并输出 PDF 文件及其文件名。在下一课中，智能体会接过这份 PDF，提取数据，并查找当初发给供应商的原始采购订单。</p>
 <p><strong>RetrieveInvoiceDocument</strong> 流程会模拟这一获取过程，输出一张示例发票的 PDF 文件，以及该文件在 Orchestrator Storage Bucket 中的位置。这个流程已经在 Orchestrator 的 <strong>2-Way Matching IXP</strong> 文件夹中配置好了——你不需要自己编写。</p>
 <p>在 Studio Web 中配置它之前先熟悉一下——在 Orchestrator 中打开 <strong>2-Way Matching IXP</strong> 文件夹，运行一次，看看它的输入和输出。</p>
 <h2 id="_4">步骤<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
-<h3 id="1">1. 创建智能体流程<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
-<p>在 <a href="https://cloud.uipath.com/tpenlabs/studio_/projects"><strong>Studio Web</strong></a> 中，确认你在正确的租户（<strong>AgenticPractice</strong>）下构建，点击 <strong>Create New</strong>（新建）并选择 <strong>Agentic Process</strong>（智能体流程）。这会创建一个新项目，用于承载我们执行发票与 PO 匹配的智能体编排工作流：</p>
-<p><img alt="在 Studio Web 中新建智能体流程" class="screenshot" src="../../../invoice-matching-ixp/2-configure-robot.images/1-new-agentic-process.png" /></p>
+<h3 id="1-bpmn">1. 创建 BPMN 流程<a class="headerlink" href="#1-bpmn" title="Permanent link">&para;</a></h3>
+<p>在 <a href="https://cloud.uipath.com/tpenlabs/studio_/projects"><strong>Studio Web</strong></a> 中，确认你在正确的租户（<strong>AgenticPracticeCourse</strong>）下构建，点击 <strong>Create New</strong>（新建），在 <strong>Maestro Orchestrate</strong> 下选择 <strong>BPMN</strong>。这会创建一个新项目，用于承载我们执行发票与 PO 匹配的智能体编排工作流：</p>
+<p><img alt="Studio Web 的 Start building 对话框中的 BPMN 选项" class="screenshot" src="../../../invoice-matching-ixp/2-configure-robot.images/1-new-agentic-process.png" /></p>
 <div class="img-cols img-cols-50">
 <div>
 <p>现在来导入我们的 BPMN 图。</p>
-<p>打开 <strong>Project Explorer</strong>（项目资源管理器），右键点击这个智能体流程，选择 <strong>Import BPMN</strong>（导入 BPMN）。</p>
+<p>打开 <strong>Explorer</strong>，右键点击你新建的 BPMN 项目，选择 <strong>Import BPMN</strong>（导入 BPMN）。</p>
 <p>选择你在上一步导出的 <code>.bpmn</code> 文件，或者使用这个<strong><a href="../../../invoice-matching-ixp/dependencies/2-Way%20Matching%20Process.bpmn">示例 BPMN 文件</a></strong>。这张图会被添加到你的项目中。
   </p>
 </div>
 <div>
-<p><img alt="BPMN 图已导入 Studio Web" class="screenshot" src="../../../invoice-matching-ixp/2-configure-robot.images/2-import-bpmn.png" />
+<p><img alt="项目菜单中的 Import BPMN 选项" class="screenshot" src="../../../invoice-matching-ixp/2-configure-robot.images/2-import-bpmn.png" />
   </p>
 </div>
 </div>
@@ -1302,7 +1261,7 @@
 <p><img alt="对导入的 BPMN 图进行调试运行" class="screenshot" src="../../../invoice-matching-ixp/2-configure-robot.images/4-debug-imported-bpmn.png" /></p>
 <h3 id="2">2. 配置机器人任务<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
 <p>在我们的场景中，公司每天要处理数百张发票，从办公用品到电脑设备都有。数据存放在 ERP、应付账款或计费系统里，遗憾的是这些系统并不总是提供 API 或数据库访问，因此通过 UI 交互的 <strong>RPA 自动化</strong>就成了提取数据的唯一方式。</p>
-<p>假设有一个待处理的发票队列，以及一个外部事务处理机制，可以等待并取出下一张待处理的发票。自动化获取发票，从 PDF 中提取数据，然后找到并取回当初发给供应商的原始采购订单。它会把两份单据的详细信息以 JSON 格式输出，交给我们的智能体自动化处理。</p>
+<p>假设有一个待处理的发票队列，以及一个外部事务处理机制，可以等待并取出下一张待处理的发票。自动化获取发票，并输出 PDF 文件及其文件名，交给我们的智能体自动化处理。提取数据和查找原始采购订单是智能体的工作。</p>
 <div class="img-cols img-cols-70">
 <div>
 <p><img alt="Orchestrator 中的 RetrieveInvoiceDocument 流程" class="screenshot" src="../../../invoice-matching-ixp/2-configure-robot.images/5-start-wait-rpa.png" />
@@ -1328,12 +1287,12 @@
 <p>确认流程一切就绪后，回到 <strong>Studio Web</strong> 更新你的任务：</p>
 <ul>
 <li>点击任务，打开属性面板。</li>
-<li>把操作类型选为 <strong>Start and wait for RPA workflow</strong>（启动并等待 RPA 工作流）。</li>
+<li>打开 <strong>Action</strong> 列表，进入 <strong>Workflows</strong>，选择 <strong>Start and wait for RPA workflow</strong>（启动并等待 RPA 工作流）。</li>
 </ul>
 <p><img alt="任务属性中选中 Start and wait for RPA workflow" class="screenshot" src="../../../invoice-matching-ixp/2-configure-robot.images/8-configure-rpa.png" /></p>
 <div class="img-cols img-cols-70">
 <div>
-<p>在任务属性中，从 <strong>2-Way Matching IXP</strong> 文件夹里搜索 <strong>RetrieveInvoiceDocument</strong> 并选中它。
+<p>在 <strong>Automation</strong> 字段中，搜索 <strong>2-Way Matching IXP</strong> 文件夹里的 <strong>RetrieveInvoiceDocument</strong> 并选中它。
   </p>
 </div>
 <div>
@@ -1345,7 +1304,7 @@
 <div>
 <p>Maestro 会立刻加载这个 RPA 自动化的输入和输出。</p>
 <ul>
-<li>别忘了给 <strong>in_FailureProbability</strong> 设置一个值——它表示发票与 PO 匹配失败的概率（百分比）。设为 <strong>90</strong> 很合适，这样测试时你会经常走到验证路径。在发布最终版本之前，你随时可以修改它。
+<li>别忘了给 <strong>in_FailureProbability</strong> 设置一个值。它表示发票与 PO 匹配失败的概率（百分比）。设为 <strong>90</strong> 很合适，这样测试时你会经常走到验证路径。在部署最终版本之前，你随时可以修改它。
   </li>
 </ul>
 </div>
@@ -1460,7 +1419,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/extra.js"></script>
       

@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -63,7 +63,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -130,7 +130,12 @@
     
     
     
-      <div class="md-header__option">
+      
+<a href="https://tpenlabs.uipath.host/wtf-portal" class="md-header__button md-icon" title="My courses and catalog" aria-label="My courses and catalog (opens in a new window)" target="_blank" rel="noopener noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></svg>
+</a>
+
+<div class="md-header__option">
   <div class="md-select">
     
     <button class="md-header__button md-icon" aria-label="Select language">
@@ -314,25 +319,6 @@
     
   
   Next Steps
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://uipath-practice.github.io/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Catalog
 
       </a>
     </li>
@@ -1198,33 +1184,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://uipath-practice.github.io/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1255,7 +1214,7 @@
 <h2 id="goal">Goal<a class="headerlink" href="#goal" title="Permanent link">&para;</a></h2>
 <p>Add ServiceNow tools to your agent so it can retrieve and update live incident data in external applications via their APIs. Then configure an escalation path that routes cases the agent cannot confidently categorize to a human reviewer via <strong>Action Center</strong>.</p>
 <h2 id="how-tools-work">How Tools Work<a class="headerlink" href="#how-tools-work" title="Permanent link">&para;</a></h2>
-<p>Current version of Agent is good at making decisions and analyzing data. But it can't go and interact with databases and applications.. at least not yet! Tools extend what your agent can do. Instead of only analyzing text, the agent can now call external systems — querying ServiceNow for incident data and writing the categorization result back. </p>
+<p>Current version of Agent is good at making decisions and analyzing data. But it can't go and interact with databases and applications.. at least not yet! Tools extend what your agent can do. Instead of only analyzing text, the agent can now call external systems: it queries ServiceNow for incident data and writes the categorization result back. </p>
 <p>In order for Agent to interact with external systems we will add necessary Tools:</p>
 <ul>
 <li>
@@ -1267,7 +1226,7 @@
 </ul>
 <p>Each tool must have a description that tells the agent when and how to use it. Descriptions are important!</p>
 <h2 id="when-to-escalate">When to Escalate<a class="headerlink" href="#when-to-escalate" title="Permanent link">&para;</a></h2>
-<p>Escalation is not a failure — it is a design choice. Use it whenever the agent cannot establish a clear category and subcategory from the incident description. A well-configured escalation path is more valuable than an agent that guesses.</p>
+<p>Escalation is a design choice, so don't treat it as a failure. Use it whenever the agent cannot establish a clear category and subcategory from the incident description. A well-configured escalation path is more valuable than an agent that guesses.</p>
 <h2 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
 <h3 id="1-add-tool-retrieve-incident-details">1. Add tool: Retrieve Incident Details<a class="headerlink" href="#1-add-tool-retrieve-incident-details" title="Permanent link">&para;</a></h3>
 <p>There are various kinds of Tools available in UiPath platform - Integration Service activities, RPA Processes, other Agents, MCP servers..</p>
@@ -1277,7 +1236,7 @@
 <div class="img-cols img-cols-50">
 <div>
 <p>We also need to specify which ServiceNow <strong>Connection</strong> the tool is going to use. Integration Service Connection is a saved, authorized authentication configuration that allows services in UiPath platform to securely connect to third-party applications. </p>
-<p>Select the shared ServiceNow connection from the <strong>ServiceNow Incidents</strong> folder.
+<p>Select <strong>Shared ServiceNow Connection</strong> from the <strong>ServiceNow Incidents</strong> folder.
   </p>
 </div>
 <div>
@@ -1286,7 +1245,7 @@
 </div>
 </div>
 <h3 id="2-add-tool-update-servicenow-incident">2. Add tool: Update ServiceNow Incident<a class="headerlink" href="#2-add-tool-update-servicenow-incident" title="Permanent link">&para;</a></h3>
-<p>Add the <strong>UpdateServiceNowIncident</strong> tool same way. Note that's an existing RPA process that should be already published to Orchestrator in folder "<strong>ServiceNow Incidents</strong>". This tool is going to be used by the agent to update the ServiceNow incidents, after categorization is done.</p>
+<p>Add the <strong>UpdateServiceNowIncident</strong> tool same way. Note that's an existing RPA process that should be already deployed to Orchestrator in folder "<strong>ServiceNow Incidents</strong>". This tool is going to be used by the agent to update the ServiceNow incidents, after categorization is done.</p>
 <div class="img-cols img-cols-50">
 <div>
 <p>Configure its argument descriptions as follows:</p>
@@ -1296,7 +1255,7 @@
 </code></pre></div></p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="hll"><span class="nt">IncidentID</span>
 </span></code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>The ID of the ServiceNow incident — do not use the Incident Number
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>The ID of the ServiceNow incident, do not use the Incident Number
 </code></pre></div></p>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="hll"><span class="nt">Category</span>
 </span></code></pre></div>
@@ -1319,17 +1278,17 @@
 </div>
 <h3 id="3-update-system-and-user-prompts">3. Update system and user prompts<a class="headerlink" href="#3-update-system-and-user-prompts" title="Permanent link">&para;</a></h3>
 <p>You'll now simplify the agent's input arguments. With the tools you've added, the agent can retrieve incident details from ServiceNow directly, so you no longer need to pass descriptions as arguments. Update the input arguments to accept only the Incident Number instead:</p>
-<div class="img-cols img-cols-30">
+<div class="img-cols img-cols-50">
 <div>
-<p>Name:
+<p>In <strong>Data Manager</strong>, remove the two existing inputs and add this one. Set its type to <strong>Text (String)</strong> and select <strong>Required</strong>.
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="hll"><span class="nt">IncidentNumber</span>
 </span></code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ServiceNow Incident Number
+</code></pre></div>
   </p>
 </div>
 <div>
-<p>Description:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ServiceNow Incident Number
-</code></pre></div>
+<p><img alt="IncidentNumber as the only input argument in Data Manager" class="screenshot" src="../2-tools-and-escalations.images/4-incident-number-input.png" />
   </p>
 </div>
 </div>
@@ -1374,7 +1333,7 @@
 <a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>
 <a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="w"> </span>   - Determine the Incident Category and Subcategory based on Description and Short Description from Categorization Information Context.
 <a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="w"> </span>   - Context contains table with only possible Category-Subcategory pairs. Do not mix Category-Subcategory pairs if specific pair is not present in the context. Do not generate new categories if they are not present in the context.
-<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="w"> </span>   - Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category..
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="w"> </span>   - Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category.
 <a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a><span class="w"> </span>   - Once categories have been established, determine the on-duty Assignee email address who handles this type of requests by calling Assignee Lookup automation.
 <a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>
 <a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a><span class="gi">+- If Category, Subcategory and Assignee have been successfully established, update the ticket by running UpdateServiceNowIncident tool.</span>
@@ -1401,7 +1360,7 @@
 <a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>
 <a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="k">-</span><span class="w"> </span>Determine the Incident Category and Subcategory based on Description and Short Description from Categorization Information Context.
 <a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="k">-</span><span class="w"> </span>Context contains table with only possible Category-Subcategory pairs. Do not mix Category-Subcategory pairs if specific pair is not present in the context. Do not generate new categories if they are not present in the context.
-<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="k">-</span><span class="w"> </span>Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category..
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="k">-</span><span class="w"> </span>Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category.
 <a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="k">-</span><span class="w"> </span>Once categories have been established, determine the on-duty Assignee email address who handles this type of requests by calling Assignee Lookup automation.
 <a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>
 <a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a><span class="hll"><span class="k">-</span><span class="w"> </span>If Category, Subcategory and Assignee have been successfully established, update the ticket by running UpdateServiceNowIncident tool.
@@ -1416,7 +1375,7 @@
 <a id="__codelineno-13-25" name="__codelineno-13-25" href="#__codelineno-13-25"></a><span class="k">-</span><span class="w"> </span>Reasoning for your decisions
 </code></pre></div>
 <p>With this setup we should have given agent necessary instructions, related tools, and context for analysis. Time to give it a try using some ServiceNow incidents!</p>
-<p>Open <strong><a href="https://cloud.uipath.com/tpenlabs/apps_/default/run/production/ef96660c-6e95-4f8f-b8b6-b1c42f06edf1/80928442-e08c-4123-8b34-68577ed98704/ID771c3646cad34360806fde5bc13a47a3?el=VB&amp;uts=true">Ticket Management App</a></strong>, update Tag with your name and app will show you all tickets generated with this Tag within last 2 days, if any. If you have no new tickets, feel free to generate few, but don't forget to set your name as Tag before hitting "Generate".</p>
+<p>Open <strong><a href="https://cloud.uipath.com/tpenlabs/apps_/default/run/production/b0183de0-f112-48fa-9e86-2bf1024445da/fad27e6c-fe43-40fd-bc2e-54b6d32f79ed/ID5c25dc707b01453bba9b59f7df2da61b?el=VB&amp;uts=true">Ticket Management App</a></strong>, update Tag with your name, and the app will show you all tickets generated with this Tag within the last 2 days, if any. If you have no new tickets, generate a few, but don't forget to set your name as Tag before hitting "Generate".</p>
 <p><img alt="Generating incidents in Ticket Management App" class="screenshot" src="../2-tools-and-escalations.images/4-generate-incidents-W.png" width="900" /></p>
 <p>You can use <strong>Incident Number</strong> from the <strong>Ticket Number</strong> column of the first list as Agent's input. After processing, categorized Incidents will move to the bottom list so that you can easily validate the results.</p>
 <p><img alt="Agent test output showing all tools in use" class="screenshot" src="../2-tools-and-escalations.images/5-agent-test-output-W.png" width="900" /></p>
@@ -1443,7 +1402,7 @@
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>You probably noticed that we didn't touch arguments like <strong>in_Description</strong>. With this unambigous name and given all the context, agent will be able to figure out what to put there. Or maybe not? Our advise for production implementation: better be too "specific" than a little bit "sorry".
+<p>You probably noticed that we didn't touch arguments like <strong>in_Description</strong>. With such unambiguous names and all the context it has, the agent will be able to figure out what to put there. Or maybe not? Our advice for a production implementation: better be too "specific" than a little bit "sorry".
 </p>
 </div>
 </div>
@@ -1471,11 +1430,10 @@
 <a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a># If Category, Subcategory and Assignee have been successfully established, update the ticket by running UpdateServiceNowIncident tool.
 <a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>
 <a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a><span class="gd">-# If Category, Subcategory or Assignee can not be established, do nothing.</span>
-<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a><span class="gi">+# If Category, Subcategory or Assignee can not be established, use the Escalation.</span>
-<a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a>
-<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a><span class="gi">+# If Category and Subcategory have been selected by the user as part of escalation, look up Assignee based on selected Category and Subcategory, and then update ticket. Only use email addresses retrieved from the lookup tool, do not generate email addresses.</span>
-<a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a>
-<a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a># Summarize the actions taken.
+<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a>
+<a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a><span class="gi">+# If Category and Subcategory have been selected by the user as part of escalation, look up Assignee based on selected Category and Subcategory, and then update ticket. Only use email addresses retrieved from the lookup tool, do not generate email addresses.</span>
+<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a>
+<a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a># Summarize the actions taken.
 </code></pre></div></p>
 </details>
 <p><div class="highlight"><span class="filename">System Prompt with escalation handling:</span><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>You are a ServiceNow Incidents categorization agent, an AI assistant tasked with managing newly created ServiceNow incidents. Your primary responsibility is to analyze incident details and determine the correct Category, Subcategory, and Assignee email address for each incident.
@@ -1615,7 +1573,7 @@ Now use any incident that Agent was unable to classify before in order to trigge
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/extra.js"></script>
       

@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -63,7 +63,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -130,7 +130,12 @@
     
     
     
-      <div class="md-header__option">
+      
+<a href="https://tpenlabs.uipath.host/wtf-portal" class="md-header__button md-icon" title="My courses and catalog" aria-label="My courses and catalog (opens in a new window)" target="_blank" rel="noopener noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></svg>
+</a>
+
+<div class="md-header__option">
   <div class="md-select">
     
     <button class="md-header__button md-icon" aria-label="选择当前语言">
@@ -314,25 +319,6 @@
     
   
   后续步骤
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://uipath-practice.github.io/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Catalog
 
       </a>
     </li>
@@ -1187,33 +1173,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://uipath-practice.github.io/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1293,7 +1252,7 @@
   </p>
 </div>
 </div>
-<p>应用出现在你的解决方案里之后，浏览一下它的结构，理解它的设计思路。</p>
+<p>应用出现在你的解决方案里之后，把它重命名为 <strong>2WM Validation App IXP</strong>。然后浏览一下它的结构，理解它的设计思路。</p>
 <ul>
 <li>
 <p>应用 <strong>UI elements</strong>（界面元素）的结构——这是验证任务呈现在用户面前的样子。</p>
@@ -1307,10 +1266,10 @@
 </ul>
 <p>在应用设计器中打开 <strong>MainPage</strong>：</p>
 <p><img alt="应用设计器中显示的验证界面布局和组件" class="screenshot" src="../../../invoice-matching-ixp/4-configure-human-validation.images/5-app-structure-W.png" width="900" /></p>
-<p>看看应用的 <strong>input</strong>（输入）和 <strong>output</strong>（输出）配置。它展示了智能体会送进来什么数据，审核人的决定又会产出什么。</p>
-<p><img alt="应用配置显示来自智能体的输入和输出决定" class="screenshot" src="../../../invoice-matching-ixp/4-configure-human-validation.images/6-app-arguments-W.png" width="900" /></p>
+<p>看看应用的 <strong>input</strong>（输入）和 <strong>output</strong>（输出）配置。它展示了智能体和 RPA 工作流会送进来什么数据，审核人的决定又会产出什么。</p>
+<p><img alt="应用配置，显示它的输入和输出决定" class="screenshot" src="../../../invoice-matching-ixp/4-configure-human-validation.images/6-app-arguments-W.png" width="900" /></p>
 <h3 id="2-maestro">2. 在 Maestro 中配置人工任务<a class="headerlink" href="#2-maestro" title="Permanent link">&para;</a></h3>
-<p>回到 Maestro 中你的 <strong>Agentic Process</strong>，把 <strong>Failed Match</strong> 路径上的验证任务配置为 Action App 任务。</p>
+<p>回到你的 <strong>2-Way Matching Process</strong>，把 <strong>Failed Match</strong> 路径上的验证任务配置为 Action App 任务。</p>
 <div class="img-cols img-cols-30">
 <div>
 <p>选中 <strong>Failed Match</strong> 路径上的人工任务节点，把它的操作类型设为 <strong>Create action app task</strong>（创建 Action App 任务）。</p>
@@ -1335,13 +1294,22 @@
 </div>
 <div class="img-cols img-cols-30">
 <div>
-<p>把智能体的输出映射到应用的输入上，方法和之前配置智能体时一样。</p>
-<p>在 Inputs（输入）区域，把智能体的 <code>out_DocumentsHTML</code> 和 <code>out_SuggestedResponse</code> 连接到对应的应用输入字段。</p>
+<p>验证应用把所有数据集中在一个屏幕上，所以它的输入来自前面的两个步骤。在 <strong>Inputs</strong> 部分完成映射，做法和配置智能体时一样。</p>
+<p>来自你的智能体：</p>
+<ul>
+<li><code>out_SuggestedResponse</code> → <code>in_SuggestedResponse</code></li>
+<li><code>out_DocumentsHTML</code> → <code>in_DocumentsHTML</code></li>
+<li><code>out_POID</code> → <code>in_POID</code></li>
+</ul>
+<p>来自在智能体之前运行的 RPA 工作流：</p>
+<ul>
+<li><code>out_InvoicePDF</code> → <code>in_InvoicePDF</code></li>
+</ul>
 <p>在这里你可能会再次体会到遵循命名约定的真正价值！
   </p>
 </div>
 <div>
-<p><img alt="输入映射显示智能体输出连接到应用输入" class="screenshot" src="../../../invoice-matching-ixp/4-configure-human-validation.images/9-configure-action-arguments.png" />
+<p><img alt="应用输入已映射到智能体和 RPA 工作流的输出" class="screenshot" src="../../../invoice-matching-ixp/4-configure-human-validation.images/9-configure-action-arguments.png" />
   </p>
 </div>
 </div>
@@ -1485,7 +1453,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/extra.js"></script>
       

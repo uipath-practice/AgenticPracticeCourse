@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -63,7 +63,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -130,7 +130,12 @@
     
     
     
-      <div class="md-header__option">
+      
+<a href="https://tpenlabs.uipath.host/wtf-portal" class="md-header__button md-icon" title="My courses and catalog" aria-label="My courses and catalog (opens in a new window)" target="_blank" rel="noopener noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></svg>
+</a>
+
+<div class="md-header__option">
   <div class="md-select">
     
     <button class="md-header__button md-icon" aria-label="选择当前语言">
@@ -314,25 +319,6 @@
     
   
   后续步骤
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://uipath-practice.github.io/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Catalog
 
       </a>
     </li>
@@ -1220,33 +1206,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://uipath-practice.github.io/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1286,7 +1245,7 @@
 <h3 id="1">1. 创建并配置智能体<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
 <div class="img-cols img-cols-30">
 <div>
-<p>在 <strong>Studio Web</strong> 中，创建一个新的 <strong>Agent Solution</strong>（智能体解决方案）。
+<p>在 <strong>Studio Web</strong> 中，点击 <strong>Create New</strong>，在 <strong>Building Blocks</strong> 下选择 <strong>Agent</strong>。这会创建一个新的解决方案，里面已经包含一个智能体。
   </p>
 </div>
 <div>
@@ -1326,7 +1285,7 @@
 </div>
 <div class="img-cols img-cols-50">
 <div>
-<p>打开 <strong>Data Manager</strong> 面板。添加以下 <strong>Input Arguments</strong>（输入参数）。类型选择 <strong>String</strong>。
+<p>打开 <strong>Data Manager</strong> 面板。添加以下 <strong>Input Arguments</strong>（输入参数）。类型选择 <strong>Text (String)</strong>。
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="hll"><span class="nt">IncidentShortDescription</span>
 </span></code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Short description of the ServiceNow incident
@@ -1365,7 +1324,7 @@
 </div>
 <div></div>
 </div>
-<p>幸运的是，你可以<strong>切换到 JSON 编辑器模式</strong>，粘贴下面的 JSON schema，一次性导入所有参数：</p>
+<p>幸运的是，你可以<strong>切换到 JSON 编辑器模式</strong>（<strong>Outputs</strong> 旁边的 <strong>&lt; &gt;</strong> 图标），粘贴下面的 JSON schema，一次性导入所有参数：</p>
 <div class="img-cols img-cols-50">
 <div>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="p">{</span>
@@ -1442,6 +1401,8 @@
 </code></pre></div>
 <p>在输出面板中，你会看到智能体把请求发送给 LLM 并收到响应。但它是怎么确定类别名称和处理人邮箱的呢？</p>
 <p>没有上下文关联时，智能体可能会返回信心十足却不准确的类别和处理人信息——那些类别在你的系统里根本不存在。这就是幻觉问题。</p>
+<p><img alt="没有上下文关联时的智能体输出，子类别是编造的，负责人为空" class="screenshot" src="../../../categorizing-incidents/1-llm-with-context.images/4-ungrounded-output-W.png" width="900" /></p>
+<p>在这次运行中，智能体给出了子类别 <strong>Application Crash</strong>，但它并不在培训组织的列表里。它把 <strong>AssigneeEmail</strong> 留空，并在 <strong>ExecutionDetails</strong> 中说明自己没有值班联系人信息。你的结果可能会有所不同。</p>
 <p>为了让响应扎根于真实类别，并查到值班专家的邮箱，你要添加两样东西：</p>
 <ul>
 <li>Context Grounding（上下文关联）</li>
@@ -1479,7 +1440,7 @@
 </div>
 <div class="img-cols img-cols-30">
 <div>
-<p>搜索 "SNOW Assignee"，选择 <strong>SNOW Assignee Lookup Automation</strong>。
+<p>搜索 "SNOW Assignee"，选择 <strong>SNOW Assignee Lookup Automation</strong>，然后点击 <strong>Add selected</strong>。
   </p>
 </div>
 <div>
@@ -1487,6 +1448,21 @@
   </p>
 </div>
 </div>
+<details class="tip">
+<summary>列表里找不到这个项目？</summary>
+<p>先用模板创建一份你自己的副本：</p>
+<ol>
+<li>回到 <strong>Studio Web</strong> 主页，打开 <strong>Templates</strong> 选项卡。</li>
+<li>搜索 "SNOW"，找到 <strong>SNOW Assignee Lookup Solution Template</strong>。</li>
+<li>
+<p>打开它的菜单（<strong>⋮</strong>），选择 <strong>New solution from template</strong>，然后选择 <strong>Create in Cloud Workspace</strong>。</p>
+<p><img alt="用 SNOW Assignee Lookup 模板创建解决方案" class="screenshot" src="../../../categorizing-incidents/1-llm-with-context.images/7-solution-from-template-W.png" width="900" /></p>
+</li>
+<li>
+<p>回到你的 ServiceNow Incidents Management Solution，再次选择 <strong>Import existing</strong>。现在项目就出现在列表里了。</p>
+</li>
+</ol>
+</details>
 <p>把这个自动化作为工具添加到智能体。在 <strong>Tools</strong> 区域点击 <strong>Add tool</strong>（添加工具），然后选择 <strong>RPA workflow</strong>。</p>
 <p><img alt="在 Agent Builder 中添加 RPA 工具" class="screenshot" src="../../../categorizing-incidents/1-llm-with-context.images/8-add-rpa-tool.png" width="800" /></p>
 <div class="img-cols img-cols-50">
@@ -1537,15 +1513,15 @@
 </details>
 <div class="highlight"><span class="filename">更新 System Prompt，同时引用上下文和工具：</span><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>You are a ServiceNow Incidents categorization agent, an AI assistant tasked with managing newly created ServiceNow incidents. Your primary responsibility is to analyze incident details and determine the correct Category, Subcategory, and Assignee email address for each incident.
 <a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>
-<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="hll"><span class="gh"># Categorize the incident</span>
-</span><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>
-<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="k">-</span><span class="w"> </span>Determine the Incident Category and Subcategory based on Description and Short Description from Categorization Information Context.
-<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="k">-</span><span class="w"> </span>Context contains table with only possible Category-Subcategory pairs. Do not mix Category-Subcategory pairs if specific pair is not present in the context. Do not generate new categories if they are not present in the context.
-<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="k">-</span><span class="w"> </span>Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category..
-<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="k">-</span><span class="w"> </span>Once categories have been established, determine the on-duty Assignee email address who handles this type of requests by calling Assignee Lookup automation.
-<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>
-<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a><span class="hll"><span class="gh"># Summarize the actions taken. </span>
-</span><a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="gh"># Categorize the incident</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="hll"><span class="k">-</span><span class="w"> </span>Determine the Incident Category and Subcategory based on Description and Short Description from Categorization Information Context.
+</span><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="hll"><span class="k">-</span><span class="w"> </span>Context contains table with only possible Category-Subcategory pairs. Do not mix Category-Subcategory pairs if specific pair is not present in the context. Do not generate new categories if they are not present in the context.
+</span><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="hll"><span class="k">-</span><span class="w"> </span>Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category.
+</span><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="hll"><span class="k">-</span><span class="w"> </span>Once categories have been established, determine the on-duty Assignee email address who handles this type of requests by calling Assignee Lookup automation.
+</span><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>
+<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a><span class="gh"># Summarize the actions taken. </span>
+<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>
 <a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>In the ExecutionDetails, provide:
 <a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a><span class="k">-</span><span class="w"> </span>Incident Category
 <a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a><span class="k">-</span><span class="w"> </span>Incident Subcategory
@@ -1562,8 +1538,11 @@
 <p><img alt="带执行轨迹的智能体测试输出" class="screenshot" src="../../../categorizing-incidents/1-llm-with-context.images/10-agent-test-output.png" width="900" /></p>
 <p>现在，输出应该只包含有效类别，以及从查询工具取回的处理人邮箱——没有幻觉。恭喜！</p>
 <h3 id="6-evaluations">6. 使用 Evaluations 进行测试<a class="headerlink" href="#6-evaluations" title="Permanent link">&para;</a></h3>
-<p>Evaluations（评估）是一种回归测试，会针对预先定义的一组输入自动验证结果。现在，先运行这个评估集，确认智能体能正确处理全部八个场景。下一步你还会进一步探索 Evaluations。</p>
-<p>前往 Evaluation sets 选项卡，点击 <strong>Import</strong>（导入）。</p>
+<p>Evaluations（评估）是一种回归测试，会针对预先定义的一组输入自动验证结果。现在，先运行这个评估集，确认智能体能正确处理全部八个场景。以后每次修改提示词，你都可以回来再运行它。</p>
+<p>在 Explorer 中打开 <strong>Evaluation Sets</strong>。点击 <strong>Create</strong> 旁边的箭头，选择 <strong>Import</strong>。</p>
+<p><img alt="Evaluation Sets 的 Create 菜单中的 Import 选项" class="screenshot" src="../../../categorizing-incidents/1-llm-with-context.images/11-import-evaluation-set-W.png" width="900" /></p>
+<p>选择 <strong>Paste JSON array</strong>：</p>
+<p><img alt="Import datasets 对话框，显示 Paste JSON array 选项" class="screenshot" src="../../../categorizing-incidents/1-llm-with-context.images/11-paste-json-array-W.png" width="900" /></p>
 <details class="tip">
 <summary>评估集</summary>
 <p>把下面的 JSON 粘贴到文本框中。导入后你应该能看到多条评估。
@@ -1796,7 +1775,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/extra.js"></script>
       

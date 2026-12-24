@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -63,7 +63,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -130,7 +130,12 @@
     
     
     
-      <div class="md-header__option">
+      
+<a href="https://tpenlabs.uipath.host/wtf-portal" class="md-header__button md-icon" title="My courses and catalog" aria-label="My courses and catalog (opens in a new window)" target="_blank" rel="noopener noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></svg>
+</a>
+
+<div class="md-header__option">
   <div class="md-select">
     
     <button class="md-header__button md-icon" aria-label="언어설정">
@@ -314,25 +319,6 @@
     
   
   다음 단계
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://uipath-practice.github.io/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Catalog
 
       </a>
     </li>
@@ -1220,33 +1206,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://uipath-practice.github.io/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1286,7 +1245,7 @@
 <h3 id="1">1. 에이전트 만들고 구성하기<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
 <div class="img-cols img-cols-30">
 <div>
-<p><strong>Studio Web</strong>에서 새 <strong>Agent Solution</strong>을 만듭니다.
+<p><strong>Studio Web</strong>에서 <strong>Create New</strong>를 클릭하고 <strong>Building Blocks</strong> 아래의 <strong>Agent</strong>를 선택합니다. 에이전트가 들어 있는 새 솔루션이 만들어집니다.
   </p>
 </div>
 <div>
@@ -1326,7 +1285,7 @@
 </div>
 <div class="img-cols img-cols-50">
 <div>
-<p><strong>Data Manager</strong> 패널을 엽니다. 다음 <strong>Input Arguments</strong>(입력 인수)를 추가합니다. 타입은 <strong>String</strong>이어야 합니다.
+<p><strong>Data Manager</strong> 패널을 엽니다. 다음 <strong>Input Arguments</strong>(입력 인수)를 추가합니다. 타입은 <strong>Text (String)</strong>이어야 합니다.
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="hll"><span class="nt">IncidentShortDescription</span>
 </span></code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Short description of the ServiceNow incident
@@ -1365,7 +1324,7 @@
 </div>
 <div></div>
 </div>
-<p>다행히 <strong>JSON 편집기 모드로 전환</strong>한 뒤 아래 JSON 스키마를 붙여넣으면 한 번에 모두 가져올 수 있습니다.</p>
+<p>다행히 <strong>JSON 편집기 모드로 전환</strong>(<strong>Outputs</strong> 옆의 <strong>&lt; &gt;</strong> 아이콘)한 뒤 아래 JSON 스키마를 붙여넣으면 한 번에 모두 가져올 수 있습니다.</p>
 <div class="img-cols img-cols-50">
 <div>
 <p><div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="p">{</span>
@@ -1442,6 +1401,8 @@
 </code></pre></div>
 <p>출력 패널에서 에이전트가 LLM에 요청을 보내고 응답을 받는 모습을 볼 수 있습니다. 그런데 에이전트는 카테고리 이름과 담당자 이메일 주소를 어떻게 정하는 걸까요?</p>
 <p>컨텍스트 그라운딩이 없으면 에이전트는 자신만만하지만 부정확한 카테고리와 담당자 정보 — 시스템에 실제로 존재하지 않는 카테고리 — 를 반환할 수 있습니다. 이것이 바로 할루시네이션 문제입니다.</p>
+<p><img alt="그라운딩 없이 실행한 에이전트 출력. 하위 카테고리는 지어낸 것이고 담당자는 비어 있음" class="screenshot" src="../../../categorizing-incidents/1-llm-with-context.images/4-ungrounded-output-W.png" width="900" /></p>
+<p>이번 실행에서 에이전트는 교육용 조직의 목록에 없는 <strong>Application Crash</strong>라는 하위 카테고리를 만들어 냈습니다. <strong>AssigneeEmail</strong>은 비워 두었고, 당직 담당자 연락처 정보가 없다고 <strong>ExecutionDetails</strong>에 설명했습니다. 여러분의 결과는 다를 수 있습니다.</p>
 <p>응답을 실제 카테고리에 근거시키고 당직 전문가의 이메일을 조회하기 위해, 두 가지를 추가합니다.</p>
 <ul>
 <li>Context Grounding</li>
@@ -1479,7 +1440,7 @@
 </div>
 <div class="img-cols img-cols-30">
 <div>
-<p>"SNOW Assignee"를 검색하고 <strong>SNOW Assignee Lookup Automation</strong>을 선택합니다.
+<p>"SNOW Assignee"를 검색하고 <strong>SNOW Assignee Lookup Automation</strong>을 선택한 다음 <strong>Add selected</strong>를 클릭합니다.
   </p>
 </div>
 <div>
@@ -1487,6 +1448,21 @@
   </p>
 </div>
 </div>
+<details class="tip">
+<summary>목록에서 프로젝트를 찾을 수 없나요?</summary>
+<p>먼저 템플릿에서 여러분만의 사본을 만드세요.</p>
+<ol>
+<li><strong>Studio Web</strong> 홈 페이지로 돌아가 <strong>Templates</strong> 탭을 엽니다.</li>
+<li>"SNOW"를 검색해 <strong>SNOW Assignee Lookup Solution Template</strong>을 찾습니다.</li>
+<li>
+<p>메뉴(<strong>⋮</strong>)를 열고 <strong>New solution from template</strong>을 선택한 다음 <strong>Create in Cloud Workspace</strong>를 선택합니다.</p>
+<p><img alt="SNOW Assignee Lookup 템플릿으로 솔루션 만들기" class="screenshot" src="../../../categorizing-incidents/1-llm-with-context.images/7-solution-from-template-W.png" width="900" /></p>
+</li>
+<li>
+<p>ServiceNow Incidents Management Solution으로 돌아가 <strong>Import existing</strong>을 다시 선택합니다. 이제 목록에 프로젝트가 나타납니다.</p>
+</li>
+</ol>
+</details>
 <p>이 자동화를 에이전트의 도구로 추가합니다. <strong>Tools</strong> 섹션에서 <strong>Add tool</strong>(도구 추가)을 클릭한 다음 <strong>RPA workflow</strong>를 선택합니다.</p>
 <p><img alt="Agent Builder에서 RPA 도구 추가하기" class="screenshot" src="../../../categorizing-incidents/1-llm-with-context.images/8-add-rpa-tool.png" width="800" /></p>
 <div class="img-cols img-cols-50">
@@ -1537,15 +1513,15 @@
 </details>
 <div class="highlight"><span class="filename">컨텍스트와 도구를 모두 참조하도록 System Prompt를 업데이트하세요:</span><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>You are a ServiceNow Incidents categorization agent, an AI assistant tasked with managing newly created ServiceNow incidents. Your primary responsibility is to analyze incident details and determine the correct Category, Subcategory, and Assignee email address for each incident.
 <a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>
-<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="hll"><span class="gh"># Categorize the incident</span>
-</span><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>
-<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="k">-</span><span class="w"> </span>Determine the Incident Category and Subcategory based on Description and Short Description from Categorization Information Context.
-<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="k">-</span><span class="w"> </span>Context contains table with only possible Category-Subcategory pairs. Do not mix Category-Subcategory pairs if specific pair is not present in the context. Do not generate new categories if they are not present in the context.
-<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="k">-</span><span class="w"> </span>Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category..
-<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="k">-</span><span class="w"> </span>Once categories have been established, determine the on-duty Assignee email address who handles this type of requests by calling Assignee Lookup automation.
-<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>
-<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a><span class="hll"><span class="gh"># Summarize the actions taken. </span>
-</span><a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="gh"># Categorize the incident</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="hll"><span class="k">-</span><span class="w"> </span>Determine the Incident Category and Subcategory based on Description and Short Description from Categorization Information Context.
+</span><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="hll"><span class="k">-</span><span class="w"> </span>Context contains table with only possible Category-Subcategory pairs. Do not mix Category-Subcategory pairs if specific pair is not present in the context. Do not generate new categories if they are not present in the context.
+</span><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="hll"><span class="k">-</span><span class="w"> </span>Pick the Category-Subcategory pair that aligns well with Incident Descriptions. If you are not sure or no category pair is a clear match, return "Unknown" as category.
+</span><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="hll"><span class="k">-</span><span class="w"> </span>Once categories have been established, determine the on-duty Assignee email address who handles this type of requests by calling Assignee Lookup automation.
+</span><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>
+<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a><span class="gh"># Summarize the actions taken. </span>
+<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>
 <a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>In the ExecutionDetails, provide:
 <a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a><span class="k">-</span><span class="w"> </span>Incident Category
 <a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a><span class="k">-</span><span class="w"> </span>Incident Subcategory
@@ -1562,8 +1538,11 @@
 <p><img alt="실행 추적이 포함된 에이전트 테스트 출력" class="screenshot" src="../../../categorizing-incidents/1-llm-with-context.images/10-agent-test-output.png" width="900" /></p>
 <p>이제 출력에는 유효한 카테고리와 조회 도구에서 가져온 담당자 이메일만 표시됩니다. 할루시네이션은 없습니다. 축하합니다!</p>
 <h3 id="6-evaluations">6. Evaluations로 테스트하기<a class="headerlink" href="#6-evaluations" title="Permanent link">&para;</a></h3>
-<p>Evaluations는 미리 정의된 입력 세트에 대해 결과를 자동으로 검증하는 일종의 회귀 테스트입니다. 지금은 평가 세트를 실행해 에이전트가 여덟 가지 시나리오를 모두 올바르게 처리하는지 확인합니다. Evaluations는 다음 단계에서 더 자세히 살펴봅니다.</p>
-<p>Evaluation sets 탭으로 이동해 <strong>Import</strong>(가져오기)를 클릭합니다. </p>
+<p>Evaluations는 미리 정의된 입력 세트에 대해 결과를 자동으로 검증하는 일종의 회귀 테스트입니다. 지금은 평가 세트를 실행해 에이전트가 여덟 가지 시나리오를 모두 올바르게 처리하는지 확인합니다. 프롬프트를 바꿀 때마다 언제든 다시 돌아와 실행할 수 있습니다.</p>
+<p>Explorer에서 <strong>Evaluation Sets</strong>를 엽니다. <strong>Create</strong> 옆의 화살표를 클릭하고 <strong>Import</strong>를 선택합니다.</p>
+<p><img alt="Evaluation Sets의 Create 메뉴에 있는 Import 옵션" class="screenshot" src="../../../categorizing-incidents/1-llm-with-context.images/11-import-evaluation-set-W.png" width="900" /></p>
+<p><strong>Paste JSON array</strong>를 선택합니다.</p>
+<p><img alt="Paste JSON array 옵션이 보이는 Import datasets 대화 상자" class="screenshot" src="../../../categorizing-incidents/1-llm-with-context.images/11-paste-json-array-W.png" width="900" /></p>
 <details class="tip">
 <summary>평가 세트</summary>
 <p>아래 JSON을 텍스트 필드에 붙여넣으세요. 가져오기가 끝나면 여러 개의 평가가 보일 것입니다.
@@ -1796,7 +1775,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/extra.js"></script>
       

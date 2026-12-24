@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -63,7 +63,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -130,7 +130,12 @@
     
     
     
-      <div class="md-header__option">
+      
+<a href="https://tpenlabs.uipath.host/wtf-portal" class="md-header__button md-icon" title="My courses and catalog" aria-label="My courses and catalog (opens in a new window)" target="_blank" rel="noopener noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></svg>
+</a>
+
+<div class="md-header__option">
   <div class="md-select">
     
     <button class="md-header__button md-icon" aria-label="언어설정">
@@ -314,25 +319,6 @@
     
   
   다음 단계
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://uipath-practice.github.io/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Catalog
 
       </a>
     </li>
@@ -1187,33 +1173,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://uipath-practice.github.io/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1244,7 +1203,7 @@
 <h2 id="_2">목표<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>이 레슨에서는 소스 코드를 직접 살펴보며 에이전트가 사용할 수 있는 도구를 탐색합니다. 우리가 추가한 도구들은 에이전트가 호출할 수 있는 사전 구축 자동화(<strong>RPA 및 API 워크플로</strong>)입니다. 각 도구가 무엇을 하는지, 어떤 데이터가 필요한지(입력), 어떤 데이터를 반환하는지(출력)를 이해하는 것이 에이전트를 올바르게 구성하고 사용하는 핵심입니다.</p>
 <h2 id="_3">도구란 무엇인가요?<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p>도구는 Studio Web에서 만들어 <strong>Orchestrator</strong>의 <strong>Orchestrator Tools</strong> 폴더에 게시된 재사용 가능한 자동화입니다. 에이전트가 무언가를 해야 할 때 — <strong>Data Fabric</strong>에서 인보이스 데이터를 조회하거나, <strong>ServiceNow</strong> 인시던트를 나열하거나, 인시던트에 노트를 추가할 때 — 설명을 기준으로 가장 알맞은 도구를 찾아 실행합니다. 여기서 보게 될 도구들은 단순하지만, 실제로는 UI 자동화나 Integration Service 액티비티를 포함해 챗봇에 노출하고 싶은 Orchestrator의 어떤 기존 컴포넌트든 도구가 될 수 있습니다.</p>
+<p>도구는 Studio Web에서 만들어 <strong>Orchestrator</strong>의 <strong>Orchestrator Tools</strong> 폴더에 배포한 재사용 가능한 자동화입니다. 에이전트가 무언가를 해야 할 때(<strong>Data Fabric</strong>에서 인보이스 데이터를 조회하거나, <strong>ServiceNow</strong> 인시던트를 나열하거나, 인시던트에 노트를 추가할 때) 설명을 기준으로 가장 알맞은 도구를 찾아 실행합니다. 여기서 보게 될 도구들은 단순하지만, 실제로는 UI 자동화나 Integration Service 액티비티를 포함해 챗봇에 노출하고 싶은 Orchestrator의 어떤 기존 컴포넌트든 도구가 될 수 있습니다.</p>
 <p>어떤 경우든 각 도구에는 <strong>Workflow</strong>(내부의 자동화 로직), <strong>Inputs</strong>(도구 실행에 필요한 데이터), <strong>Outputs</strong>(도구가 에이전트에 반환하는 데이터)가 있습니다.</p>
 <p>입력 인수의 데이터는 매번 <strong>인수 설명(Argument Descriptions)</strong>과 <strong>프롬프트</strong>를 바탕으로 생성됩니다 — 설명을 항상 써야 하는 이유가 바로 이것입니다. 도구를 호출하면 백엔드에서 Orchestrator Job이 생성되고, Job이 완료될 때까지 결과를 기다립니다. 그런 다음 에이전트가 결과를 검토하고 목표를 향해 계속 나아가거나, 목표를 달성하고 자신의 실행을 마무리합니다.</p>
 <p>에이전트를 구성하기 전에 도구를 먼저 검토해 두면, 여러분의 문어 에이전트가 무엇을 할 수 있는지 알게 됩니다.</p>
@@ -1254,7 +1213,7 @@
 <p>"orchestrator tool"을 검색해 <strong>Orchestrator Tools Template</strong>을 찾으세요. 자주 쓰이는 자동화 도구가 담긴 사전 구축 솔루션입니다.</p>
 <div class="img-cols img-cols-30">
 <div>
-<p>템플릿 카드의 점 세 개 메뉴를 열고 <strong>New solution from template</strong>(템플릿에서 새 솔루션)을 선택합니다. 도구는 이미 Orchestrator에 배포되어 있으므로 게시할 필요는 없습니다. 소스 코드만 검토하면 됩니다.
+<p>템플릿 카드의 점 세 개 메뉴를 열고 <strong>New solution from template</strong>을 선택합니다. 도구는 이미 Orchestrator에 배포되어 있으므로 따로 배포할 필요가 없습니다. 소스 코드만 살펴보면 됩니다.
   </p>
 </div>
 <div>
@@ -1263,7 +1222,7 @@
 </div>
 </div>
 <h3 id="2-api">2. API 워크플로 살펴보기<a class="headerlink" href="#2-api" title="Permanent link">&para;</a></h3>
-<p>템플릿 솔루션이 로드되면 왼쪽 Explorer 패널에서 <strong>Orchestrator Tools</strong> 폴더를 펼치세요.</p>
+<p>템플릿 솔루션이 로드되면 왼쪽 Explorer 패널에서 펼치세요.</p>
 <p>사용 가능한 도구 목록이 보입니다. 먼저 <strong>Get ServiceNow Incident Notes</strong>라는 API 워크플로를 선택하세요.</p>
 <div class="img-cols img-cols-70">
 <div>
@@ -1275,15 +1234,15 @@
   </p>
 </div>
 </div>
-<p>ServiceNow 도구는 요청을 동적으로 만듭니다. <strong>ServiceNow HTTP Request</strong>에는 도구의 입력 인수로 API 쿼리 URL이 어떻게 조립되는지 정확히 보여 주는 JS 표현식이 있습니다. API 응답은 파싱되어 출력으로 전송되고, 이 출력이 에이전트에게 돌아갑니다.</p>
+<p>ServiceNow 도구는 요청을 동적으로 만듭니다. <strong>Get ServiceNow Incidents</strong>를 열고 <strong>ServiceNow HTTP Request</strong> 단계를 선택하세요. <strong>Request URL</strong>에는 도구의 입력 인수로 API 쿼리 URL이 어떻게 조립되는지 정확히 보여 주는 JS 표현식이 있습니다. API 응답은 파싱되어 출력으로 전송되고, 이 출력이 에이전트에게 돌아갑니다.</p>
 <p><img alt="동적 요청 URL이 담긴 JS 표현식 편집기를 보여 주는 ServiceNow 인시던트 도구" class="screenshot" src="../../../conversational-agents/2-review-tools.images/5-incidents-http-request-url-W.png" width="900" /></p>
-<p><strong>Get Orchestrator Jobs</strong> 같은 API 워크플로도 같은 방식으로 동작하지만, ServiceNow 대신 Orchestrator와 통신합니다. 프로세스 이름과 시간 범위로 잡을 필터링합니다. 특별한 날짜 형식과, 인수의 설명(description)에서 에이전트에게 지시하는 방식을 눈여겨보세요.</p>
+<p><strong>Get Orchestrator Jobs</strong> API 워크플로도 같은 방식으로 동작하지만, ServiceNow 대신 Orchestrator와 통신합니다. 프로세스 이름과 시간 범위로 잡을 필터링합니다. 특별한 날짜 형식과, 인수의 설명(description)에서 에이전트에게 지시하는 방식을 눈여겨보세요.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Filter jobs after this date. Format: "2026-04-07T00%3A00%3A00.00Z". Default 30 days from today.
 </code></pre></div>
 <p><img alt="Orchestrator API 연결과 요청 URL을 보여 주는 Get Orchestrator Jobs 워크플로" class="screenshot" src="../../../conversational-agents/2-review-tools.images/6-orchestrator-jobs-workflow-W.png" width="900" /></p>
 <h3 id="3-rpa">3. RPA 도구 검토하기<a class="headerlink" href="#3-rpa" title="Permanent link">&para;</a></h3>
 <p>Data Fabric에서 데이터를 읽는 RPA 워크플로인 <strong>Get Approved Invoices</strong>를 열어 보세요.</p>
-<p><img alt="Assign, Search, HTTP Request, Response 단계를 보여 주는 도구 워크플로" class="screenshot" src="../../../conversational-agents/2-review-tools.images/3-review-tool-implementation.png" width="800" /></p>
+<p><img alt="Query Entity Records와 For each Record 단계를 보여 주는 Get Approved Invoices 워크플로" class="screenshot" src="../../../conversational-agents/2-review-tools.images/3-review-tool-implementation.png" width="800" /></p>
 <div class="img-cols img-cols-70">
 <div>
 <p><strong>Data Manager</strong> 패널을 열어 도구의 구성을 확인하세요.</p>
@@ -1296,7 +1255,7 @@
 </div>
 </div>
 <h3 id="4">4. 에이전트 모양 구성하기<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
-<p>실제 테스트를 실행하기 전에 환영 메시지를 추가하고, 에이전트가 답하도록 만들어진 프롬프트를 추천해 두는 것이 좋은 습관입니다. 에이전트 구성을 열고 <strong>Appearance</strong> 섹션을 채우세요.</p>
+<p>실제 테스트를 실행하기 전에 환영 메시지를 추가하고, 에이전트가 답하도록 만들어진 프롬프트를 추천해 두는 것이 좋은 습관입니다. 여러분의 에이전트가 있는 솔루션으로 돌아가 에이전트 구성을 열고 <strong>Appearance</strong> 섹션을 채우세요.</p>
 <div class="img-cols img-cols-50">
 <div>
 <p><strong>Welcome title</strong>(환영 제목)과 <strong>Welcome description</strong>(환영 설명)을 설정한 다음, <strong>Edit starting prompts</strong>(시작 프롬프트 편집)를 클릭해 채팅 인터페이스에 표시될 추천 질문을 정의합니다.</p>
@@ -1410,7 +1369,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/extra.js"></script>
       

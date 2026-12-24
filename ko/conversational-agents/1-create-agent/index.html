@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -63,7 +63,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -130,7 +130,12 @@
     
     
     
-      <div class="md-header__option">
+      
+<a href="https://tpenlabs.uipath.host/wtf-portal" class="md-header__button md-icon" title="My courses and catalog" aria-label="My courses and catalog (opens in a new window)" target="_blank" rel="noopener noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></svg>
+</a>
+
+<div class="md-header__option">
   <div class="md-select">
     
     <button class="md-header__button md-icon" aria-label="언어설정">
@@ -314,25 +319,6 @@
     
   
   다음 단계
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://uipath-practice.github.io/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Catalog
 
       </a>
     </li>
@@ -1220,33 +1206,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://uipath-practice.github.io/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1270,23 +1229,23 @@
 <ol>
 <li><strong>Studio Web</strong>에서 새 대화형 에이전트 만들기</li>
 <li><strong>Autopilot</strong>이 에이전트의 목적 설명을 바탕으로 시스템 프롬프트를 생성하도록 맡기기</li>
-<li>Autopilot이 찾아낸 도구와 컨텍스트 검토하기</li>
+<li>Autopilot이 찾아낸 도구와 컨텍스트 소스 중 에이전트가 사용할 것을 선택하기</li>
 <li><strong>Context Grounding 인덱스</strong>를 연결해 에이전트 응답에 근거 부여하기</li>
 </ol>
 </div>
 <h2 id="_1">목표<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>이전 실습에서 다룬 인보이스와 ServiceNow 티켓에 대한 질문에 답하는 대화형 에이전트를 만듭니다. <strong>Autopilot</strong>이 여러분의 설명을 분석하고, 사용 가능한 도구를 자동으로 연결하고, 에이전트의 행동을 이끄는 시스템 프롬프트를 생성합니다. 레슨이 끝나면 챗봇 에이전트가 실제 데이터와 문서에 근거를 두게 되어 환각(hallucination) 답변을 방지할 수 있습니다.</p>
+<p>이전 실습에서 다룬 인보이스와 ServiceNow 티켓에 대한 질문에 답하는 대화형 에이전트를 만듭니다. <strong>Autopilot</strong>이 설명을 분석하고, 여러분이 연결할 수 있는 도구를 찾고, 에이전트의 동작을 안내하는 시스템 프롬프트를 생성합니다. 완성된 챗봇 에이전트는 실제 데이터와 문서에 근거를 두므로 지어낸 답변을 막을 수 있습니다.</p>
 <h2 id="autopilot_1">Autopilot이 중요한 이유<a class="headerlink" href="#autopilot_1" title="Permanent link">&para;</a></h2>
 <p>에이전트를 처음부터 직접 구성하는 일은 부담스러울 수 있습니다. 알맞은 도구를 고르고, 명확한 지시문을 쓰고, 모든 것이 함께 잘 동작하도록 만들어야 하니까요. <strong>Autopilot</strong>이 그 무거운 일을 대신합니다. 여러분이 자연어로 쓴 설명을 읽고, <strong>Orchestrator</strong>에서 사용 가능한 도구와 컨텍스트 소스를 스캔한 뒤, 이 모든 것을 하나로 엮은 시스템 프롬프트를 생성합니다. 결과를 검토하고 다듬으세요 — 직접 수정해도 되고, Autopilot 채팅으로 해도 됩니다.</p>
 <h2 id="_2">단계<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <h3 id="1-studio-web">1. Studio Web을 열고 새 에이전트 만들기<a class="headerlink" href="#1-studio-web" title="Permanent link">&para;</a></h3>
 <div class="img-cols img-cols-30">
 <div>
-<p><strong>Studio Web</strong>에서 오른쪽 상단의 파란색 <strong>Create New</strong>(새로 만들기) 버튼을 클릭합니다. 드롭다운에서 <strong>Agent</strong>를 선택해 새 솔루션을 만듭니다.
+<p><strong>Studio Web</strong>에서 오른쪽 위의 파란색 <strong>Create New</strong> 버튼을 클릭합니다. <strong>Start building</strong> 대화 상자에서 <strong>Building Blocks</strong> 아래의 <strong>Agent</strong>를 선택합니다. 에이전트가 들어 있는 새 솔루션이 만들어집니다.
   </p>
 </div>
 <div>
-<p><img alt="Agent 옵션이 강조된 Studio Web의 Create New 메뉴" class="screenshot" src="../../../conversational-agents/1-create-agent.images/1-create-new-menu.png" />
+<p><img alt="Agent 옵션이 강조된 Studio Web의 Start building 대화 상자" class="screenshot" src="../../../conversational-agents/1-create-agent.images/1-create-new-menu.png" />
   </p>
 </div>
 </div>
@@ -1300,7 +1259,7 @@
 <div>
 <p><strong>Conversational</strong>(대화형)을 선택하세요 — 이 유형은 에이전트가 연속적인 대화를 통해 사용자 질문에 답하는 인터랙티브 대화용으로 설계되었습니다.</p>
 <p>설명 입력란에 에이전트가 해야 할 일을 <strong>Autopilot</strong>에게 알려 주세요:</p>
-<p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>This conversational agent that will use available tools from UiPath Orchestrator and context grounding indexes to answer various questions about: Invoice processing documents, ServiceNow incidents and associated Orchestrator Jobs.
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>The conversational agent that will use available tools from UiPath Orchestrator and context grounding indexes to answer various questions about: Invoice processing documents, ServiceNow incidents and associated Orchestrator Jobs.
 </code></pre></div>
   </p>
 </div>
@@ -1318,40 +1277,50 @@
 <li>컨텍스트 소스(예: <strong>Context Grounding 인덱스</strong>) 식별</li>
 <li>설명을 분석해 무엇이 관련 있는지 판단</li>
 </ul>
-<p><img alt="도구와 컨텍스트 발견에 성공한 Autopilot 분석 진행 화면" class="screenshot" src="../../../conversational-agents/1-create-agent.images/3-autopilot-analyzing.png" width="800" /></p>
-<p><strong>Autopilot</strong>이 <strong>Orchestrator</strong>에서 찾은 도구 목록을 보여 줍니다. 목록을 꼼꼼히 검토하세요. 각 도구는 에이전트가 호출할 수 있는 RPA 프로세스, API 또는 기타 자동화를 나타냅니다.</p>
-<p><img alt="Accept 버튼이 강조된, Autopilot이 발견한 사용 가능한 도구 목록" class="screenshot" src="../../../conversational-agents/1-create-agent.images/4-available-tools.png" width="800" /></p>
-<p><strong>Accept</strong>(수락)를 클릭해 이 도구들을 에이전트가 사용할 수 있도록 확정합니다. Orchestrator의 역할 기반 접근 제어(RBAC)에 따라 본인에게 사용 권한이 있는 도구만 보인다는 점에 주목하세요. 이 자동화를 게시하고 실행할 때는 로봇 사용자에게도 같은 권한이 필요합니다 — 그렇지 않으면 도구 호출이 실패합니다.</p>
+<div class="img-cols img-cols-50">
+<div>
+<p>이어서 <strong>Autopilot</strong>이 <strong>Which existing resources should I reuse?</strong>(어떤 기존 리소스를 재사용할까요?)라고 묻습니다. 목록에는 <strong>Orchestrator</strong>에서 찾은 도구와 컨텍스트가 표시됩니다. 꼼꼼히 검토하세요. 각 도구는 에이전트가 호출할 수 있는 RPA 프로세스, API 또는 기타 자동화를 나타냅니다.</p>
+<p>여섯 가지 리소스가 모두 체크되어 있는지 확인하세요.</p>
+<ul>
+<li><strong>Get Approved Invoices</strong></li>
+<li><strong>Get ServiceNow Incidents</strong></li>
+<li><strong>Get ServiceNow Incident Notes</strong></li>
+<li><strong>Post ServiceNow Incident Note</strong></li>
+<li><strong>Get Orchestrator Jobs</strong></li>
+<li><strong>ServiceNow Incidents Categorization Information</strong>(<strong>Context Grounding 인덱스</strong>)</li>
+</ul>
+<p><strong>Submit</strong>을 클릭해 에이전트에 연결합니다. 선택하지 않은 리소스는 지금은 구성되지 않은 상태로 남습니다.
+  </p>
+</div>
+<div>
+<p><img alt="다섯 개의 도구와 하나의 Context Grounding 인덱스가 모두 체크된 Autopilot 질문과 Submit 버튼" class="screenshot" src="../../../conversational-agents/1-create-agent.images/4-available-tools.png" />
+  </p>
+</div>
+</div>
+<p>Orchestrator의 역할 기반 접근 제어(RBAC)에 따라 본인에게 사용 권한이 있는 도구만 보인다는 점에 주목하세요. 이 자동화를 배포하고 실행할 때는 로봇 사용자에게도 같은 권한이 필요합니다. 그렇지 않으면 도구 호출이 실패합니다.</p>
 <h3 id="4">4. 생성된 시스템 프롬프트 검토하기<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
 <p><strong>Autopilot</strong>이 이제 완전한 시스템 프롬프트를 만들었습니다. 이 프롬프트는 다음을 정의합니다.</p>
 <ul>
-<li><strong>역할</strong> — 에이전트가 무엇인지 (예: "You are an invoice and job query specialist")</li>
-<li><strong>도구 규칙</strong> — 각 도구를 언제, 어떻게 사용할지</li>
-<li><strong>도메인 제약</strong> — 에이전트가 해야 할 일과 하지 말아야 할 일</li>
+<li><strong>역할</strong>: 에이전트가 무엇인지(예: "You are a conversational operations assistant for invoice processing...")</li>
+<li><strong>범위</strong>: 에이전트가 해야 할 일과 하지 말아야 할 일</li>
+<li><strong>출처와 근거</strong>: 어떤 컨텍스트를 사용할지, 데이터가 없을 때 어떻게 할지</li>
+<li><strong>도구</strong>: 사용 가능한 각 도구를 언제, 어떻게 사용할지</li>
+<li><strong>대화 방식</strong>: 에이전트가 질문에 답할 때 따르는 단계</li>
 </ul>
+<p><strong>Autopilot</strong>은 매번 새 프롬프트를 작성하므로 여러분의 문구는 스크린샷과 다를 것입니다.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>시스템 프롬프트는 에이전트의 기능 가이드이자 직무 기술서입니다. 잘 쓴 프롬프트가 도움이 되는 에이전트와 환각을 내뱉는 에이전트를 가릅니다.</p>
 </div>
-<p><img alt="왼쪽은 시스템 프롬프트 편집기, 오른쪽은 생성된 프롬프트를 보여 주는 Autopilot Preview" class="screenshot" src="../../../conversational-agents/1-create-agent.images/5-review-system-prompt-W.png" width="900" /></p>
-<div class="img-cols img-cols-50">
-<div>
-<p>프롬프트가 괜찮아 보이면 <strong>Accept</strong>를 클릭해 확정하세요.</p>
-<p>나중에 언제든 수정할 수 있습니다.
-  </p>
-</div>
-<div>
-<p><img alt="에이전트 행동 가이드라인이 담긴 최종 확인 대화 상자" class="screenshot" src="../../../conversational-agents/1-create-agent.images/6-confirm-behavior.png" />
-  </p>
-</div>
-</div>
+<p><img alt="연결된 도구와 컨텍스트가 녹색으로 강조된, 생성된 프롬프트를 보여 주는 시스템 프롬프트 편집기" class="screenshot" src="../../../conversational-agents/1-create-agent.images/5-review-system-prompt-W.png" width="900" /></p>
+<p>녹색 레이블은 여러분이 연결한 도구와 컨텍스트입니다. 프롬프트가 괜찮아 보이면 그대로 두세요. 나중에 언제든 편집할 수 있습니다.</p>
 <h3 id="5-context-grounding">5. Context Grounding 인덱스 추가하기<a class="headerlink" href="#5-context-grounding" title="Permanent link">&para;</a></h3>
-<p>완성도를 높이기 위해 기존 인덱스의 데이터를 추가해 봅시다. 컨텍스트가 있으면 대화형 에이전트가 출처를 인용할 수 있어, 길고 복잡한 문서를 읽어야 하는 챗봇 자동화에 특히 유용합니다.</p>
+<p>완성도를 높이기 위해 기존 인덱스 하나의 데이터를 더 추가해 봅시다. 컨텍스트가 있으면 대화형 에이전트가 출처를 인용할 수 있어, 길고 복잡한 문서를 읽어야 하는 챗봇 자동화에 특히 유용합니다.</p>
 <p><strong>에이전트 캔버스</strong>에서 Agent 노드의 <strong>Context</strong> 아래 <strong>+</strong> 아이콘을 클릭해 지식 소스를 추가합니다.</p>
 <p><img alt="추가 버튼이 강조된 Context 연결 지점이 보이는 에이전트 캔버스" class="screenshot" src="../../../conversational-agents/1-create-agent.images/7-add-context.png" width="800" /></p>
 <p>오른쪽 패널이 열리면서 사용 가능한 컨텍스트 소스가 표시됩니다. "security"를 검색해 UiPath 플랫폼에 관한 매우 포괄적인 문서를 담고 있는 <strong>UiPath Security data</strong> 인덱스를 찾으세요. 질문해 볼 만한 주제로는 <strong>데이터 암호화(data encryption), 역할 기반 접근 제어(role based access controls), 에이전틱 보안(agentic security), 데이터 레지던시(data residency)</strong> 등이 있습니다.</p>
 <ul>
-<li>원본 파일을 보관하고 싶다면 다운로드하세요: <a href="../../../assets/UiPath%20Security%20Whitepaper.pdf">UiPath Security Whitepaper.pdf</a></li>
+<li>주요 원본 파일을 보관하고 싶다면 다운로드하세요: <a href="../../../assets/UiPath%20Agentic%20Security%20Handbook.pdf">UiPath Agentic Security Handbook.pdf</a></li>
 <li><a href="https://trust.uipath.com/">UiPath Trust Portal</a>과 <a href="https://www.uipath.com/legal/trust-and-security/security">UiPath Security 페이지</a>에서 더 많은 흥미로운 백서를 살펴보고 UiPath 플랫폼 보안에 대해 알아보세요.</li>
 </ul>
 <h3 id="6">6. 에이전트가 인덱스에서 검색하는 방식 구성하기<a class="headerlink" href="#6" title="Permanent link">&para;</a></h3>
@@ -1359,6 +1328,9 @@
 <div>
 <p>인덱스를 선택하면 구성 폼이 나타납니다.</p>
 <p>이 설정들은 에이전트가 정보를 검색하고 가져오는 방식을 제어합니다.</p>
+<p>에이전트가 이 인덱스를 언제 사용해야 하는지 알 수 있도록 다음 텍스트를 <strong>Description</strong> 필드에 붙여넣으세요.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>UiPath Security data containing information about UiPath platform architecture and features
+</code></pre></div>
 <p>단순 시맨틱 검색을 사용하세요. 관련성 임계값을 0.3–0.5로 올리면 결과 범위를 좁힐 수 있습니다 — 이 문서처럼 큰 문서에 유용합니다.</p>
 <p>이제 에이전트 구성이 완료되었습니다.
   </p>
@@ -1373,7 +1345,7 @@
 <p><img alt="중앙 Agent 노드에 컨텍스트와 도구가 연결된 완성된 에이전트 구성" class="screenshot" src="../../../conversational-agents/1-create-agent.images/9-complete-agent-W.png" width="900" /></p>
 <div class="img-cols img-cols-50">
 <div>
-<p>늘 그렇듯, 의미 있는 이름을 붙이는 것도 잊지 마세요.
+<p>늘 그렇듯 솔루션과 에이전트에 의미 있는 이름을 붙이는 것을 잊지 마세요. 예를 들면 <strong>Billing Assistant</strong>와 <strong>Conversational Agent</strong>입니다.
   </p>
 </div>
 <div>
@@ -1484,7 +1456,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/extra.js"></script>
       

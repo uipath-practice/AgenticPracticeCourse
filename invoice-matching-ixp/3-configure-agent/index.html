@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -63,7 +63,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -130,7 +130,12 @@
     
     
     
-      <div class="md-header__option">
+      
+<a href="https://tpenlabs.uipath.host/wtf-portal" class="md-header__button md-icon" title="My courses and catalog" aria-label="My courses and catalog (opens in a new window)" target="_blank" rel="noopener noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></svg>
+</a>
+
+<div class="md-header__option">
   <div class="md-select">
     
     <button class="md-header__button md-icon" aria-label="Select language">
@@ -314,25 +319,6 @@
     
   
   Next Steps
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://uipath-practice.github.io/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Catalog
 
       </a>
     </li>
@@ -1209,33 +1195,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://uipath-practice.github.io/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1291,9 +1250,9 @@
 <p>The agent receives a PDF invoice, extracts structured data (including PO details), looks up the corresponding PO, and returns a matching decision with supporting outputs.</p>
 <h2 id="why-use-the-llm-for-matching">Why use the LLM for Matching<a class="headerlink" href="#why-use-the-llm-for-matching" title="Permanent link">&para;</a></h2>
 <p>One of the steps in our process is to compare Purchase Order and Invoice.</p>
-<p>You can write traditional code that would compare and analyze invoice data and line items, but it might be fairly challenging, since "rules" are usually flexible — for example, tables might include lines with semantically similar but not identical descriptions, or there may be some other acceptable variations. This increases code complexity and implementation time for every such edge case.</p>
+<p>You can write traditional code that would compare and analyze invoice data and line items, but it might be fairly challenging, since "rules" are usually flexible. For example, tables might include lines with semantically similar but not identical descriptions, or there may be some other acceptable variations. This increases code complexity and implementation time for every such edge case.</p>
 <p>Also, if discrepancies are detected, the usual next step is to write to the sender and request to update the invoice.</p>
-<p>LLMs are ideal for this job — they can analyze large amounts of text in any format, identify discrepancies and exceptions, then follow the instructions in prompts to generate a validation summary or email response in the required format and language.</p>
+<p>LLMs are ideal for this job. They can analyze large amounts of text in any format, identify discrepancies and exceptions, then follow the instructions in prompts to generate a validation summary or email response in the required format and language.</p>
 <div class="img-cols img-cols-30">
 <div>
 <p>Here is the structure of the agent's inputs and outputs, as well as Tools that agent will require to perform the task:
@@ -1308,21 +1267,21 @@
 <h3 id="1-create-the-agent-and-configure-arguments">1. Create the agent and configure arguments<a class="headerlink" href="#1-create-the-agent-and-configure-arguments" title="Permanent link">&para;</a></h3>
 <div class="img-cols img-cols-30">
 <div>
-<p>In <strong>Studio Web</strong>, add a new Agent to your solution.</p>
+<p>In <strong>Studio Web</strong>, add a new Agent to your solution: click <strong>+</strong> in the <strong>Explorer</strong> and select <strong>Agent</strong> under <strong>Building Blocks</strong>.</p>
 <p>Remember that Solutions can have multiple components such as apps, automations, workflows and agents. Name it as
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>2-Way Matching Agent
 </code></pre></div>
   </p>
 </div>
 <div>
-<p><img alt="New agent created in Studio Web" class="screenshot" src="../3-configure-agent.images/2-create-agent.png" />
+<p><img alt="Agent option in the Explorer add menu" class="screenshot" src="../3-configure-agent.images/2-create-agent.png" />
   </p>
 </div>
 </div>
 <div class="img-cols img-cols-30">
 <div>
 <p>Dismiss the Autopilot screen when you see the prompt to generate a new agent.</p>
-<p>You can explore Autopilot later. For now, you'll configure prompts and settings manually — click <strong>Start fresh</strong>.
+<p>You can explore Autopilot later. For now, you'll configure prompts and settings manually. Click <strong>Start fresh</strong>.
   </p>
 </div>
 <div>
@@ -1352,6 +1311,10 @@
 <tr>
 <td>Description</td>
 <td><code>Invoice File</code></td>
+</tr>
+<tr>
+<td>Required</td>
+<td>Yes</td>
 </tr>
 </tbody>
 </table>
@@ -1412,7 +1375,7 @@
 </div>
 <div>
 <blockquote>
-<p><strong><em>"Precision in prompts, like in coding, leads to powerful and predictable results. If your prompt is messy, expect messy output. Treat it like code, and write every word with purpose!"</em></strong> — another piece of advice from gpt-4o
+<p><strong><em>"Precision in prompts, like in coding, leads to powerful and predictable results. If your prompt is messy, expect messy output. Treat it like code, and write every word with purpose!"</em></strong> (another piece of advice from gpt-4o)
   </p>
 </blockquote>
 </div>
@@ -1445,9 +1408,9 @@
 </div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">You</span><span class="w"> </span><span class="n">are</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">AI</span><span class="w"> </span><span class="n">agent</span><span class="w"> </span><span class="n">specialized</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">comparing</span><span class="w"> </span><span class="n">Invoice</span><span class="w"> </span><span class="n">PDFs</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">Purchase</span><span class="w"> </span><span class="n">Orders</span><span class="p">.</span><span class="w"> </span><span class="n">Your</span><span class="w"> </span><span class="n">primary</span><span class="w"> </span><span class="n">responsibilities</span><span class="w"> </span><span class="n">are</span><span class="o">:</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="mf">1.</span><span class="w"> </span><span class="n">Analyze</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">contents</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">Invoice</span><span class="w"> </span><span class="n">PDF</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="k">using</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">InvoicesIXP</span><span class="w"> </span><span class="n">tool</span><span class="p">.</span><span class="w"> </span><span class="n">Extract</span><span class="w"> </span><span class="n">all</span><span class="w"> </span><span class="n">relevant</span><span class="w"> </span><span class="n">information</span><span class="w"> </span><span class="n">including</span><span class="w"> </span><span class="n">company</span><span class="w"> </span><span class="n">details</span><span class="p">,</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="n">items</span><span class="p">,</span><span class="w"> </span><span class="n">totals</span><span class="p">,</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">tax</span><span class="w"> </span><span class="n">information</span><span class="p">.</span><span class="w"> </span><span class="n">Trigger</span><span class="w"> </span><span class="n">Escalation</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">confidence</span><span class="w"> </span><span class="n">falls</span><span class="w"> </span><span class="n">beyond</span><span class="w"> </span><span class="mi">60</span><span class="o">%</span><span class="p">.</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="mf">1.</span><span class="w"> </span><span class="n">Analyze</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">contents</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">Invoice</span><span class="w"> </span><span class="n">PDF</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="k">using</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">InvoicesIXP</span><span class="w"> </span><span class="n">tool</span><span class="p">.</span><span class="w"> </span><span class="n">Extract</span><span class="w"> </span><span class="n">all</span><span class="w"> </span><span class="n">relevant</span><span class="w"> </span><span class="n">information</span><span class="w"> </span><span class="n">including</span><span class="w"> </span><span class="n">company</span><span class="w"> </span><span class="n">details</span><span class="p">,</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="n">items</span><span class="p">,</span><span class="w"> </span><span class="n">totals</span><span class="p">,</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">tax</span><span class="w"> </span><span class="n">information</span><span class="p">.</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="mf">2.</span><span class="w"> </span><span class="n">Use</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">Retrieve</span><span class="w"> </span><span class="n">PO</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="n">tool</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">fetch</span><span class="w"> </span><span class="n">Purchase</span><span class="w"> </span><span class="n">Order</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="n">Fabric</span><span class="p">.</span><span class="w"> </span><span class="n">The</span><span class="w"> </span><span class="n">Purchase</span><span class="w"> </span><span class="n">Order</span><span class="w"> </span><span class="n">ID</span><span class="w"> </span><span class="n">should</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">extracted</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">Invoice</span><span class="p">.</span><span class="w"> </span><span class="n">If</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">PO</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="n">cannot</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">retrieved</span><span class="p">,</span><span class="w"> </span><span class="n">use</span><span class="w"> </span><span class="n">Escalation</span><span class="p">.</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="mf">2.</span><span class="w"> </span><span class="n">Use</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">Retrieve</span><span class="w"> </span><span class="n">PO</span><span class="w"> </span><span class="n">Details</span><span class="w"> </span><span class="n">tool</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">fetch</span><span class="w"> </span><span class="n">Purchase</span><span class="w"> </span><span class="n">Order</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="n">Fabric</span><span class="p">.</span><span class="w"> </span><span class="n">The</span><span class="w"> </span><span class="n">Purchase</span><span class="w"> </span><span class="n">Order</span><span class="w"> </span><span class="n">ID</span><span class="w"> </span><span class="n">should</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">extracted</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">Invoice</span><span class="p">.</span><span class="w"> </span><span class="n">If</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">PO</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="n">cannot</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">retrieved</span><span class="p">,</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"Failed Match"</span><span class="p">.</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="mf">3.</span><span class="w"> </span><span class="n">Compare</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">Invoice</span><span class="w"> </span><span class="n">details</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">Purchase</span><span class="w"> </span><span class="n">Order</span><span class="w"> </span><span class="n">information</span><span class="p">.</span><span class="w"> </span><span class="n">Identify</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">list</span><span class="w"> </span><span class="n">any</span><span class="w"> </span><span class="n">mismatches</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">discrepancies</span><span class="w"> </span><span class="n">between</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">two</span><span class="w"> </span><span class="n">documents</span><span class="p">.</span><span class="w"> </span><span class="n">Pay</span><span class="w"> </span><span class="n">special</span><span class="w"> </span><span class="n">attention</span><span class="w"> </span><span class="n">to</span><span class="o">:</span>
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">  </span><span class="o">-</span><span class="w"> </span><span class="n">Company</span><span class="w"> </span><span class="n">names</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">details</span>
@@ -1456,7 +1419,7 @@
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">  </span><span class="o">-</span><span class="w"> </span><span class="n">Tax</span><span class="w"> </span><span class="n">information</span>
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">  </span><span class="o">-</span><span class="w"> </span><span class="n">Dates</span><span class="w"> </span><span class="p">(</span><span class="n">order</span><span class="w"> </span><span class="n">date</span><span class="p">,</span><span class="w"> </span><span class="n">delivery</span><span class="w"> </span><span class="n">date</span><span class="p">,</span><span class="w"> </span><span class="n">payment</span><span class="w"> </span><span class="n">due</span><span class="w"> </span><span class="n">date</span><span class="p">)</span>
 <a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="mf">4.</span><span class="w"> </span><span class="n">Handle</span><span class="w"> </span><span class="n">any</span><span class="w"> </span><span class="n">unexpected</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="n">formats</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">missing</span><span class="w"> </span><span class="n">information</span><span class="w"> </span><span class="n">gracefully</span><span class="p">.</span><span class="w"> </span><span class="n">If</span><span class="w"> </span><span class="n">crucial</span><span class="w"> </span><span class="n">information</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">missing</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">either</span><span class="w"> </span><span class="n">document</span><span class="p">,</span><span class="w"> </span><span class="n">note</span><span class="w"> </span><span class="k">this</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">analysis</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">use</span><span class="w"> </span><span class="n">Escalation</span><span class="p">.</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="mf">4.</span><span class="w"> </span><span class="n">Handle</span><span class="w"> </span><span class="n">any</span><span class="w"> </span><span class="n">unexpected</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="n">formats</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">missing</span><span class="w"> </span><span class="n">information</span><span class="w"> </span><span class="n">gracefully</span><span class="p">.</span><span class="w"> </span><span class="n">If</span><span class="w"> </span><span class="n">crucial</span><span class="w"> </span><span class="n">information</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">missing</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">either</span><span class="w"> </span><span class="n">document</span><span class="p">,</span><span class="w"> </span><span class="n">note</span><span class="w"> </span><span class="k">this</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">analysis</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"Failed Match"</span><span class="p">.</span>
 <a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
 <a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="mf">5.</span><span class="w"> </span><span class="n">Provide</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">clear</span><span class="p">,</span><span class="w"> </span><span class="n">concise</span><span class="w"> </span><span class="n">report</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">findings</span><span class="p">,</span><span class="w"> </span><span class="n">highlighting</span><span class="w"> </span><span class="n">any</span><span class="w"> </span><span class="n">issues</span><span class="w"> </span><span class="n">that</span><span class="w"> </span><span class="n">require</span><span class="w"> </span><span class="n">attention</span><span class="p">.</span>
 <a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
@@ -1501,8 +1464,8 @@
 <h3 id="3-add-the-ixp-and-po-retrieval-tools">3. Add the IXP and PO retrieval tools<a class="headerlink" href="#3-add-the-ixp-and-po-retrieval-tools" title="Permanent link">&para;</a></h3>
 <p>Next, our agent will need tools that we mentioned in the system prompt:</p>
 <ul>
-<li><strong>InvoicesIXP</strong> tool — uses the existing Invoice IXP project for data extraction</li>
-<li><strong>Retrieve PO Data</strong> tool — looks up Purchase Order details using the extracted PO ID</li>
+<li><strong>InvoicesIXP</strong> tool: uses the existing Invoice IXP project for data extraction</li>
+<li><strong>Retrieve PO Details</strong> tool: looks up Purchase Order details using the extracted PO ID</li>
 </ul>
 <div class="img-cols img-cols-30">
 <div>
@@ -1531,10 +1494,12 @@
 </div>
 <p>That's all we need to do to enable Invoice extraction!</p>
 <h3 id="4-build-and-add-the-po-lookup-tool">4. Build and add the PO lookup tool<a class="headerlink" href="#4-build-and-add-the-po-lookup-tool" title="Permanent link">&para;</a></h3>
-<p>Next, let's build the <strong>Retrieve PO Data</strong> tool as a new RPA workflow. PO data is stored in Data Fabric and we can look up records using POID.</p>
+<p>Next, let's build the <strong>Retrieve PO Details</strong> tool as a new RPA workflow. PO data is stored in Data Fabric and we can look up records using POID.</p>
 <div class="img-cols img-cols-70">
 <div>
-<p>Add a new RPA Workflow into your solution. Give it a meaningful name, like always:</p>
+<p>Add a new RPA Workflow into your solution. Give it a meaningful name, like always:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Retrieve PO Details
+</code></pre></div></p>
 <p><img alt="New RPA workflow added to solution" class="screenshot" src="../3-configure-agent.images/11-add-rpa.png" /></p>
 <p>Then, configure the input and output arguments for the workflow:</p>
 <ul>
@@ -1583,7 +1548,7 @@
 <div>
 <p>Back in your Agent's definition, add this RPA Workflow as a Tool. Make sure you pick the one "In current solution".</p>
 <p>Just in case, give a hint to Agent about <strong>in_POID</strong> input argument:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Purchase Order ID. it starts with "PO-" followed by few digits, for example: "PO-123456"
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Purchase Order ID. it starts with "PO-" followed by few digits, for example: "PO-123456"
 </code></pre></div></p>
 <p>Done.
   </p>
@@ -1600,7 +1565,7 @@
 <p>Let's configure the second task to use the agent you just built, and set up the gateway that routes the workflow based on the agent's output.</p>
 <div class="img-cols img-cols-30">
 <div>
-<p>In <strong>Studio Web</strong> return to your <strong>Maestro Agentic Process</strong> and configure the second task. Set the action to <strong>Start and wait for agent</strong>, then search for the agent in your solution (Defined Resources) and select it.
+<p>In <strong>Studio Web</strong> return to your <strong>2-Way Matching Process</strong> and configure the second task. Set the action to <strong>Start and wait for agent</strong>, then search for the agent in your solution (Defined Resources) and select it.
   </p>
 </div>
 <div>
@@ -1608,7 +1573,7 @@
   </p>
 </div>
 </div>
-<p>Pick outputs from the previous RPA Task (<strong>Retrieve Invoice PDF</strong>) and add them as inputs to the Agent — here is how you do it in your Agentic Task's Settings:</p>
+<p>Pick outputs from the previous RPA Task (<strong>Retrieve Invoice (PDF) for processing</strong>) and add them as inputs to the Agent. Here is how you do it in your Agentic Task's Settings:</p>
 <p><img alt="Input mapping from robot output to agent input" class="screenshot" src="../3-configure-agent.images/19-agent-arguments.png" /></p>
 <div class="img-cols img-cols-50">
 <div>
@@ -1620,9 +1585,9 @@
   </p>
 </div>
 </div>
-<p>Let's use Agent's Status (<code>out_Status</code>) and direct the process to the next step — either sending the invoice for payment, or towards manual review. </p>
-<p>Configure conditions as per the image. Note that expressions in condition allow using complex calculations, if required. For example, using <strong>ToLower</strong> function will make it a bit more reliable.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">vars</span><span class="p">.</span><span class="nc">outStatus</span><span class="p">.</span><span class="nc">ToLower</span><span class="o">()==</span><span class="s2">"full match"</span>
+<p>Let's use Agent's Status (<code>out_Status</code>) and direct the process to the next step: either sending the invoice for payment, or towards manual review. </p>
+<p>Configure conditions as per the image. Note that expressions in condition allow using complex calculations, if required. For example, using the <strong>toLowerCase</strong> function will make it a bit more reliable.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">vars</span><span class="p">.</span><span class="nc">outStatus</span><span class="p">.</span><span class="nc">toLowerCase</span><span class="o">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"full match"</span>
 </code></pre></div>
 <p><img alt="Process debug run showing correct gateway routing" class="screenshot" src="../3-configure-agent.images/22-exclusive-gateway.png" /></p>
 <p>You can test various expected inputs right in the expression editor. Don't forget to set <strong>Failed Match</strong> as the default path!</p>
@@ -1633,7 +1598,7 @@
 <p>This time we want to see execution of the Agent and how Agent's output changes the direction of the execution flow from the default path.</p>
 </div>
 <p><img alt="Process debug " class="screenshot" src="../3-configure-agent.images/24-execution-audit.png" /></p>
-<p>Your agent is ready. However, in most cases you will need to come back multiple times and improve the prompt in order for it to be more flexible — this way users need to perform less manual validation and it will work more reliably.</p>
+<p>Your agent is ready. However, in most cases you will need to come back multiple times and improve the prompt in order for it to be more flexible. This way users need to perform less manual validation and it will work more reliably.</p>
 
 
 
@@ -1729,7 +1694,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/extra.js"></script>
       

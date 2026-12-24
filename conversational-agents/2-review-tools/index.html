@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -63,7 +63,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -130,7 +130,12 @@
     
     
     
-      <div class="md-header__option">
+      
+<a href="https://tpenlabs.uipath.host/wtf-portal" class="md-header__button md-icon" title="My courses and catalog" aria-label="My courses and catalog (opens in a new window)" target="_blank" rel="noopener noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></svg>
+</a>
+
+<div class="md-header__option">
   <div class="md-select">
     
     <button class="md-header__button md-icon" aria-label="Select language">
@@ -314,25 +319,6 @@
     
   
   Next Steps
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://uipath-practice.github.io/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Catalog
 
       </a>
     </li>
@@ -1187,33 +1173,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://uipath-practice.github.io/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1244,7 +1203,7 @@
 <h2 id="goal">Goal<a class="headerlink" href="#goal" title="Permanent link">&para;</a></h2>
 <p>In this lesson you'll explore the tools available to your agent by examining their source code. The tools that we have added are pre-built automations (<strong>RPA and API Workflows</strong>) that your agent can invoke - understanding what they do, what data they need (inputs) and what data they return (outputs) is essential to configuring and using your agent correctly.</p>
 <h2 id="what-are-tools">What Are Tools?<a class="headerlink" href="#what-are-tools" title="Permanent link">&para;</a></h2>
-<p>Tools are reusable automations built in Studio Web and published to <strong>Orchestrator</strong> in <strong>Orchestrator Tools</strong> folder. When your agent needs to do something - query <strong>Data Fabric</strong> to retrieve invoice data, list <strong>ServiceNow</strong> incidents or add a note to an Incident - it finds the best matching tool based on its description and runs it. Tools you will see here are simple, but these could be any existing components available in Orchestrator which you want to expose to a chatbot, including UI automations or Integration Service activities.</p>
+<p>Tools are reusable automations built in Studio Web and deployed to <strong>Orchestrator</strong> in <strong>Orchestrator Tools</strong> folder. When your agent needs to do something - query <strong>Data Fabric</strong> to retrieve invoice data, list <strong>ServiceNow</strong> incidents or add a note to an Incident - it finds the best matching tool based on its description and runs it. Tools you will see here are simple, but these could be any existing components available in Orchestrator which you want to expose to a chatbot, including UI automations or Integration Service activities.</p>
 <p>In any case, each tool has a <strong>Workflow</strong> (the automation logic inside), <strong>Inputs</strong> - data the tool needs to execute, <strong>Outputs</strong> - data the tool returns to the agent.</p>
 <p>Data for Input Arguments is generated based on <strong>Argument Descriptions</strong> and <strong>Prompts</strong> every time - this is the reason you always write the descriptions. The tool call creates an Orchestrator Job in the backend and waits for results when Job is completed. Agent then reviews the results and continues moving to its goal, or achieving it and finishing its own execution.</p>
 <p>By reviewing your tools before configuring your agent, you'll understand what your octopus agent can do.</p>
@@ -1254,7 +1213,7 @@
 <p>Search for "orchestrator tool" to find the <strong>Orchestrator Tools Template</strong> - a pre-built solution containing common automation tools.</p>
 <div class="img-cols img-cols-30">
 <div>
-<p>Open the three-dot menu on the template card and select <strong>New solution from template</strong>. You don't need to publish it as tools have already been deployed in Orchestrator. You'll only review the source code.
+<p>Open the three-dot menu on the template card and select <strong>New solution from template</strong>. You don't need to deploy it as tools have already been deployed in Orchestrator. You'll only review the source code.
   </p>
 </div>
 <div>
@@ -1263,7 +1222,7 @@
 </div>
 </div>
 <h3 id="2-examine-api-workflows">2. Examine API workflows<a class="headerlink" href="#2-examine-api-workflows" title="Permanent link">&para;</a></h3>
-<p>Once the template solution loads, expand the <strong>Orchestrator Tools</strong> folder in the Explorer panel on the left.</p>
+<p>Once the template solution loads, expand it in the Explorer panel on the left.</p>
 <p>You'll see a list of available tools. Select API workflow called <strong>Get ServiceNow Incident Notes</strong> to start with.</p>
 <div class="img-cols img-cols-70">
 <div>
@@ -1275,15 +1234,15 @@
   </p>
 </div>
 </div>
-<p>ServiceNow tools build their requests dynamically. <strong>ServiceNow HTTP Request</strong> has a JS expression which shows exactly how the API query URL is constructed from the tool's input arguments. API response is parsed and sent as output, which goes back to the agent. </p>
+<p>ServiceNow tools build their requests dynamically. Open <strong>Get ServiceNow Incidents</strong> and select the <strong>ServiceNow HTTP Request</strong> step. Its <strong>Request URL</strong> has a JS expression which shows exactly how the API query URL is constructed from the tool's input arguments. API response is parsed and sent as output, which goes back to the agent. </p>
 <p><img alt="ServiceNow incidents tool showing JS expression editor with dynamic request URL" class="screenshot" src="../2-review-tools.images/5-incidents-http-request-url-W.png" width="900" /></p>
-<p>API workflow like <strong>Get Orchestrator Jobs</strong> work the same way, but talks to Orchestrator instead of ServiceNow. It filters jobs by process name and time range. Notice the special date format and how you instruct the agent in the Argument's description:</p>
+<p>The <strong>Get Orchestrator Jobs</strong> API workflow works the same way, but talks to Orchestrator instead of ServiceNow. It filters jobs by process name and time range. Notice the special date format and how you instruct the agent in the Argument's description:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Filter jobs after this date. Format: "2026-04-07T00%3A00%3A00.00Z". Default 30 days from today.
 </code></pre></div>
 <p><img alt="Get Orchestrator Jobs workflow showing Orchestrator API connection and request URL" class="screenshot" src="../2-review-tools.images/6-orchestrator-jobs-workflow-W.png" width="900" /></p>
 <h3 id="3-review-rpa-tool">3. Review RPA tool<a class="headerlink" href="#3-review-rpa-tool" title="Permanent link">&para;</a></h3>
 <p>Open <strong>Get Approved Invoices</strong> - RPA workflow that reads data from Data Fabric: </p>
-<p><img alt="Tool workflow showing Assign, Search, HTTP Request, and Response steps" class="screenshot" src="../2-review-tools.images/3-review-tool-implementation.png" width="800" /></p>
+<p><img alt="Get Approved Invoices workflow showing the Query Entity Records and For each Record steps" class="screenshot" src="../2-review-tools.images/3-review-tool-implementation.png" width="800" /></p>
 <div class="img-cols img-cols-70">
 <div>
 <p>Open the <strong>Data Manager</strong> panel to see the tool's configuration.</p>
@@ -1296,11 +1255,11 @@
 </div>
 </div>
 <h3 id="4-configure-agent-appearance">4. Configure agent appearance<a class="headerlink" href="#4-configure-agent-appearance" title="Permanent link">&para;</a></h3>
-<p>Before running actual tests, it's a good practice to add a welcome message and recommend prompts that the agent is supposed to answer. Open your agent's configuration and fill in the <strong>Appearance</strong> section:</p>
+<p>Before running actual tests, it's a good practice to add a welcome message and recommend prompts that the agent is supposed to answer. Go back to the solution with your own agent, open the agent's configuration and fill in the <strong>Appearance</strong> section:</p>
 <div class="img-cols img-cols-50">
 <div>
 <p>Set a <strong>Welcome title</strong> and <strong>Welcome description</strong>, then click <strong>Edit starting prompts</strong> to define the suggested questions that appear in the chat interface.</p>
-<p>Starting prompts appear as clickable chips in the chat interface. They're a quick way to kick off common test conversations — and to give end users a helpful starting point.
+<p>Starting prompts appear as clickable chips in the chat interface. They're a quick way to kick off common test conversations and to give end users a helpful starting point.
   </p>
 </div>
 <div>
@@ -1311,7 +1270,7 @@
 <p>Each row has two fields: a short <strong>Display prompt</strong> the user sees, and the full <strong>Actual prompt</strong> sent to the model. Keep display prompts short and friendly; put the real detail in the actual prompt.</p>
 <p>Click <strong>Save</strong> when done.</p>
 <p><img alt="Starting prompts builder showing six predefined prompt pairs ready to save" class="screenshot" src="../2-review-tools.images/8-starting-prompts-builder-W.png" width="900" /></p>
-<p>Your agent is now ready to use these tools confidently — let's give it a try!</p>
+<p>Your agent is now ready to use these tools confidently. Let's give it a try!</p>
 
 
 
@@ -1407,7 +1366,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/extra.js"></script>
       

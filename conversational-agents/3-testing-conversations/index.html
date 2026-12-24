@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -63,7 +63,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -130,7 +130,12 @@
     
     
     
-      <div class="md-header__option">
+      
+<a href="https://tpenlabs.uipath.host/wtf-portal" class="md-header__button md-icon" title="My courses and catalog" aria-label="My courses and catalog (opens in a new window)" target="_blank" rel="noopener noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></svg>
+</a>
+
+<div class="md-header__option">
   <div class="md-select">
     
     <button class="md-header__button md-icon" aria-label="Select language">
@@ -314,25 +319,6 @@
     
   
   Next Steps
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://uipath-practice.github.io/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Catalog
 
       </a>
     </li>
@@ -1123,10 +1109,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#6-evaluating-your-agent" class="md-nav__link">
+  <a href="#6-try-the-remaining-prompts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. Evaluating your agent
+        6. Try the remaining prompts
       
     </span>
   </a>
@@ -1134,10 +1120,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#7-going-live" class="md-nav__link">
+  <a href="#7-evaluating-your-agent" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7. Going live
+        7. Evaluating your agent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-going-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Going live
       
     </span>
   </a>
@@ -1220,33 +1217,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://uipath-practice.github.io/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1269,8 +1239,8 @@
 <p class="admonition-title">Here is our plan for this lesson:</p>
 <ol>
 <li>Run the agent in debug mode and test it from several different angles</li>
-<li>Evaluate each response — did the agent use the right tools, cite its sources, and did write operations actually stick?</li>
-<li>Understand evaluation options and publish your agent live</li>
+<li>Evaluate each response: did the agent use the right tools, cite its sources, and did write operations actually stick?</li>
+<li>Understand evaluation options and deploy your agent live</li>
 </ol>
 </div>
 <h2 id="goal">Goal<a class="headerlink" href="#goal" title="Permanent link">&para;</a></h2>
@@ -1289,12 +1259,12 @@
 <h3 id="1-start-a-chat-session">1. Start a chat session<a class="headerlink" href="#1-start-a-chat-session" title="Permanent link">&para;</a></h3>
 <p>Click <strong>Debug</strong> to open the debug configuration dialog. Review the resources listed under <strong>Context</strong> and <strong>Processes</strong> - these are what the agent will have access to during the session.</p>
 <p><img alt="Debug configuration showing selected context sources and process tools" class="screenshot" src="../3-testing-conversations.images/1-debug-configuration-W.png" width="900" /></p>
-<p>Make sure all the tools and context sources you want to test are ticked, then click <strong>Save &amp; Debug</strong>.</p>
+<p>Make sure every tool and context source you want to test has a value under <strong>Debug using</strong>, then click <strong>Save &amp; Debug</strong>.</p>
 <h3 id="2-see-the-chat-interface">2. See the chat interface<a class="headerlink" href="#2-see-the-chat-interface" title="Permanent link">&para;</a></h3>
 <p>The chat loads with your starting prompt chips ready to go.</p>
 <div class="img-cols img-cols-30">
 <div>
-<p>Click one of the chips or type your own message. The agent always receives the full actual prompt - not just the short display text.
+<p>Click one of the chips or type your own message. No chips in your agent? Copy the prompts from this page into the chat. The agent always receives the full actual prompt - not just the short display text.
   </p>
 </div>
 <div>
@@ -1323,10 +1293,10 @@
 <p>Click <strong>How many things break recently?</strong> The actual prompt is:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>In the last 7 days, what were top 5 support incidents, who was the assignee?
 </code></pre></div>
-<p>The agent calls <strong>Get ServiceNow Incidents</strong> with <code>in_TicketAgeDays: 7</code> and returns a list of recent tickets, which agent analyzes and responds with top five:</p>
+<p>The agent calls <strong>Get ServiceNow Incidents</strong> with <code>in_TicketAgeDays: 7</code> and returns a list of recent tickets. The agent analyzes them and responds with the top five:</p>
 <p><img alt="ServiceNow incidents result showing top 5 tickets with numbers, dates, and categories" class="screenshot" src="../3-testing-conversations.images/5-incidents-query-result-W.png" width="900" /></p>
 <p>Notice that when assignee information isn't returned in the initial result, the agent flags it rather than inventing data. That's a good sign.</p>
-<p>Now for the trickier one. Type:</p>
+<p>Now for the trickier one. Paste this into the chat:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Add an internal note to first ticket, say "This is critical to address it with highest priority! Fix it asap!". Validate that the note is added because it's important!
 </code></pre></div>
 <p>The agent calls <strong>Post ServiceNow Incident Note</strong>, then immediately runs <strong>Get ServiceNow Incident Notes</strong> to verify the change:</p>
@@ -1343,17 +1313,30 @@
 </div>
 </div>
 <h3 id="5-test-context-grounding">5. Test context grounding<a class="headerlink" href="#5-test-context-grounding" title="Permanent link">&para;</a></h3>
-<p>Finally, click <strong>Is UiPath platform Secure?</strong> The actual prompt asks specifically about AI safety features.</p>
+<p>Next, click <strong>Is UiPath platform Secure?</strong> The actual prompt asks specifically about AI safety features:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>What are the top features of UiPath platform when it comes to AI safety?
+</code></pre></div>
 <p>The agent searches the <strong>UiPath Security data</strong> context source and returns a structured answer. Click the citation marker (<code>1</code>) to verify the source:</p>
 <p><img alt="Security question response with citation popover showing document name and page number" class="screenshot" src="../3-testing-conversations.images/8-security-context-citation-W.png" width="900" /></p>
 <p>The citation links back to the correct page in the grounded knowledge base. Whenever you click, you will be redirected to the source document/file. Answers without citations - or citations pointing to the wrong document - are a signal that the context source needs revisiting.</p>
-<h3 id="6-evaluating-your-agent">6. Evaluating your agent<a class="headerlink" href="#6-evaluating-your-agent" title="Permanent link">&para;</a></h3>
+<h3 id="6-try-the-remaining-prompts">6. Try the remaining prompts<a class="headerlink" href="#6-try-the-remaining-prompts" title="Permanent link">&para;</a></h3>
+<p>Three starting prompts are left. Click the chips, or paste the actual prompts into the chat.</p>
+<p><strong>Who is our largest supplier?</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Which country and company was the leader in invoice total amount?
+</code></pre></div>
+<p><strong>Let's make a mess!</strong> This one adds a real note to a ServiceNow incident:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Add a note "Hello World!" to a random incident. Make sure the note is there.
+</code></pre></div>
+<p><strong>Was Orchestrator busy?</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>How many jobs did Orchestrator run during last 7 days? analyze key patterns.
+</code></pre></div>
+<h3 id="7-evaluating-your-agent">7. Evaluating your agent<a class="headerlink" href="#7-evaluating-your-agent" title="Permanent link">&para;</a></h3>
 <p>Before sending your agent to production, you can test it in two ways:</p>
 <p><strong>Debug Chat</strong></p>
 <ul>
 <li>Interactive testing in <strong>Studio Web</strong> with real-time execution logs.</li>
 <li>Add results to evaluation sets with thumbs up/down feedback and view citations for source traceability.</li>
-<li>Great for rapid iteration during development — test changes immediately and capture edge cases as you find them.</li>
+<li>Great for rapid iteration during development: test changes immediately and capture edge cases as you find them.</li>
 </ul>
 <p><strong>Evaluation Sets</strong></p>
 <ul>
@@ -1362,9 +1345,9 @@
 <li>Both types support trajectory-based and expected-response evaluators. Benchmark across peer models.</li>
 <li>Auto-generate evaluation sets with <strong>Autopilot</strong> using natural language descriptions.</li>
 </ul>
-<h3 id="7-going-live">7. Going live<a class="headerlink" href="#7-going-live" title="Permanent link">&para;</a></h3>
-<p>Just like any other UiPath solution, your agent needs to be published and deployed into a folder.</p>
-<p>To avoid too many copies, you can use this one published into Conversational Agent folder for everyone: <a href="https://cloud.uipath.com/tpenlabs/AgenticPractice/autopilotforeveryone_/conversational-agents/?agentId=418563&amp;mode=embedded">direct link</a>. It will appear in Deployed Agents list and you can monitor statistics and usage data. Feedback sent by users will be also populated here:</p>
+<h3 id="8-going-live">8. Going live<a class="headerlink" href="#8-going-live" title="Permanent link">&para;</a></h3>
+<p>Just like any other UiPath solution, your agent needs to be deployed into a folder.</p>
+<p>To avoid too many copies, you can use this one deployed into the <strong>Conversational Agents</strong> folder for everyone: <a href="https://cloud.uipath.com/tpenlabs/AgenticPracticeCourse/autopilotforeveryone_/conversational-agents/?agentId=163239&amp;mode=embedded">direct link</a>. It will appear in Deployed Agents list and you can monitor statistics and usage data. Feedback sent by users will be also populated here:</p>
 <p><img alt="Agent's Dashboard" class="screenshot" src="../3-testing-conversations.images/9-agent-dashboard-W.png" /></p>
 <p>The observability dashboard gives you detailed insight into how your agent is performing. For example:</p>
 <ul>
@@ -1377,7 +1360,7 @@
   <summary>You can even embed conversational agents into your applications!</summary>
   <div class="iframe-container">
     <iframe 
-        data-src="https://cloud.uipath.com/tpenlabs/AgenticPractice/autopilotforeveryone_/conversational-agents/?agentId=418563&mode=embedded" 
+        data-src="https://cloud.uipath.com/tpenlabs/AgenticPracticeCourse/autopilotforeveryone_/conversational-agents/?agentId=163239&mode=embedded" 
         src="about:blank"
         width="100%" 
         height="500" 
@@ -1387,7 +1370,7 @@
   </div>
 </details>
 
-<p>UiPath conversational agents will soon have voice and IVR capabilities, support client side tools and have WhatsApp integration. But this exercise is complete! Head over to the summary page to see what you built.</p>
+<p>UiPath conversational agents can also make and take phone calls (voice is in preview) and work in Microsoft Teams and Slack. But this exercise is complete! Head over to the summary page to see what you built.</p>
 
 
 
@@ -1483,7 +1466,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/extra.js"></script>
       

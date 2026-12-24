@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -61,7 +61,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -128,7 +128,12 @@
     
     
     
-      <div class="md-header__option">
+      
+<a href="https://tpenlabs.uipath.host/wtf-portal" class="md-header__button md-icon" title="My courses and catalog" aria-label="My courses and catalog (opens in a new window)" target="_blank" rel="noopener noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></svg>
+</a>
+
+<div class="md-header__option">
   <div class="md-select">
     
     <button class="md-header__button md-icon" aria-label="Select language">
@@ -312,25 +317,6 @@
     
   
   Next Steps
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://uipath-practice.github.io/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Catalog
 
       </a>
     </li>
@@ -1113,10 +1099,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1-publish-and-run-your-process" class="md-nav__link">
+  <a href="#1-deploy-and-run-your-process" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Publish and Run Your Process
+        1. Deploy and Run Your Process
       
     </span>
   </a>
@@ -1169,33 +1155,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://uipath-practice.github.io/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1214,12 +1173,13 @@
 
 
 <h1 id="thank-you-for-participating-in-the-agentic-automation-workshop">Thank you for participating in the Agentic Automation Workshop!<a class="headerlink" href="#thank-you-for-participating-in-the-agentic-automation-workshop" title="Permanent link">&para;</a></h1>
-<p><strong>Leveraging UiPath Platform services has never been so easy!</strong></p>
+<p><strong>Using UiPath Platform services has never been so easy!</strong></p>
 <hr />
 <h2 id="you-did-it">You did it!<a class="headerlink" href="#you-did-it" title="Permanent link">&para;</a></h2>
-<p>Your first agentic orchestration process is complete! You can now publish it to your personal workspace and run it just like any other process on the UiPath Platform: it will trigger the right robotic and agentic jobs automatically, in the right sequence, involving humans only when needed.</p>
-<p>After a few runs of the published process, head over to Maestro to explore the execution details for each transaction. The analytics view will give you a clear picture of how the process flows end-to-end.</p>
-<p>Here how it should look like:</p>
+<p>You've built an incident triage agent, an invoice matching process, and a conversational agent. Your first agentic orchestration process is complete! You can now deploy it to your personal workspace and run it just like any other process on the UiPath Platform: it will trigger the right robotic and agentic jobs automatically, in the right sequence, involving humans only when needed.</p>
+<p>After a few runs of the deployed process, head over to Maestro to explore the execution details for each transaction. The analytics view will give you a clear picture of how the process flows end-to-end.</p>
+<p>Here is how it should look:</p>
+<p><img alt="Maestro monitoring view with heatmap overlay showing execution counts across the invoice-matching workflow" class="screenshot" src="../invoice-matching-ixp/you-did-it.images/maestro-monitoring-heatmap.png" width="900" /></p>
 <p>By completing these exercises, you built a production-pattern automation that combines:</p>
 <table>
 <thead>
@@ -1249,11 +1209,11 @@
 </table>
 <hr />
 <h2 id="immediate-next-steps">Immediate Next Steps<a class="headerlink" href="#immediate-next-steps" title="Permanent link">&para;</a></h2>
-<h3 id="1-publish-and-run-your-process">1. Publish and Run Your Process<a class="headerlink" href="#1-publish-and-run-your-process" title="Permanent link">&para;</a></h3>
-<p>Publish your completed process to your personal workspace, then run it as you would any other UiPath process.</p>
+<h3 id="1-deploy-and-run-your-process">1. Deploy and Run Your Process<a class="headerlink" href="#1-deploy-and-run-your-process" title="Permanent link">&para;</a></h3>
+<p>Deploy your completed process to your personal workspace, then run it as you would any other UiPath process.</p>
 <ul>
-<li>Open Maestro in your workspace</li>
-<li>Publish the process</li>
+<li>Open your solution in <strong>Studio Web</strong> and click <strong>Deploy</strong></li>
+<li>Open <strong>Maestro</strong> and find your deployed process</li>
 <li>Trigger a test run with sample data</li>
 <li>Review the execution trace</li>
 </ul>
@@ -1269,18 +1229,24 @@
 <hr />
 <h2 id="keep-iterating">Keep Iterating<a class="headerlink" href="#keep-iterating" title="Permanent link">&para;</a></h2>
 <p>The real learning happens in experimentation:</p>
-<p><strong>Prompt engineering</strong>
-- Modify your agent's system prompt
-- Test how changes affect categorization or matching decisions
-- Try different approaches for handling edge cases</p>
-<p><strong>Test the boundaries</strong>
-- Feed your agent unusual or ambiguous inputs
-- See where it fails or produces unexpected results
-- Design for those failure modes</p>
-<p><strong>Expand the process</strong>
-- Add a new document type to the matching process
-- Introduce a new escalation path
-- Connect to an additional system</p>
+<p><strong>Prompt engineering</strong></p>
+<ul>
+<li>Modify your agent's system prompt</li>
+<li>Test how changes affect categorization or matching decisions</li>
+<li>Try different approaches for handling edge cases</li>
+</ul>
+<p><strong>Test the boundaries</strong></p>
+<ul>
+<li>Feed your agent unusual or ambiguous inputs</li>
+<li>See where it fails or produces unexpected results</li>
+<li>Design for those failure modes</li>
+</ul>
+<p><strong>Expand the process</strong></p>
+<ul>
+<li>Add a new document type to the matching process</li>
+<li>Introduce a new escalation path</li>
+<li>Connect to an additional system</li>
+</ul>
 <hr />
 <h2 id="learn-more">Learn More<a class="headerlink" href="#learn-more" title="Permanent link">&para;</a></h2>
 <table>
@@ -1292,15 +1258,15 @@
 </thead>
 <tbody>
 <tr>
-<td>UiPath Academy</td>
+<td><a href="https://academy.uipath.com/">UiPath Academy</a></td>
 <td>Official learning paths for Agent Builder and Maestro</td>
 </tr>
 <tr>
-<td>UiPath Documentation</td>
+<td><a href="https://docs.uipath.com/">UiPath Documentation</a></td>
 <td>API references, platform guides, release notes</td>
 </tr>
 <tr>
-<td>UiPath Community</td>
+<td><a href="https://forum.uipath.com/">UiPath Community</a></td>
 <td>Forum for questions, shared automations, and tips</td>
 </tr>
 </tbody>
@@ -1389,7 +1355,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../javascripts/extra.js"></script>
       

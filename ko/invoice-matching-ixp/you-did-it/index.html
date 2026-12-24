@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -63,7 +63,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -130,7 +130,12 @@
     
     
     
-      <div class="md-header__option">
+      
+<a href="https://tpenlabs.uipath.host/wtf-portal" class="md-header__button md-icon" title="My courses and catalog" aria-label="My courses and catalog (opens in a new window)" target="_blank" rel="noopener noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></svg>
+</a>
+
+<div class="md-header__option">
   <div class="md-select">
     
     <button class="md-header__button md-icon" aria-label="언어설정">
@@ -314,25 +319,6 @@
     
   
   다음 단계
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://uipath-practice.github.io/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Catalog
 
       </a>
     </li>
@@ -889,7 +875,7 @@
   <a href="#1-maestro" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Maestro 대시보드에서 프로세스 게시하고 실행하기
+        1. Maestro 대시보드에서 프로세스 배포하고 실행하기
       
     </span>
   </a>
@@ -1176,33 +1162,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://uipath-practice.github.io/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1259,14 +1218,27 @@
 <p>이것은 프로덕션 패턴의 프로세스입니다. 로봇 → 에이전트 → 사람 → API로 이어지는 이 설계는 다양한 실제 문서 처리 시나리오에 그대로 적용됩니다.</p>
 <hr />
 <h2 id="_3">다음 단계<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<h3 id="1-maestro">1. Maestro 대시보드에서 프로세스 게시하고 실행하기<a class="headerlink" href="#1-maestro" title="Permanent link">&para;</a></h3>
-<p>프로세스가 완성되었습니다. "<strong>Personal Workspace</strong>"(개인 워크스페이스)에 게시하고 다른 UiPath 프로세스와 똑같이 실행해 보세요. 올바른 순서로 로봇 작업과 에이전트 작업이 자동으로 트리거되고, 꼭 필요할 때만 사람이 개입합니다.</p>
-<ul>
-<li><strong>Studio Web</strong>에서 솔루션 열기</li>
-<li><strong>Personal Workspace</strong>에 게시하기 </li>
-<li><strong>Orchestrator</strong> 또는 <strong>Maestro</strong>에서 실행 트리거하기</li>
-<li><strong>Maestro</strong> 대시보드에서 실행 트레이스를 처음부터 끝까지 지켜보기:</li>
-</ul>
+<h3 id="1-maestro">1. Maestro 대시보드에서 프로세스 배포하고 실행하기<a class="headerlink" href="#1-maestro" title="Permanent link">&para;</a></h3>
+<p>이제 프로세스가 완성되었습니다. "<strong>Personal Workspace</strong>"에 배포하고 다른 UiPath 프로세스처럼 실행하세요. 로봇 작업과 에이전트 작업을 올바른 순서로 자동 트리거하고, 필요할 때만 사람을 참여시킵니다.</p>
+<div class="admonition info">
+<p class="admonition-title">Publish와 Deploy, 무엇이 다른가요?</p>
+<p>Publish(게시)는 솔루션을 버전이 지정된 패키지로 피드에 업로드합니다. Deploy(배포)는 그 패키지를 필요한 모든 것과 함께 폴더에 설치해 실행할 수 있게 합니다. <strong>Deploy</strong> 버튼은 이 두 가지를 한 번에 처리합니다.</p>
+</div>
+<ol>
+<li><strong>Studio Web</strong>에서 솔루션을 열고 <strong>Deploy</strong>를 클릭합니다. 이 버튼의 기본 동작이며, 드롭다운 메뉴에서는 배포하지 않고 게시만 할 수도 있습니다.</li>
+<li>
+<p><strong>Create a new deployment</strong>를 그대로 두고, <strong>Pack to</strong>를 <strong>Personal</strong>로 설정한 다음 <strong>Deploy</strong>를 클릭합니다.</p>
+<p><img alt="2-Way Matching Solution의 배포 설정" class="screenshot" src="../../../invoice-matching-ixp/you-did-it.images/deployment-start-W.png" width="900" /></p>
+</li>
+<li>
+<p>모든 단계가 녹색이 될 때까지 기다린 다음 <strong>Go to folder</strong>를 클릭해 배포된 솔루션을 확인합니다.</p>
+<p><img alt="Go to folder 버튼이 있는 배포 성공 화면" class="screenshot" src="../../../invoice-matching-ixp/you-did-it.images/deployment-complete-W.png" width="900" /></p>
+</li>
+<li>
+<p><strong>Orchestrator</strong> 또는 <strong>Maestro</strong>에서 실행을 트리거합니다.</p>
+</li>
+<li><strong>Maestro</strong> 대시보드에서 실행 트레이스를 처음부터 끝까지 지켜봅니다:</li>
+</ol>
 <p><img alt="BPMN 프로세스 맵과 실행 중인 두 개의 프로세스 인스턴스를 보여 주는 Maestro 인스턴스 관리 화면" class="screenshot" src="../../../invoice-matching-ixp/you-did-it.images/maestro-instance-management.png" width="900" /></p>
 <h3 id="2-maestro">2. Maestro 분석 살펴보기<a class="headerlink" href="#2-maestro" title="Permanent link">&para;</a></h3>
 <p>몇 번 실행하고 나면 <strong>Maestro</strong>에서 각 트랜잭션의 실행 상세 정보를 살펴보세요. 분석 화면은 다음과 같은 내용을 보여 줍니다:</p>
@@ -1287,7 +1259,7 @@
 <p><strong>한계 시험해 보기</strong></p>
 <ul>
 <li><code>in_FailureProbability</code>를 여러 값으로 바꿔 가며 여러 번 실행해 보세요.</li>
-<li>PO ID가 빠진 인보이스를 일부러 제출하고 에스컬레이션 경로를 관찰해 보세요.</li>
+<li>PO ID가 빠진 인보이스를 일부러 제출하고 휴먼 검토 경로를 관찰해 보세요.</li>
 </ul>
 <p><strong>프로세스 확장하기</strong></p>
 <ul>
@@ -1307,15 +1279,15 @@
 </thead>
 <tbody>
 <tr>
-<td>UiPath Academy</td>
+<td><a href="https://academy.uipath.com/">UiPath Academy</a></td>
 <td>Agent Builder와 Maestro 공식 학습 경로</td>
 </tr>
 <tr>
-<td>UiPath Documentation</td>
+<td><a href="https://docs.uipath.com/">UiPath Documentation</a></td>
 <td>API 레퍼런스, 플랫폼 가이드, 릴리스 노트</td>
 </tr>
 <tr>
-<td>UiPath Community</td>
+<td><a href="https://forum.uipath.com/">UiPath Community</a></td>
 <td>질문, 자동화 공유, 팁을 나누는 포럼</td>
 </tr>
 </tbody>
@@ -1418,7 +1390,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/extra.js"></script>
       

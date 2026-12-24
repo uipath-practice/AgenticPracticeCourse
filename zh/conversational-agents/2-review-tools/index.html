@@ -31,7 +31,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -63,7 +63,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -130,7 +130,12 @@
     
     
     
-      <div class="md-header__option">
+      
+<a href="https://tpenlabs.uipath.host/wtf-portal" class="md-header__button md-icon" title="My courses and catalog" aria-label="My courses and catalog (opens in a new window)" target="_blank" rel="noopener noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/></svg>
+</a>
+
+<div class="md-header__option">
   <div class="md-select">
     
     <button class="md-header__button md-icon" aria-label="选择当前语言">
@@ -314,25 +319,6 @@
     
   
   后续步骤
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="https://uipath-practice.github.io/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Catalog
 
       </a>
     </li>
@@ -1187,33 +1173,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://uipath-practice.github.io/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1244,7 +1203,7 @@
 <h2 id="_2">目标<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>在这节课中，你将通过查看源代码来探索智能体可用的工具。我们添加的这些工具是预先构建好的自动化（<strong>RPA 与 API 工作流</strong>），你的智能体可以调用它们——了解它们做什么、需要什么数据（输入）、返回什么数据（输出），是正确配置和使用智能体的关键。</p>
 <h2 id="_3">什么是工具？<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p>工具是在 Studio Web 中构建、发布到 <strong>Orchestrator</strong> 的 <strong>Orchestrator Tools</strong> 文件夹里的可复用自动化。当你的智能体需要做某件事——查询 <strong>Data Fabric</strong> 获取发票数据、列出 <strong>ServiceNow</strong> 事件，或者给某个事件添加备注——它会根据工具描述找到最匹配的工具并运行它。你在这里看到的工具都很简单，但它们可以是 Orchestrator 中任何你想开放给聊天机器人的现有组件，包括 UI 自动化或 Integration Service 活动。</p>
+<p>工具是在 Studio Web 中构建、部署到 <strong>Orchestrator</strong> 的 <strong>Orchestrator Tools</strong> 文件夹里的可复用自动化。当你的智能体需要做某件事时（查询 <strong>Data Fabric</strong> 获取发票数据、列出 <strong>ServiceNow</strong> 事件，或者给某个事件添加备注），它会根据工具描述找到最匹配的工具并运行它。你在这里看到的工具都很简单，但它们可以是 Orchestrator 中任何你想开放给聊天机器人的现有组件，包括 UI 自动化或 Integration Service 活动。</p>
 <p>无论哪种情况，每个工具都有一个<strong>工作流（Workflow）</strong>（内部的自动化逻辑）、<strong>输入（Inputs）</strong>——工具执行所需的数据，以及<strong>输出（Outputs）</strong>——工具返回给智能体的数据。</p>
 <p>输入参数的数据每次都是根据 <strong>Argument Descriptions</strong>（参数描述）和 <strong>Prompts</strong>（提示词）生成的——这就是你必须认真写描述的原因。工具调用会在后台创建一个 Orchestrator 作业（Job），并等待作业完成后的结果。随后智能体审阅结果，继续向目标推进，或者达成目标并结束自己的执行。</p>
 <p>在配置智能体之前先审查这些工具，你就会明白你的章鱼智能体能做些什么。</p>
@@ -1254,7 +1213,7 @@
 <p>搜索“orchestrator tool”，找到 <strong>Orchestrator Tools Template</strong>——一个包含常用自动化工具的预构建解决方案。</p>
 <div class="img-cols img-cols-30">
 <div>
-<p>打开模板卡片上的三点菜单，选择 <strong>New solution from template</strong>（从模板新建解决方案）。你不需要发布它，因为这些工具已经部署在 Orchestrator 中了。你只是要查看源代码。
+<p>打开模板卡片上的三点菜单，选择 <strong>New solution from template</strong>。你不需要部署它，因为这些工具已经部署在 Orchestrator 中了。你只需要查看源代码。
   </p>
 </div>
 <div>
@@ -1263,7 +1222,7 @@
 </div>
 </div>
 <h3 id="2-api">2. 查看 API 工作流<a class="headerlink" href="#2-api" title="Permanent link">&para;</a></h3>
-<p>模板解决方案加载后，在左侧 Explorer 面板中展开 <strong>Orchestrator Tools</strong> 文件夹。</p>
+<p>模板解决方案加载后，在左侧的 Explorer 面板中展开它。</p>
 <p>你会看到可用工具的列表。先选择名为 <strong>Get ServiceNow Incident Notes</strong> 的 API 工作流。</p>
 <div class="img-cols img-cols-70">
 <div>
@@ -1275,15 +1234,15 @@
   </p>
 </div>
 </div>
-<p>ServiceNow 工具会动态构建请求。<strong>ServiceNow HTTP Request</strong> 中有一个 JS 表达式，它清楚地展示了 API 查询 URL 是如何由工具的输入参数拼出来的。API 响应会被解析后作为输出发送，再返回给智能体。</p>
+<p>ServiceNow 工具会动态构建请求。打开 <strong>Get ServiceNow Incidents</strong>，选择 <strong>ServiceNow HTTP Request</strong> 步骤。它的 <strong>Request URL</strong> 中有一个 JS 表达式，清楚地展示了 API 查询 URL 是如何由工具的输入参数拼出来的。API 响应会被解析后作为输出发送，再返回给智能体。</p>
 <p><img alt="ServiceNow 事件工具，显示带有动态请求 URL 的 JS 表达式编辑器" class="screenshot" src="../../../conversational-agents/2-review-tools.images/5-incidents-http-request-url-W.png" width="900" /></p>
-<p>像 <strong>Get Orchestrator Jobs</strong> 这样的 API 工作流原理相同，只是它对话的对象是 Orchestrator 而不是 ServiceNow。它按流程名称和时间范围过滤作业。注意这个特殊的日期格式，以及你如何在参数描述里指导智能体：</p>
+<p><strong>Get Orchestrator Jobs</strong> 这个 API 工作流原理相同，只是它对话的对象是 Orchestrator 而不是 ServiceNow。它按流程名称和时间范围过滤作业。注意这个特殊的日期格式，以及你如何在参数描述里指导智能体：</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Filter jobs after this date. Format: "2026-04-07T00%3A00%3A00.00Z". Default 30 days from today.
 </code></pre></div>
 <p><img alt="Get Orchestrator Jobs 工作流，显示 Orchestrator API 连接和请求 URL" class="screenshot" src="../../../conversational-agents/2-review-tools.images/6-orchestrator-jobs-workflow-W.png" width="900" /></p>
 <h3 id="3-rpa">3. 审查 RPA 工具<a class="headerlink" href="#3-rpa" title="Permanent link">&para;</a></h3>
 <p>打开 <strong>Get Approved Invoices</strong>——一个从 Data Fabric 读取数据的 RPA 工作流：</p>
-<p><img alt="工具工作流，显示 Assign、Search、HTTP Request 和 Response 步骤" class="screenshot" src="../../../conversational-agents/2-review-tools.images/3-review-tool-implementation.png" width="800" /></p>
+<p><img alt="Get Approved Invoices 工作流，显示 Query Entity Records 和 For each Record 步骤" class="screenshot" src="../../../conversational-agents/2-review-tools.images/3-review-tool-implementation.png" width="800" /></p>
 <div class="img-cols img-cols-70">
 <div>
 <p>打开 <strong>Data Manager</strong> 面板，查看这个工具的配置。</p>
@@ -1296,7 +1255,7 @@
 </div>
 </div>
 <h3 id="4">4. 配置智能体外观<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
-<p>在正式测试之前，先添加一条欢迎语，并推荐一些智能体擅长回答的提示词——这是个好习惯。打开智能体的配置，填写 <strong>Appearance</strong>（外观）部分：</p>
+<p>在正式测试之前，先添加一条欢迎语，并推荐一些智能体应该能回答的提示词，这是个好习惯。回到包含你自己智能体的解决方案，打开智能体的配置，填写 <strong>Appearance</strong>（外观）部分：</p>
 <div class="img-cols img-cols-50">
 <div>
 <p>设置 <strong>Welcome title</strong>（欢迎标题）和 <strong>Welcome description</strong>（欢迎描述），然后点击 <strong>Edit starting prompts</strong>（编辑起始提示词），定义聊天界面中显示的推荐问题。</p>
@@ -1410,7 +1369,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/extra.js"></script>
       
