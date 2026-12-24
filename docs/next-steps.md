@@ -54,16 +54,19 @@ Open **Maestro → Analytics** to explore your process performance.
 The real learning happens in experimentation:
 
 **Prompt engineering**
+
 - Modify your agent's system prompt
 - Test how changes affect categorization or matching decisions
 - Try different approaches for handling edge cases
 
 **Test the boundaries**
+
 - Feed your agent unusual or ambiguous inputs
 - See where it fails or produces unexpected results
 - Design for those failure modes
 
 **Expand the process**
+
 - Add a new document type to the matching process
 - Introduce a new escalation path
 - Connect to an additional system
